@@ -216,3 +216,159 @@ h2[id] { scroll-margin-block-start: 140px; }
   .cs-layout--deck .cs-toc { flex-basis: auto; }
   .deck-page { padding: 6px; }
 }
+
+/* ============================================================================
+   STORY VIEW — short text over big, full-width screenshots. Used by the
+   problem-first case studies (Airbnb, Nidhi).
+   Markup:
+     <div class="wrap cs-head"> … <h1>…</h1> <p class="cs-meta">…</p> <p class="cs-lede">…</p></div>
+     <div class="wrap cs-layout cs-story"> <aside class="cs-toc">…</aside>
+       <div class="cs-content prose"> <section class="cs-section">
+         <div class="cs-text">…</div>
+         <figure class="cs-shot" data-tag="Before"><a href="img"><img …></a><figcaption>…</figcaption></figure>
+   ============================================================================ */
+.cs-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: var(--s2) 0 0;
+}
+.cs-meta a { color: var(--blueprint); }
+.cs-lede { max-inline-size: 62ch; font-size: 1.12em; margin: var(--s3) 0 0; }
+
+.cs-story .cs-section { grid-template-columns: minmax(0, 1fr); row-gap: var(--s3); }
+.cs-story .cs-section > .cs-text { max-inline-size: 64ch; padding-inline-end: 0; }
+.cs-story .cs-text p { margin-block: 0 var(--s2); }
+.cs-story .metrics { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+
+.cs-shot {
+  margin: 0;
+  border: 1.5px solid var(--blueprint);
+  background: var(--paper);
+  padding: var(--s2);
+}
+.cs-shot[data-tag]::before {
+  content: attr(data-tag);
+  display: block;
+  margin-block-end: var(--s1);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blueprint);
+}
+.cs-shot img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border: 1px solid var(--grid-line);
+  background: #fff;
+}
+.cs-shot figcaption {
+  margin-block-start: var(--s2);
+  font-size: 0.95em;
+  color: var(--ink-muted);
+}
+.cs-shot--narrow { max-inline-size: 520px; }
+
+.cs-dropped { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+.cs-dropped > li { border: 1px solid var(--grid-line); padding: var(--s3); }
+.cs-dropped h3 { margin: 0 0 var(--s1); font-size: 1.05em; }
+.cs-dropped .cs-why { margin: var(--s1) 0 0; color: var(--ink-muted); }
+.cs-dropped .cs-label {
+  display: block;
+  margin-block-end: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blueprint);
+}
+
+/* Story TOC: number and label in two columns, so a label that wraps to a
+   second line lines up under its own first word. The current-section marker
+   sits in the gutter and never pushes the text. */
+.cs-story .cs-toc-list a {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.4em minmax(0, 1fr);
+  align-items: baseline;
+  padding: 12px 0;
+  line-height: 1.5;
+}
+.cs-story .cs-toc-list a[aria-current="true"] { text-decoration: none; }
+.cs-story .cs-toc-list a[aria-current="true"] > span:last-child {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.cs-story .cs-toc-list a[aria-current="true"]::before {
+  content: "►";
+  position: absolute;
+  inset-inline-start: -1.4em;
+  inset-block-start: 12px;
+}
+
+/* Text on the left, a 2x2 grid of numbers on the right. */
+.cs-story .cs-section--side {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--s4);
+}
+.cs-story .cs-side-fig { margin: 0; }
+.cs-story .cs-side-fig .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cs-story .cs-side-fig .metric:nth-child(3):last-child { grid-column: 1 / -1; }
+
+/* Before and after, side by side: each label sits over its own image, and
+   the two images share a row so their tops line up. */
+.cs-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "bt at" "bi ai";
+  column-gap: var(--s3);
+  row-gap: var(--s2);
+  align-items: start;
+}
+.cs-pair-b { grid-area: bt; }
+.cs-pair-a { grid-area: at; }
+.cs-pair-bi { grid-area: bi; }
+.cs-pair-ai { grid-area: ai; }
+.cs-pair-text p { margin: 0; }
+.cs-pair .cs-shot { padding: 10px; }
+.cs-pair .cs-shot figcaption { font-size: 0.9em; margin-block-start: 8px; }
+
+@media (max-width: 899px) {
+  .cs-story .cs-section--side { grid-template-columns: minmax(0, 1fr); }
+  .cs-story .cs-toc-list a { display: flex; gap: 6px; padding: 8px 12px; }
+  .cs-story .cs-toc-list a[aria-current="true"]::before { position: static; }
+  .cs-pair {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "bt" "bi" "at" "ai";
+  }
+  .cs-pair-a { margin-block-start: var(--s2); }
+}
+
+/* Story case studies read 2px larger than the rest of the site. */
+.cs-story .cs-content.prose { font-size: 19px; }
+.cs-lede { font-size: 21px; }
+.cs-meta { font-size: 14px; }
+.cs-story .cs-toc-list a { font-size: 14px; }
+.cs-story .cs-section h2 { font-size: 15px; }
+.cs-story .cs-dropped h3 { font-size: 20px; }
+.cs-story .cs-shot figcaption { font-size: 17px; }
+.cs-story .metric .num { font-size: 24px; }
+.cs-story .metric .what,
+.cs-story .fig > figcaption { font-size: 13px; }
+
+/* Dropped design decisions: fixed / why dropped / kept, label over text. */
+.cs-verdict { margin: var(--s2) 0 0; display: grid; gap: 4px; }
+.cs-verdict dt {
+  margin-block-start: var(--s1);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blueprint);
+}
+.cs-verdict dd { margin: 0; }

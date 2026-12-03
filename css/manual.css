@@ -1124,15 +1124,21 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
 .toc-row:hover .name { background: var(--blueprint-tint); }
 
 /* 9 ── PHOTOGRAPHY: contact sheet + lightbox ------------------------------ */
+/* Cell lines are drawn per figure, not by a blue grid gap, so an empty cell
+   at the end of a row shows paper instead of a solid blue block. */
 .contact-sheet {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: var(--blueprint);
+  gap: 0;
+  background: var(--paper);
   border: 1.5px solid var(--blueprint);
 }
 
 .contact-sheet > figure {
+  /* outlines paint above neighbouring cells, so every shared edge shows one
+     1px line (a box-shadow was hidden under the next cell's background) */
+  outline: 1px solid var(--blueprint);
+  outline-offset: -0.5px;
   margin: 0;
   background: var(--paper);
   padding: var(--s2);
@@ -1961,11 +1967,17 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
 }
 
 /* DESIGN GALLERY: image-only frames in the Photography contact-sheet style.
-   Four columns so four images fill one row; posters are letterboxed (contain)
-   so a landscape poster is never cropped. No captions. */
-.contact-sheet.design-sheet {
-  grid-template-columns: repeat(4, 1fr);
-}
+   Five columns so the five posters fill one row; posters are letterboxed
+   (contain) so a square poster is never cropped. No captions. The cell lines
+   are drawn per figure (not by the blue grid gap) so an empty cell in a
+   narrower grid shows paper instead of a solid blue block. */
+.contact-sheet.design-sheet { grid-template-columns: repeat(5, 1fr); }
+/* Each poster sits whole inside a fixed square cell. No inner frame: the
+   space around a poster is just the page background. */
+.design-sheet .frame-btn { border: 0; }
+.design-sheet .plate { aspect-ratio: 1 / 1; background: transparent; }
+.design-sheet .plate::after { content: none; }
+.design-sheet .plate-orig { background: transparent; }
 .design-sheet .plate-orig { object-fit: contain; }
 .contact-sheet.design-sheet.view-list { grid-template-columns: 1fr; }
 .contact-sheet.design-sheet.view-list > figure { display: block; }
@@ -2138,3 +2150,6 @@ a.proj-card:focus-visible { outline: 2px solid var(--blueprint); outline-offset:
     inset-inline: 0;
   }
 }
+
+/* Tools list: brand logos, filled in each tool's own colour (set inline). */
+.spec-item-logo svg { fill: currentColor; stroke: none; }

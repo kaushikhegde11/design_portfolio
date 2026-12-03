@@ -90,16 +90,14 @@
 
     markWired();
 
-    /* live tweens while in grid view, or null in list view. Two phases share
-       the sheet's x over non-overlapping scroll ranges so they never fight:
-       a lead-in that starts the moment the strip appears (telegraphing the
-       sideways motion), then a pinned phase that completes the full traverse. */
-    var strip = null; /* { lead, main } or null */
+    /* live tween while in grid view, or null in list view. The strip holds
+       still until it is pinned under the header with every frame row fully in
+       view, so the first photo is always seen before the sideways motion. */
+    var strip = null; /* { main } or null */
 
     var distance = function () {
       return Math.max(0, sheet.scrollWidth - viewport.clientWidth);
     };
-    var LEAD = 0.15; /* fraction of the traverse spent before the pin locks */
 
     var setProgress = function () {
       var d = distance();
@@ -110,37 +108,20 @@
     var build = function () {
       if (strip || sheet.classList.contains("view-list")) return;
       sheet.classList.add("is-hstrip");
+      gsap.set(sheet, { x: 0 });
 
-      /* phase 1 — lead-in: from section entering view to reaching the park.
-         No pin; frames drift by LEAD of the total distance. */
-      var lead = gsap.fromTo(
-        sheet,
-        { x: 0 },
-        {
-          x: function () { return -LEAD * distance(); },
-          ease: "none",
-          scrollTrigger: {
-            trigger: viewport,
-            start: "top bottom",
-            end: function () { return "top top+=" + headPx(); },
-            scrub: 0.5,
-            invalidateOnRefresh: true,
-            onUpdate: setProgress
-          }
-        }
-      );
-
-      /* phase 2 — pinned: from the park onward, complete the traverse. */
+      /* pinned: starts once the strip's top meets the header, then completes
+         the whole traverse. */
       var main = gsap.fromTo(
         sheet,
-        { x: function () { return -LEAD * distance(); } },
+        { x: 0 },
         {
           x: function () { return -distance(); },
           ease: "none",
           scrollTrigger: {
             trigger: viewport,
             start: function () { return "top top+=" + headPx(); },
-            end: function () { return "+=" + (distance() * (1 - LEAD)); },
+            end: function () { return "+=" + distance(); },
             pin: true,
             scrub: 0.5,
             invalidateOnRefresh: true,
@@ -150,12 +131,12 @@
         }
       );
 
-      strip = { lead: lead, main: main };
+      strip = { main: main };
     };
 
     var tear = function () {
       if (!strip) return;
-      [strip.lead, strip.main].forEach(function (t) {
+      [strip.main].forEach(function (t) {
         if (!t) return;
         if (t.scrollTrigger) t.scrollTrigger.kill();
         t.kill();

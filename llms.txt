@@ -6,7 +6,8 @@
 
 - [Full portfolio](https://kaushikhegde.com/portfolio.md): About Me, projects, case-study links, and photography as a hobby.
 - [About Me](https://kaushikhegde.com/about.md): Experience, skills, tools, interests, and background.
-- [Projects](https://kaushikhegde.com/projects.md): Find the Tempo, Nidhi, OpenBoard, Claude Code statusline, Strudel skill, Airbnb, and Obsidian project memory.
+- [Projects](https://kaushikhegde.com/projects.md): Nidhi (EPFO redesign case study), Airbnb (booked-trip case study), Find the Tempo and OpenBoard.
 - [Find the Tempo](https://kaushikhegde.com/design-find-the-tempo.md): Full case study transcribed from the portfolio PDF.
-- [Airbnb](https://kaushikhegde.com/case-study-airbnb.md): Full text of the existing case study.
+- [Nidhi](https://kaushikhegde.com/case-study-nidhi.md): Full text of the Nidhi case study.
+- [Airbnb](https://kaushikhegde.com/case-study-airbnb.md): Full text of the Airbnb case study.
 - [Photography](https://kaushikhegde.com/photography.md): Hobby; see Instagram @artofkaey for the photographs.

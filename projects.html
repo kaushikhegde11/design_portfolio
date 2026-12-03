@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/manual.css?v=66">
+<link rel="stylesheet" href="css/manual.css?v=71">
 <script src="js/main.js?v=29" defer></script>
   <link rel="alternate" type="text/markdown" title="Markdown version" href="projects.md">
   <link rel="describedby" type="text/plain" href="llms.txt" title="Portfolio text index">
@@ -46,9 +46,9 @@
     <nav class="site-nav" aria-label="Primary">
       <ul>
         <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
         <li><a href="design.html">Design</a></li>
         <li><a href="photography.html">Photography</a></li>
-        <li><a href="projects.html" aria-current="page">Projects</a></li>
         <li><a href="about.html">About Me</a></li>
       </ul>
     </nav>
@@ -59,9 +59,9 @@
   <button class="close-btn">[ Close ]</button>
   <ul>
     <li><a href="index.html">Home</a></li>
+    <li><a href="projects.html">Projects</a></li>
     <li><a href="design.html">Design</a></li>
     <li><a href="photography.html">Photography</a></li>
-    <li><a href="projects.html">Projects</a></li>
     <li><a href="about.html">About Me</a></li>
   </ul>
 </div>
@@ -72,47 +72,35 @@
       <div class="page-title-block">
         <h1>Projects</h1>
       </div>
-      <p class="dropcap">Apps, prototypes and assistant skills I have built, plus one UX case study. Each card opens the live site, the code, or the case study.</p>
+      <p class="dropcap">Two case studies that start from problems I hit myself, and two apps I built. Each card opens the case study, the live site or the code.</p>
     </div>
 
     <div class="proj-grid" id="proj-grid">
+      <article class="proj-card" data-case="case-study-nidhi.html" data-live="https://nidhi-epfo-portal.kaey-codes.chatgpt.site/#login">
+        <div class="proj-head"><span class="proj-no">01</span><h2 class="proj-title">Cutting a 3-hour password wait out of checking your PF balance</h2><span class="proj-tag">Case study · Prototype</span></div>
+        <p class="proj-desc">Checking my PF balance on EPFO took two sign-ins on two websites, and a new password could take 3 hours to work. Nidhi is an unofficial redesign with one sign-in and the balance on the first screen.</p>
+        <div class="proj-actions">
+          <a class="proj-btn" href="case-study-nidhi.html">View case study</a>
+          <a class="proj-btn proj-btn--ghost" href="https://nidhi-epfo-portal.kaey-codes.chatgpt.site/#login" target="_blank" rel="noopener">Open prototype ↗</a>
+        </div>
+      </article>
+      <a class="proj-card" href="case-study-airbnb.html">
+        <div class="proj-head"><span class="proj-no">02</span><h2 class="proj-title">Helping guests find their stay details after they pay</h2><span class="proj-tag">UX case study · Airbnb</span></div>
+        <p class="proj-desc">Messaging my host after booking took 4 taps and 2 full-screen scrolls. A reordered trip screen puts it on the first screen, with two smaller fixes for Search and photos.</p>
+        <span class="proj-dest">Case study →</span>
+      </a>
       <article class="proj-card" data-case="design-find-the-tempo.html" data-live="https://findthetempo.netlify.app">
-        <div class="proj-head"><span class="proj-no">01</span><h2 class="proj-title">Find the Tempo</h2><span class="proj-tag">Web app · Next.js</span></div>
+        <div class="proj-head"><span class="proj-no">03</span><h2 class="proj-title">Find the Tempo</h2><span class="proj-tag">Web app · Next.js</span></div>
         <p class="proj-desc">Turns a screenshot of a song list into links you can play. OCR reads each track and artist, then builds one search link per streaming service, with no paid APIs.</p>
         <div class="proj-actions">
           <a class="proj-btn" href="https://findthetempo.netlify.app" target="_blank" rel="noopener">Visit website ↗</a>
           <a class="proj-btn proj-btn--ghost" href="design-find-the-tempo.html">View project</a>
         </div>
       </article>
-      <a class="proj-card" href="https://nidhi-epfo-portal.kaey-codes.chatgpt.site/#login" target="_blank" rel="noopener">
-        <div class="proj-head"><span class="proj-no">02</span><h2 class="proj-title">Nidhi</h2><span class="proj-tag">Prototype · JavaScript</span></div>
-        <p class="proj-desc">An unofficial redesign of EPFO member access. One sign-in for passbook, claims and profile, clearer sign-in errors, and password rules shown before a reset. All data is made up.</p>
-        <span class="proj-dest">Live site · nidhi-epfo-portal.kaey-codes.chatgpt.site ↗</span>
-      </a>
       <a class="proj-card" href="https://github.com/kaushikhegde11/OpenBoard" target="_blank" rel="noopener">
-        <div class="proj-head"><span class="proj-no">03</span><h2 class="proj-title">OpenBoard</h2><span class="proj-tag">Local app · React</span></div>
+        <div class="proj-head"><span class="proj-no">04</span><h2 class="proj-title">OpenBoard</h2><span class="proj-tag">Local app · React</span></div>
         <p class="proj-desc">A moodboard that runs on your own computer. Your images stay as plain files in a folder you choose, and OpenBoard adds tags, folders, notes, a free canvas and a mind map.</p>
         <span class="proj-dest">GitHub · OpenBoard ↗</span>
-      </a>
-      <a class="proj-card" href="https://github.com/kaushikhegde11/claude-code-weekly-statusline" target="_blank" rel="noopener">
-        <div class="proj-head"><span class="proj-no">04</span><h2 class="proj-title">Claude Code statusline</h2><span class="proj-tag">CLI tool</span></div>
-        <p class="proj-desc">Shows your Claude plan usage in the Claude Code status line: the 5-hour session and the 7-day week as colored bars, plus which day of the weekly window you are on.</p>
-        <span class="proj-dest">GitHub · claude-code-weekly-statusline ↗</span>
-      </a>
-      <a class="proj-card" href="https://github.com/kaushikhegde11/strudel" target="_blank" rel="noopener">
-        <div class="proj-head"><span class="proj-no">05</span><h2 class="proj-title">Strudel skill</h2><span class="proj-tag">Assistant skill</span></div>
-        <p class="proj-desc">Teaches beginners to write, explain and fix Strudel live-coding music patterns, with no music theory or JavaScript needed. One source works in Claude Code, Codex CLI and ChatGPT.</p>
-        <span class="proj-dest">GitHub · strudel ↗</span>
-      </a>
-      <a class="proj-card" href="case-study-airbnb.html">
-        <div class="proj-head"><span class="proj-no">06</span><h2 class="proj-title">Airbnb: the anxious gap</h2><span class="proj-tag">UX case study</span></div>
-        <p class="proj-desc">A solo study of the time between booking and check-in. A heuristic review and small guerrilla tests found five problems across Search and Trips, with a fix for each.</p>
-        <span class="proj-dest">Case study →</span>
-      </a>
-      <a class="proj-card" href="https://github.com/kaushikhegde11/obsidian-project-memory" target="_blank" rel="noopener">
-        <div class="proj-head"><span class="proj-no">07</span><h2 class="proj-title">Obsidian project memory</h2><span class="proj-tag">Assistant skill</span></div>
-        <p class="proj-desc">Gives each project a small memory in an Obsidian vault: an overview, current status, a dated log and a decision record. An assistant reads it to pick up where you left off.</p>
-        <span class="proj-dest">GitHub · obsidian-project-memory ↗</span>
       </a>
     </div>
   </article>
@@ -147,9 +135,9 @@
           <p class="fb-col-h">Index</p>
           <ul>
             <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html">Projects</a></li>
             <li><a href="design.html">Design</a></li>
             <li><a href="photography.html">Photography</a></li>
-            <li><a href="projects.html">Projects</a></li>
             <li><a href="about.html">About Me</a></li>
           </ul>
         </nav>

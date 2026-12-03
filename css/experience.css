@@ -191,6 +191,8 @@
 :root { --strip-h: calc(100svh - var(--head-now, var(--headh)) - var(--s5)); }
 .gsap-on .hstrip-viewport { overflow: hidden; position: relative; }
 .gsap-on .contact-sheet.is-hstrip {
+  /* as wide as all its frames, so the 1.5px border runs the full strip */
+  inline-size: max-content;
   grid-template-columns: none;
   grid-auto-flow: column;
   grid-auto-columns: clamp(320px, calc(var(--strip-h) * 0.85), 76vw);
@@ -244,6 +246,7 @@
 /* the horizontal strip is a desktop, motion-OK affordance only */
 @media (max-width: 899px), (prefers-reduced-motion: reduce) {
   .gsap-on .contact-sheet.is-hstrip {
+    inline-size: auto;
     grid-auto-flow: row;
     grid-template-columns: repeat(3, 1fr);
     block-size: auto;

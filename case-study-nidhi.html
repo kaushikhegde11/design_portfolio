@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cutting a 3-hour password wait out of checking your PF balance - Kaushik Hegde</title>
+<meta name="description" content="Nidhi case study: an unofficial EPFO redesign with one sign-in, clear password rules and the PF balance on the first screen.">
+<link rel="canonical" href="https://kaushikhegde.com/case-study-nidhi.html">
+<meta property="og:title" content="Cutting a 3-hour password wait out of checking your PF balance - Kaushik Hegde">
+<meta property="og:description" content="Nidhi: an unofficial redesign of EPFO member access.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kaushikhegde.com/case-study-nidhi.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23FAFAF8'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%232B4CFF'/%3E%3C/svg%3E">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/manual.css?v=71">
+<link rel="stylesheet" href="css/case-study.css?v=13">
+<script src="js/main.js?v=29" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Nidhi: cutting a 3-hour password wait out of checking your PF balance",
+  "author": { "@type": "Person", "name": "Kaushik Hegde" },
+  "dateCreated": "2026",
+  "about": "Self-initiated redesign of EPFO member sign-in, password reset and passbook access."
+}
+</script>
+  <link rel="alternate" type="text/markdown" title="Markdown version" href="case-study-nidhi.md">
+  <link rel="describedby" type="text/plain" href="llms.txt" title="Portfolio text index">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap masthead">
+    <div class="masthead-left">
+      <a class="wordmark" href="index.html">Kaushik Hegde</a>
+      <div class="masthead-tools"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="ti ti-sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.6"/><line x1="12" y1="19.4" x2="12" y2="22"/><line x1="2" y1="12" x2="4.6" y2="12"/><line x1="19.4" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/></g></svg>
+        <svg class="ti ti-moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
+      </button>
+        <nav class="audience-switch" aria-label="Reading mode"><a href="case-study-nidhi.html" aria-current="page"><span aria-hidden="true">[X]</span> HUMAN</a><a href="machine-case-study-nidhi.html"><span aria-hidden="true">[ ]</span> MACHINE</a></nav></div>
+    </div>
+    <p class="masthead-right">
+      <span class="subtitle">Design and photography with a curious mind.</span>
+    </p>
+  </div>
+  <div class="rule-hatch" aria-hidden="true"></div>
+  <div class="wrap">
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-overlay">[ Menu ]</button>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="design.html">Design</a></li>
+        <li><a href="photography.html">Photography</a></li>
+        <li><a href="about.html">About Me</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="nav-overlay" id="nav-overlay" role="dialog" aria-modal="true" aria-label="Menu">
+  <button class="close-btn">[ Close ]</button>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="design.html">Design</a></li>
+    <li><a href="photography.html">Photography</a></li>
+    <li><a href="about.html">About Me</a></li>
+  </ul>
+</div>
+
+<main id="main">
+<div class="wrap cs-head">
+<span class="page-no"><a href="projects.html">← All projects</a></span>
+<h1>Cutting a 3-hour password wait out of checking your PF balance</h1>
+<p class="cs-meta">Nidhi · Unofficial EPFO redesign · Web prototype · Solo · 2026 · <a href="https://nidhi-epfo-portal.kaey-codes.chatgpt.site/#login" target="_blank" rel="noopener">Open the prototype ↗</a></p>
+<p class="cs-lede">To check my provident fund balance on EPFO, I sign in twice, on two different websites. If I forget my password, the passbook site can take up to 3 hours to accept the new one. Nidhi is my redesign: one sign-in, and the balance on the first screen.</p>
+</div>
+<div class="wrap cs-layout cs-story">
+<aside class="cs-toc" aria-label="Contents">
+<ol class="cs-toc-list">
+<li><a href="#h-problem"><span class="cs-toc-n">01</span><span>The problem</span></a></li>
+<li><a href="#h-before-after"><span class="cs-toc-n">02</span><span>Before and after</span></a></li>
+<li><a href="#h-signin"><span class="cs-toc-n">03</span><span>Signing in</span></a></li>
+<li><a href="#h-reset"><span class="cs-toc-n">04</span><span>Resetting the password</span></a></li>
+<li><a href="#h-passbook"><span class="cs-toc-n">05</span><span>Finding the passbook</span></a></li>
+<li><a href="#h-dropped"><span class="cs-toc-n">06</span><span>Dropped design decisions</span></a></li>
+</ol>
+</aside>
+<div class="cs-content prose">
+
+<section class="cs-section cs-section--side" aria-labelledby="h-problem">
+<div class="cs-text">
+<h2 id="h-problem"><span class="page-no cs-num">01</span> &nbsp;The problem</h2>
+<p>EPFO keeps your account on two websites. The member portal has your profile, KYC and claims. The passbook, where your balance lives, opens on a separate site with its own sign-in.</p>
+<p>When I remember my password, checking my balance takes 5 to 7 minutes. When I forget it, the reset takes about 15 minutes, and then the passbook site can take up to 3 hours to accept the new password, because it is a different website. I have lost count of my failed sign-ins.</p>
+</div>
+<figure class="fig cs-side-fig">
+<div class="metrics">
+<div class="metric"><span class="num">2</span><span class="what">Sign-ins to see my balance</span></div>
+<div class="metric"><span class="num">3 hrs</span><span class="what">For a new password to work on the passbook site</span></div>
+<div class="metric"><span class="num">15 min</span><span class="what">My last password reset</span></div>
+<div class="metric"><span class="num">20</span><span class="what">Links across 5 menus after sign-in</span></div>
+</div>
+<figcaption>From my own account, in December 2026.</figcaption>
+</figure>
+</section>
+
+<section class="cs-section" aria-labelledby="h-before-after">
+<div class="cs-text">
+<h2 id="h-before-after"><span class="page-no cs-num">02</span> &nbsp;Before and after</h2>
+</div>
+<div class="cs-pair">
+<div class="cs-pair-text cs-pair-b"><p><strong>Before:</strong> EPFO shows two notice banners and a profile card after you sign in. The balance isn't on the page. To see it, you open View, pick Passbook, and sign in again on another site.</p></div>
+<div class="cs-pair-text cs-pair-a"><p><strong>After:</strong> Nidhi shows the total balance on the first screen, with the monthly credit and your current employer next to it. The passbook is one tap away, under the same sign-in.</p></div>
+<figure class="cs-shot cs-pair-bi">
+<img src="img/nidhi/epfo-dashboard.webp" alt="EPFO member portal after sign-in: two notice banners, a member profile card and seven quick links. No balance is shown. Personal details are blacked out." width="1600" height="948" loading="lazy" decoding="async">
+<figcaption>EPFO, my real account. UAN and birth date blacked out.</figcaption>
+</figure>
+<figure class="cs-shot cs-pair-ai">
+<img src="img/nidhi/nidhi-dashboard.webp" alt="Nidhi home after sign-in: current employer, monthly credited amount of ₹4,800 and a total passbook balance of ₹4,82,640 with a View passbook button, then a withdrawal form." width="1600" height="949" loading="lazy" decoding="async">
+<figcaption>Nidhi, demo member with made-up data.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="cs-section" aria-labelledby="h-signin">
+<div class="cs-text">
+<h2 id="h-signin"><span class="page-no cs-num">03</span> &nbsp;Signing in</h2>
+</div>
+<div class="cs-pair">
+<div class="cs-pair-text cs-pair-b"><p><strong>Before:</strong> UAN, password and a captcha, next to four notices and seven service tiles. Nothing on the page says the passbook needs a second sign-in.</p></div>
+<div class="cs-pair-text cs-pair-a"><p><strong>After:</strong> One sign-in covers passbook, claims and profile. A wrong password tells you it doesn't match this UAN, and points to caps lock or a reset.</p></div>
+<figure class="cs-shot cs-pair-bi">
+<img src="img/nidhi/epfo-login.webp" alt="EPFO sign-in page with UAN, password and captcha fields, a notice panel and seven service tiles." width="1600" height="949" loading="lazy" decoding="async">
+<figcaption>EPFO sign-in.</figcaption>
+</figure>
+<figure class="cs-shot cs-pair-ai">
+<img src="img/nidhi/nidhi-signin-error.webp" alt="Nidhi sign-in page with the password field in red and the message: That password doesn't match this UAN. Check caps lock or reset your password." width="1600" height="949" loading="lazy" decoding="async">
+<figcaption>Nidhi sign-in, after a wrong password.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="cs-section" aria-labelledby="h-reset">
+<div class="cs-text">
+<h2 id="h-reset"><span class="page-no cs-num">04</span> &nbsp;Resetting the password</h2>
+</div>
+<div class="cs-pair">
+<div class="cs-pair-text cs-pair-b"><p><strong>Before:</strong> The OTP form asks for a new password, but doesn't list the rules. They sit behind a small help icon next to the field.</p></div>
+<div class="cs-pair-text cs-pair-a"><p><strong>After:</strong> The rules sit under the field before you type: 8 to 12 characters, upper and lower case letters, a number and a symbol.</p></div>
+<figure class="cs-shot cs-pair-bi">
+<img src="img/nidhi/epfo-reset.webp" alt="EPFO forgot password form: OTP, new password with a small help icon, confirm password, and Verify, Reset and Cancel buttons." width="1600" height="949" loading="lazy" decoding="async">
+<figcaption>EPFO reset. Last four digits of my phone number blacked out.</figcaption>
+</figure>
+<figure class="cs-shot cs-pair-ai">
+<img src="img/nidhi/nidhi-reset.webp" alt="Nidhi reset password form with UAN and new password fields, and a box listing the rules: 8 to 12 characters, uppercase and lowercase letters, a number and a symbol." width="1600" height="949" loading="lazy" decoding="async">
+<figcaption>Nidhi reset.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="cs-section" aria-labelledby="h-passbook">
+<div class="cs-text">
+<h2 id="h-passbook"><span class="page-no cs-num">05</span> &nbsp;Finding the passbook</h2>
+</div>
+<div class="cs-pair">
+<div class="cs-pair-text cs-pair-b"><p><strong>Before:</strong> Five menus hold 20 links. Passbook sits under View, with an icon that sends you to the other website. Claims hide under Online Services, next to an older copy of Track claim status.</p></div>
+<div class="cs-pair-text cs-pair-a"><p><strong>After:</strong> The passbook is on the same site. Filter by employer, financial year, month and type, see totals per employer and per year, and download a year's statement as a PDF.</p></div>
+<figure class="cs-shot cs-pair-bi">
+<img src="img/nidhi/epfo-menus.webp" alt="The five EPFO menus opened: View with 4 links, Manage with 5, Account with 1, Online Services with 7 and PMVBRY with 3." width="1544" height="1323" loading="lazy" decoding="async">
+<figcaption>EPFO menus, all five opened.</figcaption>
+</figure>
+<figure class="cs-shot cs-pair-ai">
+<img src="img/nidhi/nidhi-passbook.webp" alt="Nidhi passbook dashboard: balance split into employee share, employer share and pension, filters for organisation, year, month and type, totals per organisation and per financial year, and a monthly table." width="1800" height="1338" loading="lazy" decoding="async">
+<figcaption>Nidhi passbook.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="cs-section" aria-labelledby="h-dropped">
+<div class="cs-text">
+<h2 id="h-dropped"><span class="page-no cs-num">06</span> &nbsp;Dropped design decisions</h2>
+<p>I tried three directions before the one I built.</p>
+</div>
+<ol class="cs-dropped">
+<li>
+<h3>A chat-first portal</h3>
+<p>The whole portal as a conversation: ask "what's my balance?" and get an answer.</p>
+<dl class="cs-verdict">
+<dt>What it fixed</dt><dd>No menus to learn.</dd>
+<dt>Why it was dropped</dt><dd>People check passbook rows against their payslips, month by month. A chat thread is a poor place to scan a table.</dd>
+<dt>What I kept</dt><dd>The assistant, as a button in the corner.</dd>
+</dl>
+</li>
+<li>
+<h3>OTP-only sign-in, no password</h3>
+<p>Sign in with a one-time code sent to your phone.</p>
+<dl class="cs-verdict">
+<dt>What it fixed</dt><dd>No password to forget, so no 15-minute reset and no 3-hour wait.</dd>
+<dt>Why it was dropped</dt><dd>The code goes to the mobile number linked to Aadhaar. Anyone who changed their number would be locked out.</dd>
+<dt>What I kept</dt><dd>The password, with its rules shown before you type and errors that say what to fix.</dd>
+</dl>
+</li>
+<li>
+<h3>One dashboard with every service</h3>
+<p>All 20+ EPFO services as tiles on one home screen.</p>
+<dl class="cs-verdict">
+<dt>What it fixed</dt><dd>Nothing hides in a menu.</dd>
+<dt>Why it was dropped</dt><dd>20+ tiles on one screen is the same runaround with nicer cards.</dd>
+<dt>What I kept</dt><dd>A home screen with three jobs: passbook, claims and profile.</dd>
+</dl>
+</li>
+</ol>
+<div class="cs-text">
+<p class="cs-note">Nidhi is an unofficial prototype. It is not connected to EPFO, and every member and amount in it is made up.</p>
+</div>
+</section>
+
+</div>
+</div>
+</main>
+
+
+<a class="back-top" href="#">[ ↑ Back to top ]</a>
+
+<footer class="site-footer fb" aria-label="Site footer">
+  <div class="fb-ruler" aria-hidden="true"></div>
+  <div class="fb-panel">
+    <div class="fb-inner framed">
+      <span class="crop crop-tl" aria-hidden="true"></span>
+      <span class="crop crop-tr" aria-hidden="true"></span>
+      <span class="crop crop-bl" aria-hidden="true"></span>
+      <span class="crop crop-br" aria-hidden="true"></span>
+      <div class="fb-head">
+        <span class="fb-tag">Bengaluru · IST</span>
+        <a class="fb-tag fb-cv" href="Kaushik-Hegde-CV.pdf" download>[ Download CV ]</a>
+      </div>
+      <div class="fb-cols">
+        <div class="fb-col" aria-label="Contact links">
+          <p class="fb-col-h">Contact</p>
+          <ul>
+            <li><span class="fb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg></span><a href="mailto:kaushik.hgd@gmail.com">kaushik.hgd@gmail.com</a></li>
+            <li><span class="fb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></span><a href="https://instagram.com/artofkaey" rel="noopener">Instagram</a></li>
+            <li><span class="fb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85l-.01 2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></span><a href="https://github.com/kaushikhegde11" rel="noopener">GitHub</a></li>
+            <li><span class="fb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="7" y1="10" x2="7" y2="17"/><circle cx="7" cy="6.4" r="1"/><path d="M11 17v-4a2 2 0 0 1 4 0v4"/><line x1="11" y1="10" x2="11" y2="17"/></svg></span><a href="https://www.linkedin.com/in/kaushik-hegde/" rel="noopener">LinkedIn</a></li>
+            <li><span class="fb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="4" y1="6.5" x2="20" y2="6.5"/><line x1="4" y1="11" x2="20" y2="11"/><path d="M4 15l8 5 8-5"/></svg></span><a href="https://substack.com/@kaeywrites" rel="noopener">Substack</a></li>
+          </ul>
+        </div>
+        <nav class="fb-col" aria-label="Footer navigation">
+          <p class="fb-col-h">Index</p>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="design.html">Design</a></li>
+            <li><a href="photography.html">Photography</a></li>
+            <li><a href="about.html">About Me</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="fb-base">
+        <span>© 2026 Kaushik Hegde</span>
+        <span class="fb-plus" aria-hidden="true">+</span>
+        <span>All frames &amp; plates original</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/case-study.js?v=6" defer></script>
+</body>
+</html>

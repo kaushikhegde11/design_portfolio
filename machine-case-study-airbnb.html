@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Airbnb: the anxious gap — Machine view | Kaushik Hegde</title>
+  <title>Helping guests find their stay details after they pay — Machine view | Kaushik Hegde</title>
   <meta name="description" content="Read and copy the Markdown version of Kaushik Hegde’s portfolio.">
   <link rel="canonical" href="https://kaushikhegde.com/case-study-airbnb.html">
   <link rel="alternate" type="text/markdown" title="Markdown version" href="case-study-airbnb.md">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&amp;display=swap">
-  <link rel="stylesheet" href="css/manual.css?v=66">
+  <link rel="stylesheet" href="css/manual.css?v=71">
   <link rel="stylesheet" href="css/machine.css?v=3">
   <script src="js/main.js?v=29" defer></script>
   <script src="js/machine.js?v=1" defer></script>
@@ -45,77 +45,45 @@
       </button>
       <p class="copy-status" role="status" aria-live="polite"></p>
     </div>
-    <pre id="markdown-content" tabindex="0" aria-label="Airbnb: the anxious gap in Markdown"># Airbnb: the anxious gap
+    <pre id="markdown-content" tabindex="0" aria-label="Helping guests find their stay details after they pay in Markdown"># Helping guests find their stay details after they pay
 
-## Problem
+Airbnb iOS app · Self-initiated UX study · Solo · 2026
 
-Airbnb polishes the booking moment. But every trip has a quieter stretch that the app barely tends: after you pay, and before you check in.
+After I booked a stay on Airbnb, I kept going back to the app for three things: the address, the photos and a way to reach the host. Each of those took longer than it should have.
 
-- In that stretch, the user opens the app again for three tasks: check the address, look at the photos, and message the host.
+## The problem
 
-- Five problems live in this window. They spread across two screens.
+I noticed it on my own trips first. To message my host from a booked trip, I needed 4 taps and 2 full-screen scrolls.
 
-- Two of the five are clear bugs.
+The button sat below the house guide, the cancellation policy and the payment details. The house guide showed up twice, once at the top and once at the bottom.
 
-- Three are hierarchy problems. They make an anxious user work harder than needed.
+Two more things got in the way. The Search tabs (Home, Experiences, Services) forgot my choice every time I went back. And once I had paid, the photos lost the room-by-room groups I had used while browsing.
 
-Search-tab amnesia. Highlighted part: the selected tab - lost on the left, remembered on the right.
+## Was it only me?
 
-## Research method
+I scored each screen against Nielsen&#x27;s ten usability heuristics. Then I ran short guerrilla tests.
 
-A heuristic pass came first. It scored each screen against Nielsen&#x27;s ten heuristics. Guerrilla usability sessions came next, on a small sample, run solo. Each session paired a short interview with a timed observation. The person opened a real booking on their own phone. The goal was not statistical weight. The goal was to see where hands hesitated.
+When I asked them to arrange the trip screen themselves, most chose the same order: the place, then check-in, then the host, then the guide.
 
-User flow of the Search task. Highlighted step: the reset to Home the user never chose.
+- 80% never noticed the Home, Experiences and Services tabs
+- 30% put the place and its photos first, without a prompt
+- 2 → 1 house guides on the trip screen
 
-## Findings
+Small sample, run solo. Read these as signals, not statistics.
 
-- The clearest finding looked like a visual problem, but it was not.
+## Before and after
 
-- Four in five participants never noticed the Home, Experiences, and Services tabs on Search.
+**Before:** Message your host took 4 taps and 2 full-screen scrolls. **After:** It is a button on the first screen.
 
-- The app reset the choice to Home on every back-navigation, so the tabs never read as real. The cause was state, not styling.
+The screen now follows what a guest does next: the place and its photos, check-in and checkout, the address, then the host. The house guide appears once, at the end. A guest who is nervous before arrival wants a person first, so the host sits above the guide.
 
-- The booked-trip screen had four faults:
+Image: concept mockups made in Figma, before (three screens) and after (one screen).
 
-  - It dropped the room-by-room photo grouping that browsing shows.
+## Two smaller fixes
 
-  - It placed the booking below secondary items.
+**Search remembers your tab.** If you pick Experiences, leave and come back, Experiences is still selected. The tab is your choice, so it should last until you change it. The old reset is why 80% of people never noticed the tabs.
 
-  - It hid Message your host under the house guide.
-
-  - It listed the house guide twice.
-
-- When asked to arrange the screen, most people chose the same order: the place, then check-in, then the host, then the guide.
-
-80% Never noticed the Home / Experiences / Services tabs
-
-30% Independently chose the photos-first Trips order
-
-2→1 Duplicate house-guide entries, merged to one
-
-Guerrilla test, small sample - directional signal, not statistical weight.
-
-Trips re-ordered to the task. Highlighted part: Message your host, lifted above the guide.
-
-## Solution
-
-- **Keep the last Search tab across back-navigation and sessions.** Then Experiences and Services stop resetting to invisible. The tab is the user&#x27;s intent. The intent must last until the user changes it, not until the app forgets it. This bug fires on every return trip, so a small fix removes frequent friction.
-
-- **Reorder Trips to match the task:** the place and its photos first, then check-in, then Message your host above the guide, then the guide once. Screen order follows task order. An anxious guest wants a person first, so Message your host sits above the guide. One guide replaces two, so nothing competes for the same job.
-
-- **Bring the categorized photos into the booked state behind an info control** - bedrooms, kitchen, and spaces, the same groups as the browse view. Then the same place behaves the same way before and after payment. Payment must not delete information. The guest built a mental model before booking, so the booked screen keeps it. The info control hides the detail until the guest asks, which keeps the screen calm.
-
-Each decision traces to one guest in one moment: paid, anxious, and before check-in. Two fixes correct state bugs. The rest correct hierarchy. The screen order and the visual weight now match what the guest does next.
-
-Browse vs. booked photos. Highlighted part: the info affordance that brings back the room grouping.
-
-## Who feels it
-
-**Maya, the planner.** Reopens a booking six times before a trip to plan rooms and screenshot the address. Wants the place and its photos first.
-
-**Deepak, the explorer.** Would live in the Experiences tab - but never formed the habit, because the app never let the choice persist.
-
-**Rina, the first-timer.** Anxious before check-in. Sees two house guides and cannot tell which one is real.
+**Photos keep their rooms after you book.** A Photos by room control on the booked trip opens All photos, grouped into the same Bedroom, Kitchen and Living room sections you saw before paying. Paying for a stay shouldn&#x27;t take away information you already had.
 
 [Visual case study](case-study-airbnb.html) · [Projects](projects.md)
 </pre>

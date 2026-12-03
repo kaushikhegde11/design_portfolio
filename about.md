@@ -82,9 +82,11 @@ Volvo Auto India Pvt Ltd
 
 - Figma
 
-- Claude Code
+- Adobe Photoshop
 
-- Affinity
+- Adobe Illustrator
+
+- Claude Code
 
 - Python 3
 
