@@ -117,10 +117,11 @@
 }
 .scroll-rail a {
   display: block;
-  /* hit area: 20px wider toward the page centre, and 10px taller to take
-     up the old gap. Ticks stay pinned right and centred, so they look the
-     same and keep the same 28px spacing. */
-  inline-size: 38px;
+  /* hit area: 48px wide toward the page centre when the mouse is slow;
+     experience.js widens --rail-hit (up to 96px) on a fast move toward the
+     rail. 28px tall with no gap, so the rail is one hit area. Ticks stay
+     pinned right and centred, so they look the same. */
+  inline-size: var(--rail-hit, 48px);
   block-size: 28px;
   position: relative;
   text-decoration: none;
