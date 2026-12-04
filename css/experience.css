@@ -110,15 +110,18 @@
   z-index: 40;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0;   /* links touch, so the rail is one hit area with no dead gaps */
   list-style: none;
   margin: 0;
   padding: 0;
 }
 .scroll-rail a {
   display: block;
-  inline-size: 18px;   /* hit area, was 14px */
-  block-size: 18px;
+  /* hit area: 20px wider toward the page centre, and 10px taller to take
+     up the old gap. Ticks stay pinned right and centred, so they look the
+     same and keep the same 28px spacing. */
+  inline-size: 38px;
+  block-size: 28px;
   position: relative;
   text-decoration: none;
 }
