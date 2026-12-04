@@ -77,7 +77,7 @@
   }
 
   /* rail hit area: 8px + the longest label at its hovered 1.25x size + the
-     38px tick column. Measured on load, after fonts load and on resize
+     32px tick column. Measured on load, after fonts load and on resize
      only; nothing runs while the mouse moves. offsetWidth ignores the
      scale, so a resize during hover still measures the 1x width. */
   if (railEl) {
@@ -86,7 +86,7 @@
       railEl.querySelectorAll(".rail-label").forEach(function (label) {
         widest = Math.max(widest, label.offsetWidth);
       });
-      if (widest) document.documentElement.style.setProperty("--rail-hit", Math.ceil(8 + widest * 1.25 + 38) + "px");
+      if (widest) document.documentElement.style.setProperty("--rail-hit", Math.ceil(8 + widest * 1.25 + 32) + "px");
     };
     sizeRail();
     window.addEventListener("resize", sizeRail, { passive: true });

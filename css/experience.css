@@ -120,10 +120,10 @@
 .scroll-rail a {
   display: block;
   /* hit area, at rest and on hover: 8px + the longest label at 1.25x + the
-     38px tick column (--rail-hit, set by experience.js). 28px tall with no
+     32px tick column (--rail-hit, set by experience.js). 24px tall with no
      gap, so the rail is one hit area. Ticks stay pinned right. */
-  inline-size: var(--rail-hit, 176px);
-  block-size: 28px;
+  inline-size: var(--rail-hit, 150px);
+  block-size: 24px;
   position: relative;
   text-decoration: none;
 }
@@ -132,23 +132,23 @@
   position: absolute;
   inset-block-start: 50%;
   inset-inline-end: 0;
-  inline-size: 18px;
+  inline-size: 14.4px;   /* ticks at 0.8x: 18 -> 14.4, 28 -> 22.4 */
   block-size: 2px;
   background: var(--blueprint);
   opacity: 0.75;   /* 3.6:1 light, 3.9:1 dark on paper (WCAG 1.4.11 needs 3:1) */
   transform: translateY(-50%);
   transition: inline-size 150ms linear, opacity 150ms linear;
 }
-.scroll-rail a.is-active::after { inline-size: 28px; block-size: 3px; opacity: 1; }
+.scroll-rail a.is-active::after { inline-size: 22.4px; block-size: 3px; opacity: 1; }
 /* the rail shares .scrollspy with the nav; drop the nav's active underline
    and square, which drew a stray line beside the current section's tick */
 .scroll-rail a.is-active { text-decoration: none; }
 .scroll-rail a.is-active::before { content: none; }
-/* hovered or focused: rows spread 10px further apart (28px -> 38px) */
+/* hovered or focused: rows spread 10px further apart (24px -> 34px) */
 .scroll-rail:hover a,
-.scroll-rail:focus-within a { block-size: 38px; }
-.scroll-rail.is-dismissed a { block-size: 28px; }
-.scroll-rail a:hover::after { inline-size: 28px; opacity: 1; }
+.scroll-rail:focus-within a { block-size: 34px; }
+.scroll-rail.is-dismissed a { block-size: 24px; }
+.scroll-rail a:hover::after { inline-size: 22.4px; opacity: 1; }
 /* labels: left-aligned in one column 8px inside the hit area, no box */
 .scroll-rail a .rail-label {
   position: absolute;
@@ -196,8 +196,8 @@
   /* paper at 70%, solid under the label column so the labels keep their
      contrast over photos and the blue footer */
   background: linear-gradient(to right,
-    rgba(var(--paper-rgb), 0.7) calc(100% - var(--rail-hit, 176px) - 120px),
-    rgb(var(--paper-rgb)) calc(100% - var(--rail-hit, 176px) - 24px));
+    rgba(var(--paper-rgb), 0.7) calc(100% - var(--rail-hit, 150px) - 120px),
+    rgb(var(--paper-rgb)) calc(100% - var(--rail-hit, 150px) - 24px));
   opacity: 0;
   pointer-events: none;
   transition: opacity 200ms ease;
