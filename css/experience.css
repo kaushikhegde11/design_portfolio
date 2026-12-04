@@ -178,6 +178,16 @@
   color: var(--blueprint);
   transform: translateY(-50%) scale(1.25);
 }
+/* selected: the current section's label (aria-current) is blueprint and
+   underlined, at rest size, so it reads apart from the muted labels and
+   from the 1.25x hover. An underline keeps the width, so the hit area
+   measurement still holds. */
+.scroll-rail a.is-active .rail-label {
+  color: var(--blueprint);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
 .scroll-rail.is-dismissed .rail-label { opacity: 0; }
 .rail-veil {
   position: fixed;
