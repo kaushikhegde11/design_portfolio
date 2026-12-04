@@ -106,9 +106,9 @@
   position: fixed;
   inset-block-start: 50%;
   inset-inline-end: 14px;
-  /* --rail-shift (experience.js) keeps the row you entered under the
-     pointer while the rows spread apart on hover */
-  transform: translateY(calc(-50% + var(--rail-shift, 0px)));
+  /* centred on the viewport, so on hover the rows spread evenly up and
+     down from the rail's centre */
+  transform: translateY(-50%);
   z-index: 56;   /* above the header (50) and the page veil (55) */
   display: flex;
   flex-direction: column;
@@ -119,10 +119,10 @@
 }
 .scroll-rail a {
   display: block;
-  /* hit area, at rest and on hover: 8px + the longest label at 1.5x + the
+  /* hit area, at rest and on hover: 8px + the longest label at 1.25x + the
      38px tick column (--rail-hit, set by experience.js). 28px tall with no
      gap, so the rail is one hit area. Ticks stay pinned right. */
-  inline-size: var(--rail-hit, 198px);
+  inline-size: var(--rail-hit, 176px);
   block-size: 28px;
   position: relative;
   text-decoration: none;
@@ -157,7 +157,7 @@
   transform: translateY(-50%);
   transform-origin: left center;
   font-family: var(--font-mono);
-  font-size: 9px;   /* 13.5px when hovered (1.5x) */
+  font-size: 9px;   /* 11.25px when hovered (1.25x) */
   line-height: 1;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -168,7 +168,7 @@
   transition: opacity 120ms linear;
 }
 /* rail hovered or focused: every label shows in muted ink (6.0:1 light,
-   5.7:1 dark), the hovered or focused one in blueprint at 1.5x, and the
+   5.7:1 dark), the hovered or focused one in blueprint at 1.25x, and the
    page behind fades under a paper veil. Esc (experience.js adds
    .is-dismissed) hides it all until the pointer leaves. */
 .scroll-rail:hover .rail-label,
@@ -176,7 +176,7 @@
 .scroll-rail a:hover .rail-label,
 .scroll-rail a:focus-visible .rail-label {
   color: var(--blueprint);
-  transform: translateY(-50%) scale(1.5);
+  transform: translateY(-50%) scale(1.25);
 }
 .scroll-rail.is-dismissed .rail-label { opacity: 0; }
 .rail-veil {
@@ -186,8 +186,8 @@
   /* paper at 70%, solid under the label column so the labels keep their
      contrast over photos and the blue footer */
   background: linear-gradient(to right,
-    rgba(var(--paper-rgb), 0.7) calc(100% - var(--rail-hit, 198px) - 120px),
-    rgb(var(--paper-rgb)) calc(100% - var(--rail-hit, 198px) - 24px));
+    rgba(var(--paper-rgb), 0.7) calc(100% - var(--rail-hit, 176px) - 120px),
+    rgb(var(--paper-rgb)) calc(100% - var(--rail-hit, 176px) - 24px));
   opacity: 0;
   pointer-events: none;
   transition: opacity 200ms ease;
@@ -197,7 +197,6 @@
 .scroll-rail.is-dismissed ~ .rail-veil { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .scroll-rail a .rail-label { transition: opacity 120ms linear, transform 160ms ease; }
-  .scroll-rail { transition: transform 160ms ease; }
   .scroll-rail a { transition: block-size 160ms ease; }
 }
 

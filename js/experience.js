@@ -76,7 +76,7 @@
     railIo.observe(bluePanel);
   }
 
-  /* rail hit area: 8px + the longest label at its hovered 1.5x size + the
+  /* rail hit area: 8px + the longest label at its hovered 1.25x size + the
      38px tick column. Measured on load, after fonts load and on resize
      only; nothing runs while the mouse moves. offsetWidth ignores the
      scale, so a resize during hover still measures the 1x width. */
@@ -86,7 +86,7 @@
       railEl.querySelectorAll(".rail-label").forEach(function (label) {
         widest = Math.max(widest, label.offsetWidth);
       });
-      if (widest) document.documentElement.style.setProperty("--rail-hit", Math.ceil(8 + widest * 1.5 + 38) + "px");
+      if (widest) document.documentElement.style.setProperty("--rail-hit", Math.ceil(8 + widest * 1.25 + 38) + "px");
     };
     sizeRail();
     window.addEventListener("resize", sizeRail, { passive: true });
@@ -97,39 +97,10 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && railEl.matches(":hover, :focus-within")) {
         railEl.classList.add("is-dismissed");
-        railEl.style.removeProperty("--rail-shift");   /* rows close again */
       }
     });
     railEl.addEventListener("pointerleave", function () { railEl.classList.remove("is-dismissed"); });
     railEl.addEventListener("focusout", function () { railEl.classList.remove("is-dismissed"); });
-
-    /* on hover the rows spread from 28px to 38px apart around the rail's
-       centre. Shift the rail so the row you entered stays under the
-       pointer: row i moves by 10i + 5 - 30, so shift by 25 - 10i. Runs
-       once per entry, not on every mouse move. */
-    var railLinks = Array.prototype.slice.call(railEl.querySelectorAll("a"));
-    var GROW = 10;
-    var anchorRow = function (link) {
-      var i = railLinks.indexOf(link);
-      if (i < 0) return;
-      var half = (railLinks.length * GROW) / 2;
-      railEl.style.setProperty("--rail-shift", (half - GROW * i - GROW / 2) + "px");
-    };
-    /* row from the resting layout (28px rows centred on the viewport), so a
-       quick re-entry during the 160ms close still picks the right row */
-    railEl.addEventListener("pointerenter", function (e) {
-      var top = window.innerHeight / 2 - (railLinks.length * 28) / 2;
-      var i = Math.floor((e.clientY - top) / 28);
-      anchorRow(railLinks[Math.max(0, Math.min(railLinks.length - 1, i))]);
-    });
-    railEl.addEventListener("focusin", function (e) {
-      if (!railEl.matches(":hover")) anchorRow(e.target.closest("a"));
-    });
-    var resetShift = function () {
-      if (!railEl.matches(":hover, :focus-within")) railEl.style.removeProperty("--rail-shift");
-    };
-    railEl.addEventListener("pointerleave", resetShift);
-    railEl.addEventListener("focusout", function () { window.setTimeout(resetShift, 0); });
   }
 
   var sections = Array.prototype.slice.call(
