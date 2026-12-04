@@ -697,17 +697,14 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
   padding: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;   /* 2×2 card grid */
-  /* Every card is the same size: both rows use one track, as tall as the
-     tallest card when open. main.js measures it (items wrap at narrower
-     widths); --spec-track is the no-JS fallback. A card opens inside its
-     own box, so nothing around it moves. */
-  --spec-track: 174px;
-  grid-template-rows: repeat(2, var(--spec-track-h, var(--spec-track)));
+  /* 1fr rows in an auto-height grid all take the tallest card's height,
+     so every card is the same size and all their items stay visible. */
+  grid-auto-rows: 1fr;
   gap: 12px;
 }
 .spec-fig { padding: 10px; }         /* tighter than the global .fig 40px */
 @media (max-width: 560px) {
-  .spec-stack { grid-template-columns: 1fr; grid-template-rows: none; }
+  .spec-stack { grid-template-columns: 1fr; }
 }
 .spec-row {
   border: 1.5px solid var(--c);
@@ -718,8 +715,8 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
 }
 
 /* glass reflection: on hover, two diagonal light streaks in the card's
-   accent colour cross it once, over 1s. Leaving resets it with no motion,
-   so the next hover plays it again. */
+   accent colour cross it once, over 1.4s. Leaving resets it with no
+   motion, so the next hover plays it again. */
 @media (prefers-reduced-motion: no-preference) {
   .spec-row::after {
     content: "";
@@ -742,23 +739,22 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .spec-row:hover::after {
     transform: translateX(140%);
-    transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 1.4s cubic-bezier(0.4, 0, 0.2, 1);
   }
 }
+/* hover: the card takes a light tint of its border colour */
+@media (hover: hover) {
+  .spec-row:hover { background: color-mix(in srgb, var(--c) 8%, var(--paper)); }
+}
 .spec-head {
-  inline-size: 100%;
   display: flex;
   align-items: center;
   gap: 14px;
   padding: 16px 18px;
-  background: none;
-  border: 0;
-  cursor: pointer;
   font-family: var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--ink);
-  text-align: start;
 }
 .spec-icon {
   inline-size: 26px;
@@ -776,20 +772,6 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
   stroke-linejoin: round;
 }
 .spec-label { font-size: 13px; font-weight: 700; }
-.spec-toggle {
-  margin-inline-start: auto;
-  color: var(--c);
-  font-size: 18px;
-  line-height: 1;
-  transition: transform 300ms ease;
-}
-/* grid 0fr → 1fr gives a smooth height transition without a fixed max */
-.spec-body {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 320ms ease;
-}
-.spec-body-inner { overflow: hidden; }
 .spec-body p {
   margin: 0;
   padding: 0 18px 16px 58px;
@@ -798,7 +780,7 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
   letter-spacing: 0.06em;
   color: var(--ink-muted);
 }
-/* expanded: each listed thing on its own row with its own icon */
+/* each listed thing on its own row with its own icon */
 .spec-items {
   list-style: none;
   margin: 0;
@@ -832,20 +814,7 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-
-/* about spec sheet: height is driven by the grid track above, so the
-   square hugs the tallest open card with uniform 10px padding. */
 .spec-fig .spec-stack { inline-size: 100%; }
-
-/* open state: on hover (pointer devices) and via .is-open (tap toggle) */
-@media (hover: hover) {
-  .spec-row:hover { background: color-mix(in srgb, var(--c) 8%, var(--paper)); }
-  .spec-row:hover .spec-body { grid-template-rows: 1fr; }
-  .spec-row:hover .spec-toggle { transform: rotate(45deg); }
-}
-.spec-row.is-open { background: color-mix(in srgb, var(--c) 8%, var(--paper)); }
-.spec-row.is-open .spec-body { grid-template-rows: 1fr; }
-.spec-row.is-open .spec-toggle { transform: rotate(45deg); }
 
 /* 7 ── EXPLODED STACK ----------------------------------------------------- */
 .explode {

@@ -117,8 +117,8 @@
 }
 .scroll-rail a {
   display: block;
-  inline-size: 14px;
-  block-size: 14px;
+  inline-size: 18px;   /* hit area, was 14px */
+  block-size: 18px;
   position: relative;
   text-decoration: none;
 }
@@ -138,7 +138,7 @@
 .scroll-rail a:hover::after { inline-size: 28px; opacity: 1; }
 .scroll-rail a .rail-label {
   position: absolute;
-  inset-inline-end: 22px;
+  inset-inline-end: 34px;
   inset-block-start: 50%;
   transform: translateY(-50%);
   font-family: var(--font-mono);

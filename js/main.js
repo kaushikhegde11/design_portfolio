@@ -420,48 +420,6 @@
     }
   }
 
-  /* ── about spec stack: tap to expand a part (hover handles it on
-        pointer devices via CSS). A mouse click (detail > 0) on a hover device
-        must not pin .is-open, or the card stays open after the pointer leaves.
-        Enter/Space (detail 0) and touch still toggle. ─────────────────── */
-  var specCanHover = window.matchMedia("(hover: hover)");
-  document.querySelectorAll(".spec-head").forEach(function (head) {
-    head.addEventListener("click", function (e) {
-      if (specCanHover.matches && e.detail > 0) return;
-      var row = head.closest(".spec-row");
-      var open = row.classList.toggle("is-open");
-      head.setAttribute("aria-expanded", String(open));
-    });
-  });
-
-  /* ── about spec stack: all four cards share one track height, the height
-        of the tallest card when open. List items wrap at narrower widths,
-        so a fixed height would let the open Skills card spill out. ────── */
-  document.querySelectorAll(".spec-stack").forEach(function (stack) {
-    var rows = Array.prototype.slice.call(stack.children);
-    var lastWidth = -1;
-    function openHeight(row) {
-      var head = row.querySelector(".spec-head");
-      var inner = row.querySelector(".spec-body-inner");
-      return head.offsetHeight + inner.scrollHeight + 3; /* 1.5px borders */
-    }
-    function sizeTracks() {
-      var width = stack.clientWidth;
-      if (width === lastWidth) return;
-      lastWidth = width;
-      if (window.matchMedia("(max-width: 560px)").matches || rows.length < 4) {
-        stack.style.removeProperty("--spec-track-h");
-        return;
-      }
-      stack.style.setProperty("--spec-track-h", Math.ceil(Math.max.apply(null, rows.map(openHeight))) + "px");
-    }
-    sizeTracks();
-    if (window.ResizeObserver) new ResizeObserver(sizeTracks).observe(stack);
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () { lastWidth = -1; sizeTracks(); });
-    }
-  });
-
   /* ── Experience timeline: same principle as the photography filmstrip — the
         section pins below the menu while scroll scrubs the cards sideways, then
         releases once every experience is in view. Pure CSS-sticky pin. ─────── */
