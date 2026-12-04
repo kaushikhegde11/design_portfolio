@@ -76,56 +76,22 @@
     railIo.observe(bluePanel);
   }
 
-  /* rail hit area follows mouse speed. A slow approach gets the 48px base
-     (--rail-hit in experience.css). A fast move toward the rail widens it,
-     up to 96px, so a quick flick does not overshoot it. It narrows back to
-     the base 400ms after the pointer slows down or leaves the rail. */
-  if (railEl && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    var HIT_MIN = 48, HIT_MAX = 96;
-    var SLOW = 0.8, FAST = 2.5;          /* speed toward the rail, px per ms */
-    var railX = 0, railY = 0, last = null, speed = 0;
-    var hit = HIT_MIN, overRail = false, shrinkTimer = 0;
-    var measureRail = function () {
-      var r = railEl.getBoundingClientRect();
-      railX = r.right;
-      railY = (r.top + r.bottom) / 2;
+  /* rail hit area while hovered: reaches 8px past the left edge of the
+     longest label at its hovered 1.3x size. Measured on load, after fonts
+     load and on resize only; nothing runs while the mouse moves. */
+  if (railEl) {
+    var sizeRail = function () {
+      var railRight = railEl.getBoundingClientRect().right;
+      var far = 0;
+      railEl.querySelectorAll(".rail-label").forEach(function (label) {
+        var b = label.getBoundingClientRect();   /* idle size, scale 1 */
+        far = Math.max(far, railRight - (b.right - b.width * 1.3));
+      });
+      if (far) railEl.style.setProperty("--rail-hit-open", Math.ceil(far + 8) + "px");
     };
-    var setHit = function (w) {
-      if (w === hit) return;
-      hit = w;
-      railEl.style.setProperty("--rail-hit", w + "px");
-    };
-    var queueShrink = function () {
-      if (shrinkTimer || hit === HIT_MIN) return;
-      shrinkTimer = window.setTimeout(function () {
-        shrinkTimer = 0;
-        if (!overRail) setHit(HIT_MIN);
-      }, 400);
-    };
-    measureRail();
-    window.addEventListener("resize", measureRail, { passive: true });
-    railEl.addEventListener("pointerenter", function () { overRail = true; });
-    railEl.addEventListener("pointerleave", function () { overRail = false; queueShrink(); });
-    window.addEventListener("pointermove", function (e) {
-      if (e.pointerType !== "mouse") return;
-      var now = e.timeStamp;
-      if (last && now > last.t) {
-        var tx = railX - e.clientX, ty = railY - e.clientY;
-        var dist = Math.sqrt(tx * tx + ty * ty) || 1;
-        /* component of the pointer's velocity that points at the rail */
-        var toward = ((e.clientX - last.x) * tx + (e.clientY - last.y) * ty) / dist / (now - last.t);
-        speed = speed * 0.6 + toward * 0.4;   /* smooth out jitter */
-        var k = Math.max(0, Math.min(1, (speed - SLOW) / (FAST - SLOW)));
-        if (k > 0 && !overRail) {
-          window.clearTimeout(shrinkTimer);
-          shrinkTimer = 0;
-          setHit(Math.max(hit, Math.round(HIT_MIN + k * (HIT_MAX - HIT_MIN))));
-        } else if (!overRail) {
-          queueShrink();
-        }
-      }
-      last = { x: e.clientX, y: e.clientY, t: now };
-    }, { passive: true });
+    sizeRail();
+    window.addEventListener("resize", sizeRail, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeRail);
   }
 
   var sections = Array.prototype.slice.call(

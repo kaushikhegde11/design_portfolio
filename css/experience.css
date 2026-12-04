@@ -107,7 +107,7 @@
   inset-block-start: 50%;
   inset-inline-end: 14px;
   transform: translateY(-50%);
-  z-index: 40;
+  z-index: 56;   /* above the header (50) and the page veil (55) */
   display: flex;
   flex-direction: column;
   gap: 0;   /* links touch, so the rail is one hit area with no dead gaps */
@@ -117,11 +117,11 @@
 }
 .scroll-rail a {
   display: block;
-  /* hit area: 48px wide toward the page centre when the mouse is slow;
-     experience.js widens --rail-hit (up to 96px) on a fast move toward the
-     rail. 28px tall with no gap, so the rail is one hit area. Ticks stay
-     pinned right and centred, so they look the same. */
-  inline-size: var(--rail-hit, 48px);
+  /* hit area: 38px at rest, 28px tall with no gap, so the rail is one hit
+     area. While the rail is hovered it widens to --rail-hit-open (set by
+     experience.js: the longest label at 1.3x, plus 8px). Ticks stay pinned
+     right and centred, so they look the same. */
+  inline-size: 38px;
   block-size: 28px;
   position: relative;
   text-decoration: none;
@@ -161,13 +161,35 @@
 .scroll-rail a:hover .rail-label,
 .scroll-rail a:focus-visible .rail-label { opacity: 1; }
 
+/* rail hovered: every label shows, the hit area spans them, the page behind
+   fades under a paper veil, and the hovered label grows 1.3x. */
+.scroll-rail:hover a { inline-size: var(--rail-hit-open, 176px); }
+.scroll-rail:hover .rail-label { opacity: 1; }
+.scroll-rail a .rail-label { transform-origin: right center; }
+.scroll-rail a:hover .rail-label,
+.scroll-rail a:focus-visible .rail-label { transform: translateY(-50%) scale(1.3); }
+.rail-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgba(var(--paper-rgb), 0.4);   /* paper at 60% see-through */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+.scroll-rail:hover ~ .rail-veil,
+.scroll-rail:focus-within ~ .rail-veil { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-rail a .rail-label { transition: opacity 120ms linear, transform 160ms ease; }
+}
+
 /* over the blue footer, invert the rail ticks to white so they stay visible */
 .scroll-rail.over-footer a::after { background: var(--paper); }
 
 /* H ── RESPONSIVE + MOTION ----------------------------------------------- */
 @media (max-width: 899px) {
   :root { --headh: 148px; }
-  .scroll-rail { display: none; }
+  .scroll-rail, .rail-veil { display: none; }
   .section-title { inset-block-start: 0; }
 }
 
