@@ -16,7 +16,7 @@ Two more things got in the way. The Search tabs (Home, Experiences, Services) fo
 
 I scored each screen against Nielsen's ten usability heuristics. Then I ran short guerrilla tests.
 
-When I asked them to arrange the trip screen themselves, most chose the same order: the place, then check-in, then the host, then the guide.
+When I asked people to arrange the trip screen themselves, most chose the same order: the place, then check-in, then the host, then the guide.
 
 - 80% never noticed the Home, Experiences and Services tabs
 - 30% put the place and its photos first, without a prompt
@@ -26,7 +26,9 @@ Small sample, run solo. Read these as signals, not statistics.
 
 ## Before and after
 
-**Before:** Message your host took 4 taps and 2 full-screen scrolls. **After:** It is a button on the first screen.
+**Before:** Message your host took 4 taps and 2 full-screen scrolls. **After:** It is a button on the first screen of the trip. It still takes 4 taps, but there is no scrolling.
+
+Image: user flow from the Figma file. Before: Trips, the booked trip, two full-screen scrolls, Message your host, write and send. After: Trips, the booked trip, Message your host on the first screen, write and send.
 
 The screen now follows what a guest does next: the place and its photos, check-in and checkout, the address, then the host. The house guide appears once, at the end. A guest who is nervous before arrival wants a person first, so the host sits above the guide.
 

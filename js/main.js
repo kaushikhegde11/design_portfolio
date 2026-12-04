@@ -434,9 +434,9 @@
     });
   });
 
-  /* ── about spec stack: each grid track reserves the height of its tallest
-        expanded card. List items wrap at narrower widths, so a fixed track
-        would let the open Skills card spill past the frame. ─────────────── */
+  /* ── about spec stack: all four cards share one track height, the height
+        of the tallest card when open. List items wrap at narrower widths,
+        so a fixed height would let the open Skills card spill out. ────── */
   document.querySelectorAll(".spec-stack").forEach(function (stack) {
     var rows = Array.prototype.slice.call(stack.children);
     var lastWidth = -1;
@@ -450,12 +450,10 @@
       if (width === lastWidth) return;
       lastWidth = width;
       if (window.matchMedia("(max-width: 560px)").matches || rows.length < 4) {
-        stack.style.removeProperty("--spec-track-top");
-        stack.style.removeProperty("--spec-track-bottom");
+        stack.style.removeProperty("--spec-track-h");
         return;
       }
-      stack.style.setProperty("--spec-track-top", Math.ceil(Math.max(openHeight(rows[0]), openHeight(rows[1]))) + "px");
-      stack.style.setProperty("--spec-track-bottom", Math.ceil(Math.max(openHeight(rows[2]), openHeight(rows[3]))) + "px");
+      stack.style.setProperty("--spec-track-h", Math.ceil(Math.max.apply(null, rows.map(openHeight))) + "px");
     }
     sizeTracks();
     if (window.ResizeObserver) new ResizeObserver(sizeTracks).observe(stack);

@@ -697,26 +697,17 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
   padding: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;   /* 2×2 card grid */
-  /* fixed track heights sized to the tallest expanded card (Skills). Each row
-     reserves exactly the room a panel needs when open, so the outer square is
-     the tallest-expanded size — no empty waste, no jump when a panel opens. */
+  /* Every card is the same size: both rows use one track, as tall as the
+     tallest card when open. main.js measures it (items wrap at narrower
+     widths); --spec-track is the no-JS fallback. A card opens inside its
+     own box, so nothing around it moves. */
   --spec-track: 174px;
-  /* main.js overwrites the two tracks with measured heights (items wrap at
-     narrower widths); --spec-track is the no-JS fallback. */
-  grid-template-rows: var(--spec-track-top, var(--spec-track)) var(--spec-track-bottom, var(--spec-track));
+  grid-template-rows: repeat(2, var(--spec-track-h, var(--spec-track)));
   gap: 12px;
 }
 .spec-fig { padding: 10px; }         /* tighter than the global .fig 40px */
-/* Top row (Skills, Tools) expands UPWARD: card pinned to the bottom of its
-   track so added body height grows up (heading stays on top, bullets below).
-   Bottom row (Interests, Background) expands DOWNWARD. */
-.spec-stack > .spec-row:nth-child(1),
-.spec-stack > .spec-row:nth-child(2) { align-self: end; }
-.spec-stack > .spec-row:nth-child(3),
-.spec-stack > .spec-row:nth-child(4) { align-self: start; }
 @media (max-width: 560px) {
   .spec-stack { grid-template-columns: 1fr; grid-template-rows: none; }
-  .spec-stack > .spec-row { align-self: auto; display: block; }
 }
 .spec-row {
   border: 1.5px solid var(--c);
@@ -726,8 +717,9 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
   overflow: hidden;
 }
 
-/* glass-glare sweep: two diagonal light streaks cross each row in its
-   accent colour. rows fire in sequence, 3s apart, looping every 12s. */
+/* glass reflection: on hover, two diagonal light streaks in the card's
+   accent colour cross it once, over 1s. Leaving resets it with no motion,
+   so the next hover plays it again. */
 @media (prefers-reduced-motion: no-preference) {
   .spec-row::after {
     content: "";
@@ -745,16 +737,12 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
       color-mix(in srgb, var(--c) 42%, transparent) 56%,
       transparent 62%
     );
-    animation: glassSweep 8s ease-in-out infinite;
   }
-  .spec-stack .spec-row:nth-child(1)::after { animation-delay: 0s; }
-  .spec-stack .spec-row:nth-child(2)::after { animation-delay: 2s; }
-  .spec-stack .spec-row:nth-child(3)::after { animation-delay: 4s; }
-  .spec-stack .spec-row:nth-child(4)::after { animation-delay: 6s; }
-  @keyframes glassSweep {
-    0%    { transform: translateX(-140%); }
-    22.5% { transform: translateX(140%); }
-    100%  { transform: translateX(140%); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .spec-row:hover::after {
+    transform: translateX(140%);
+    transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
   }
 }
 .spec-head {
@@ -845,8 +833,8 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
   stroke-linejoin: round;
 }
 
-/* about spec sheet: height is driven by the grid track reserve above, so the
-   square hugs the tallest-expanded panel with uniform 10px padding. */
+/* about spec sheet: height is driven by the grid track above, so the
+   square hugs the tallest open card with uniform 10px padding. */
 .spec-fig .spec-stack { inline-size: 100%; }
 
 /* open state: on hover (pointer devices) and via .is-open (tap toggle) */
