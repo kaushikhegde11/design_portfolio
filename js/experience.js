@@ -86,11 +86,21 @@
       railEl.querySelectorAll(".rail-label").forEach(function (label) {
         widest = Math.max(widest, label.offsetWidth);
       });
-      if (widest) railEl.style.setProperty("--rail-hit", Math.ceil(8 + widest * 1.5 + 38) + "px");
+      if (widest) document.documentElement.style.setProperty("--rail-hit", Math.ceil(8 + widest * 1.5 + 38) + "px");
     };
     sizeRail();
     window.addEventListener("resize", sizeRail, { passive: true });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeRail);
+
+    /* WCAG 1.4.13: the hover veil covers the page, so Esc hides it (and the
+       labels) without moving the pointer. It returns on the next hover. */
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && railEl.matches(":hover, :focus-within")) {
+        railEl.classList.add("is-dismissed");
+      }
+    });
+    railEl.addEventListener("pointerleave", function () { railEl.classList.remove("is-dismissed"); });
+    railEl.addEventListener("focusout", function () { railEl.classList.remove("is-dismissed"); });
   }
 
   var sections = Array.prototype.slice.call(
@@ -115,6 +125,10 @@
         a.classList.toggle("is-active", on);
         if (a.matches(".site-nav a")) {
           if (on) a.setAttribute("aria-current", "page");
+          else a.removeAttribute("aria-current");
+        } else if (a.closest(".scroll-rail")) {
+          /* tell screen readers which section the rail marks as current */
+          if (on) a.setAttribute("aria-current", "location");
           else a.removeAttribute("aria-current");
         }
       });

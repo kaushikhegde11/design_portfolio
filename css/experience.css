@@ -133,7 +133,7 @@
   inline-size: 18px;
   block-size: 2px;
   background: var(--blueprint);
-  opacity: 0.55;
+  opacity: 0.75;   /* 3.6:1 light, 3.9:1 dark on paper (WCAG 1.4.11 needs 3:1) */
   transform: translateY(-50%);
   transition: inline-size 150ms linear, opacity 150ms linear;
 }
@@ -147,7 +147,7 @@
   transform: translateY(-50%);
   transform-origin: left center;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 9px;   /* 13.5px when hovered (1.5x) */
   line-height: 1;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -157,26 +157,34 @@
   pointer-events: none;
   transition: opacity 120ms linear;
 }
-/* rail hovered: every label shows faded, the hovered one is full strength
-   at 1.5x, and the page behind fades under a paper veil */
+/* rail hovered or focused: every label shows in muted ink (6.0:1 light,
+   5.7:1 dark), the hovered or focused one in blueprint at 1.5x, and the
+   page behind fades under a paper veil. Esc (experience.js adds
+   .is-dismissed) hides it all until the pointer leaves. */
 .scroll-rail:hover .rail-label,
-.scroll-rail:focus-within .rail-label { opacity: 0.35; }
+.scroll-rail:focus-within .rail-label { opacity: 1; color: var(--ink-muted); }
 .scroll-rail a:hover .rail-label,
 .scroll-rail a:focus-visible .rail-label {
-  opacity: 1;
+  color: var(--blueprint);
   transform: translateY(-50%) scale(1.5);
 }
+.scroll-rail.is-dismissed .rail-label { opacity: 0; }
 .rail-veil {
   position: fixed;
   inset: 0;
   z-index: 55;
-  background: rgba(var(--paper-rgb), 0.7);   /* paper at 70% */
+  /* paper at 70%, solid under the label column so the labels keep their
+     contrast over photos and the blue footer */
+  background: linear-gradient(to right,
+    rgba(var(--paper-rgb), 0.7) calc(100% - var(--rail-hit, 198px) - 120px),
+    rgb(var(--paper-rgb)) calc(100% - var(--rail-hit, 198px) - 24px));
   opacity: 0;
   pointer-events: none;
   transition: opacity 200ms ease;
 }
 .scroll-rail:hover ~ .rail-veil,
 .scroll-rail:focus-within ~ .rail-veil { opacity: 1; }
+.scroll-rail.is-dismissed ~ .rail-veil { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .scroll-rail a .rail-label { transition: opacity 120ms linear, transform 160ms ease; }
 }
