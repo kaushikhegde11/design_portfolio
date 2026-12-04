@@ -76,18 +76,17 @@
     railIo.observe(bluePanel);
   }
 
-  /* rail hit area while hovered: reaches 8px past the left edge of the
-     longest label at its hovered 1.3x size. Measured on load, after fonts
-     load and on resize only; nothing runs while the mouse moves. */
+  /* rail hit area: 8px + the longest label at its hovered 1.5x size + the
+     38px tick column. Measured on load, after fonts load and on resize
+     only; nothing runs while the mouse moves. offsetWidth ignores the
+     scale, so a resize during hover still measures the 1x width. */
   if (railEl) {
     var sizeRail = function () {
-      var railRight = railEl.getBoundingClientRect().right;
-      var far = 0;
+      var widest = 0;
       railEl.querySelectorAll(".rail-label").forEach(function (label) {
-        var b = label.getBoundingClientRect();   /* idle size, scale 1 */
-        far = Math.max(far, railRight - (b.right - b.width * 1.3));
+        widest = Math.max(widest, label.offsetWidth);
       });
-      if (far) railEl.style.setProperty("--rail-hit-open", Math.ceil(far + 8) + "px");
+      if (widest) railEl.style.setProperty("--rail-hit", Math.ceil(8 + widest * 1.5 + 38) + "px");
     };
     sizeRail();
     window.addEventListener("resize", sizeRail, { passive: true });
