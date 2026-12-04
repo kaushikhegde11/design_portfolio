@@ -106,7 +106,9 @@
   position: fixed;
   inset-block-start: 50%;
   inset-inline-end: 14px;
-  transform: translateY(-50%);
+  /* --rail-shift (experience.js) keeps the row you entered under the
+     pointer while the rows spread apart on hover */
+  transform: translateY(calc(-50% + var(--rail-shift, 0px)));
   z-index: 56;   /* above the header (50) and the page veil (55) */
   display: flex;
   flex-direction: column;
@@ -138,6 +140,14 @@
   transition: inline-size 150ms linear, opacity 150ms linear;
 }
 .scroll-rail a.is-active::after { inline-size: 28px; block-size: 3px; opacity: 1; }
+/* the rail shares .scrollspy with the nav; drop the nav's active underline
+   and square, which drew a stray line beside the current section's tick */
+.scroll-rail a.is-active { text-decoration: none; }
+.scroll-rail a.is-active::before { content: none; }
+/* hovered or focused: rows spread 10px further apart (28px -> 38px) */
+.scroll-rail:hover a,
+.scroll-rail:focus-within a { block-size: 38px; }
+.scroll-rail.is-dismissed a { block-size: 28px; }
 .scroll-rail a:hover::after { inline-size: 28px; opacity: 1; }
 /* labels: left-aligned in one column 8px inside the hit area, no box */
 .scroll-rail a .rail-label {
@@ -187,6 +197,8 @@
 .scroll-rail.is-dismissed ~ .rail-veil { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .scroll-rail a .rail-label { transition: opacity 120ms linear, transform 160ms ease; }
+  .scroll-rail { transition: transform 160ms ease; }
+  .scroll-rail a { transition: block-size 160ms ease; }
 }
 
 /* over the blue footer, invert the rail ticks to white so they stay visible */
