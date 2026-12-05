@@ -171,6 +171,29 @@ Geist Sans for body and UI, Geist Mono for labels, both loaded via `next/font/go
 3. Loading screen.
 4. Results page.
 
+### User flow
+
+Mapped from the app&#x27;s code, as the live site works in December 2026.
+
+1. **Start:** a friend sends song screenshots.
+2. **Landing:** tap Upload a screenshot. An upload card opens over the landing page.
+3. **Upload:** drop one or more screenshots. Every file must be PNG, JPEG or WebP, up to 10 MB. If any file fails the check, the whole batch is rejected.
+4. **Platforms:** choose one or more of 7 services. Apple Music, Spotify and YT Music are picked by default.
+5. **Scanning:** screenshots are read one by one. Cancel at either step returns to upload.
+6. **Outcome:**
+   - No songs found: &quot;No songs detected&quot;, try a clearer image.
+   - A request fails, or the visitor goes over 10 screenshots an hour: the whole batch is lost.
+   - Songs found: go to Results.
+7. **Results:** links per song. Switch between the services you picked. Edit or delete a row when a song is not found or misread, and its Apple link is looked up again.
+8. **End:** tap a song to open it on that service, or copy the list for Notion or Sheets, or share it.
+9. **Upload more** asks first, because a new scan replaces the list.
+
+**Known risks on the live site, with fixes in progress:**
+
+- One bad file rejects the whole batch.
+- One failed request loses every screenshot.
+- A refresh or closing the tab loses the list.
+
 ## What happened / what&#x27;s next
 
 - MVP live on Netlify, GA4 tracking usage.
