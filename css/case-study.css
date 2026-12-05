@@ -202,7 +202,8 @@ h2[id] { scroll-margin-block-start: 140px; }
   scrollbar-width: thin;
 }
 .wire-view.is-dragging { cursor: grabbing; user-select: none; }
-.wire-view img {
+.wire-view img,
+.wire-view svg {
   display: block;
   max-inline-size: none;
   inline-size: auto;
@@ -210,6 +211,9 @@ h2[id] { scroll-margin-block-start: 140px; }
   user-select: none;
   -webkit-user-drag: none;
 }
+/* User flow slide: inline SVG, sized by height like the wireframe image. */
+.wire-view .uf-svg { inline-size: auto; aspect-ratio: 4140 / 1125; }
+.deck-page--wire:has(.uf-svg) .wire-view { background: #133332; }
 .wire-view:focus-visible { outline: 2px solid var(--blueprint); outline-offset: 2px; }
 
 @media (max-width: 899px) {

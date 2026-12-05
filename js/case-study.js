@@ -38,12 +38,10 @@
   update();
 })();
 
-/* Wireframe slide: click-and-drag panning and Cmd/Ctrl + wheel zoom for
-   .wire-view (native scroll and keyboard already work). */
-(function () {
+/* Wide slides (wireframe, user flow): click-and-drag panning and Cmd/Ctrl +
+   wheel zoom for every .wire-view (native scroll and keyboard already work). */
+document.querySelectorAll('.wire-view').forEach(function (box) {
   "use strict";
-  var box = document.querySelector('.wire-view');
-  if (!box) return;
   var down = false, sx = 0, sy = 0, sl = 0, st = 0;
 
   box.addEventListener('pointerdown', function (e) {
@@ -82,4 +80,4 @@
   }, { passive: false });
   box.addEventListener('pointerup', end);
   box.addEventListener('pointercancel', end);
-})();
+});
