@@ -211,6 +211,28 @@ h2[id] { scroll-margin-block-start: 140px; }
   -webkit-user-drag: none;
 }
 .wire-view:focus-visible { outline: 2px solid var(--blueprint); outline-offset: 2px; }
+/* User flow slide: frame matches the image, so the whole flow fits the
+   column width at zoom 1 (no panning, short frame). Zoom still works. */
+.wire-view--fit { aspect-ratio: 3576 / 915; }
+.deck-caption {
+  display: flex;
+  justify-content: flex-end;
+  margin: 8px 0 0;
+}
+.deck-caption a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blueprint);
+  text-decoration: none;
+  padding: 8px 12px;
+  border: 1px solid var(--grid-line);
+}
+.deck-caption a:hover { background: var(--blueprint-tint); }
 
 @media (max-width: 899px) {
   .cs-layout--deck .cs-toc { flex-basis: auto; }
