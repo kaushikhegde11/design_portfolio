@@ -40,8 +40,8 @@
 }
 .section-title .tag {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--ink-muted);
   white-space: nowrap;
@@ -157,9 +157,9 @@
   transform: translateY(-50%);
   transform-origin: left center;
   font-family: var(--font-mono);
-  font-size: 9px;   /* 11.25px when hovered (1.25x) */
+  font-size: var(--fs-label);   /* 11.25px when hovered (1.25x) */
   line-height: 1;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--blueprint);
   white-space: nowrap;
@@ -344,12 +344,12 @@
   border-block-end: 1.5px solid var(--blueprint);
   font-family: var(--font-mono);
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--ls-label);
 }
 .cs-stack > .cs-bar:first-child { border-block-start: 1.5px solid var(--blueprint); }
 
-.cs-bar .cs-no { font-size: 11px; color: var(--ink-muted); }
-.cs-bar .cs-title { font-size: 12px; color: var(--blueprint); }
+.cs-bar .cs-no { font-size: var(--fs-label); color: var(--ink-muted); }
+.cs-bar .cs-title { font-size: var(--fs-label); color: var(--blueprint); }
 .cs-bar .proj-ico { margin-inline-start: var(--s1); color: var(--blueprint); }
 
 /* clickable bars (studies with a real page) — hover highlight + arrow */
@@ -383,8 +383,8 @@ a.cs-bar[data-brand="airbnb"]:hover .proj-ico { color: #15171C; }
 .cs-panel .cs-line { margin-block: 0 var(--s2); }
 .cs-panel .cs-key {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--ink-muted);
   display: block;

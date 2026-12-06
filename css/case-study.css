@@ -58,8 +58,8 @@
 .cs-toc { flex: 0 0 232px; position: sticky; inset-block-start: 140px; }
 .cs-toc-title {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--ink-muted);
   margin: 0 0 var(--s2);
@@ -72,8 +72,8 @@
   min-block-size: 44px;
   padding: 4px 0;
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--blueprint);
   text-decoration: none;
@@ -105,9 +105,9 @@
   position: absolute;
   inset-inline-start: 2px;
   color: var(--blueprint);
-  font-size: 11px;
+  font-size: var(--fs-label);
 }
-.cs-note { margin-block-start: var(--s3); padding-inline-start: 14px; border-inline-start: 2px solid var(--blueprint-fill); color: var(--blueprint); font-size: 0.95em; }
+.cs-note { margin-block-start: var(--s3); padding-inline-start: 14px; border-inline-start: 2px solid var(--blueprint-fill); color: var(--blueprint); font-size: var(--fs-body); }
 
 .cs-content { flex: 1 1 auto; min-inline-size: 0; display: flex; flex-direction: column; gap: var(--s5); }
 .cs-section {
@@ -167,8 +167,8 @@ h2[id] { scroll-margin-block-start: 140px; }
   align-items: center;
   min-block-size: 44px;
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--blueprint);
   text-decoration: none;
@@ -224,8 +224,8 @@ h2[id] { scroll-margin-block-start: 140px; }
   align-items: center;
   min-block-size: 44px;
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--blueprint);
   text-decoration: none;
@@ -251,14 +251,14 @@ h2[id] { scroll-margin-block-start: 140px; }
    ============================================================================ */
 .cs-meta {
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--ink-muted);
   margin: var(--s2) 0 0;
 }
 .cs-meta a { color: var(--blueprint); }
-.cs-lede { max-inline-size: 62ch; font-size: 1.12em; margin: var(--s3) 0 0; }
+.cs-lede { max-inline-size: 62ch; font-size: var(--fs-lede); margin: var(--s3) 0 0; }
 
 .cs-story .cs-section { grid-template-columns: minmax(0, 1fr); row-gap: var(--s3); }
 .cs-story .cs-section > .cs-text { max-inline-size: 64ch; padding-inline-end: 0; }
@@ -276,8 +276,8 @@ h2[id] { scroll-margin-block-start: 140px; }
   display: block;
   margin-block-end: var(--s1);
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--blueprint);
 }
@@ -290,21 +290,21 @@ h2[id] { scroll-margin-block-start: 140px; }
 }
 .cs-shot figcaption {
   margin-block-start: var(--s2);
-  font-size: 0.95em;
+  font-size: var(--fs-small);
   color: var(--ink-muted);
 }
 .cs-shot--narrow { max-inline-size: 520px; }
 
 .cs-dropped { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
 .cs-dropped > li { border: 1px solid var(--grid-line); padding: var(--s3); }
-.cs-dropped h3 { margin: 0 0 var(--s1); font-size: 1.05em; }
+.cs-dropped h3 { margin: 0 0 var(--s1); font-size: var(--fs-mono-head); }
 .cs-dropped .cs-why { margin: var(--s1) 0 0; color: var(--ink-muted); }
 .cs-dropped .cs-label {
   display: block;
   margin-block-end: 6px;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--blueprint);
 }
@@ -358,7 +358,7 @@ h2[id] { scroll-margin-block-start: 140px; }
 .cs-pair-ai { grid-area: ai; }
 .cs-pair-text p { margin: 0; }
 .cs-pair .cs-shot { padding: 10px; }
-.cs-pair .cs-shot figcaption { font-size: 0.9em; margin-block-start: 8px; }
+.cs-pair .cs-shot figcaption { font-size: var(--fs-small); margin-block-start: 8px; }
 
 @media (max-width: 899px) {
   .cs-story .cs-section--side { grid-template-columns: minmax(0, 1fr); }
@@ -372,24 +372,24 @@ h2[id] { scroll-margin-block-start: 140px; }
 }
 
 /* Story case studies read 2px larger than the rest of the site. */
-.cs-story .cs-content.prose { font-size: 21px; }
-.cs-lede { font-size: 23px; }
-.cs-meta { font-size: 14px; }
-.cs-story .cs-toc-list a { font-size: 14px; }
-.cs-story .cs-section h2 { font-size: 15px; }
-.cs-story .cs-dropped h3 { font-size: 20px; }
-.cs-story .cs-shot figcaption { font-size: 19px; }
-.cs-story .metric .num { font-size: 24px; }
+.cs-story .cs-content.prose { font-size: var(--fs-body); }
+.cs-lede { font-size: var(--fs-lede); }
+.cs-meta { font-size: var(--fs-label); }
+.cs-story .cs-toc-list a { font-size: var(--fs-label); }
+.cs-story .cs-section h2 { font-size: var(--fs-mono-head); }
+.cs-story .cs-dropped h3 { font-size: var(--fs-mono-head); }
+.cs-story .cs-shot figcaption { font-size: var(--fs-small); }
+.cs-story .metric .num { font-size: var(--fs-number); }
 .cs-story .metric .what,
-.cs-story .fig > figcaption { font-size: 13px; }
+.cs-story .fig > figcaption { font-size: var(--fs-label); }
 
 /* Dropped design decisions: fixed / why dropped / kept, label over text. */
 .cs-verdict { margin: var(--s2) 0 0; display: grid; gap: 4px; }
 .cs-verdict dt {
   margin-block-start: var(--s1);
   font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.08em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--blueprint);
 }

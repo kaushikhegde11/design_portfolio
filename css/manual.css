@@ -65,6 +65,23 @@
   --font-serif: "Cormorant", "Iowan Old Style", Georgia, serif;
   --font-mono: "Drafting Mono", "SF Mono", "Menlo", monospace;
 
+  /* Type scale: ten sizes, three letter-spacings. Every font-size and
+     letter-spacing in the site reads from these; hierarchy inside the mono
+     labels comes from colour (blueprint vs ink-muted) and weight, not size. */
+  --fs-display: clamp(24px, 3.5vw, 44px); /* Silkscreen h1 */
+  --fs-wordmark: clamp(20px, 2.6vw, 34px); /* Silkscreen wordmark */
+  --fs-lede: 23px;      /* Cormorant: case-study lede */
+  --fs-title: 26px;     /* Cormorant Bold: card titles */
+  --fs-body: 19px;      /* Cormorant: all reading text */
+  --fs-small: 17px;     /* Cormorant: captions, experience bullets */
+  --fs-mono-head: 13px; /* Drafting Mono Bold: h2/h3, card + menu headings */
+  --fs-label: 12px;     /* Drafting Mono: labels, nav, buttons, tags, meta */
+  --fs-number: 24px;    /* Drafting Mono: metric figures */
+  --fs-reader: clamp(14px, 1.2vw, 18px); /* Drafting Mono: machine view */
+  --ls-display: 0.08em; /* Silkscreen */
+  --ls-label: 0.12em;   /* uppercase mono */
+  --ls-mono: 0.04em;    /* sentence-case mono */
+
   /* cone-cell accents for the about spec stack (red / green / blue / ink) */
   --c-skills: #D64550;
   --c-tools: #2FA65A;
@@ -161,7 +178,7 @@ html {
 body {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 19px;
+  font-size: var(--fs-body);
   line-height: 1.55;
   color: var(--ink);
   counter-reset: fig;
@@ -176,10 +193,10 @@ h1, h2, h3 { margin: 0 0 var(--s2); }
 
 h1 {
   font-family: var(--font-display);
-  font-size: clamp(24px, 3.5vw, 44px);
+  font-size: var(--fs-display);
   font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--ls-display);
   color: var(--blueprint);
   line-height: 1.1;
 }
@@ -188,11 +205,11 @@ h2, h3 {
   font-family: var(--font-mono);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--ls-label);
   color: var(--blueprint);
 }
-h2 { font-size: 13px; }
-h3 { font-size: 12px; }
+h2 { font-size: var(--fs-mono-head); }
+h3 { font-size: var(--fs-mono-head); }
 
 p { margin: 0 0 var(--s2); }
 
@@ -216,9 +233,9 @@ p { margin: 0 0 var(--s2); }
 .mono,
 .label {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--fs-label);
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--ls-label);
   color: var(--blueprint);
 }
 
@@ -246,9 +263,9 @@ hr, .rule-hatch {
   background: var(--stamp-bg);
   color: var(--stamp-ink);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--fs-label);
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--ls-label);
   text-decoration: none;
 }
 .skip-link:focus { inset-block-start: var(--s2); }
@@ -288,9 +305,9 @@ hr, .rule-hatch {
 
 .wordmark {
   font-family: var(--font-display);
-  font-size: clamp(20px, 2.6vw, 34px);
+  font-size: var(--fs-wordmark);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--ls-display);
   color: var(--blueprint);
   text-decoration: none;
   line-height: 1;
@@ -340,14 +357,14 @@ hr, .rule-hatch {
 
 .masthead-right {
   text-align: end;
-  font-size: 15px;
+  font-size: var(--fs-small);
   line-height: 1.35;
 }
 .masthead-right .subtitle {
   display: block;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--blueprint);
   margin-block-end: 4px;
@@ -382,8 +399,8 @@ hr, .rule-hatch {
   justify-content: space-between;
   padding: 0 7px;
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   color: var(--paper);
 }
 .site-nav .nav-indicator.is-ready {
@@ -404,9 +421,9 @@ hr, .rule-hatch {
 
 .site-nav a {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--fs-label);
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--ls-label);
   color: var(--blueprint);
   text-decoration: none;
   padding: 8px 10px;
@@ -452,8 +469,8 @@ hr, .rule-hatch {
 .page-title-block { margin-block-end: var(--s3); }
 .page-no {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   color: var(--ink-muted);
   text-transform: uppercase;
   display: block;
@@ -478,8 +495,8 @@ hr, .rule-hatch {
 /* service-history role meta line (About Me) */
 .svc-meta {
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.04em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-mono);
   color: var(--ink-muted);
   margin: 2px 0 10px;
 }
@@ -528,17 +545,17 @@ hr, .rule-hatch {
   gap: 6px;
 }
 .svc-card-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.svc-card h3 { margin: 2px 0 0; font-size: 1rem; }
+.svc-card h3 { margin: 2px 0 0; font-size: var(--fs-mono-head); }
 .svc-card .svc-meta { margin: 0 0 6px; }
 .svc-span {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  font-size: var(--fs-label); letter-spacing: var(--ls-label); text-transform: uppercase;
   color: var(--stamp-ink); background: var(--stamp-bg); padding: 2px 7px;
 }
 .svc-dur {
   font-family: var(--font-mono);
-  font-size: 11px; letter-spacing: 0.06em;
+  font-size: var(--fs-label); letter-spacing: var(--ls-mono);
   color: var(--blueprint);
 }
 
@@ -548,7 +565,7 @@ hr, .rule-hatch {
   flex: 0 0 clamp(140px, 15vw, 172px);
   position: relative;
   padding-block-start: 12px;
-  font-size: calc(0.92rem + 2px);
+  font-size: var(--fs-small);
   line-height: 1.4;
 }
 .svc-bul::before {
@@ -573,7 +590,7 @@ hr, .rule-hatch {
 .svc-strip .svc-yr {
   position: relative;
   font-family: var(--font-mono);
-  font-size: 13px; font-weight: 700; letter-spacing: 0.08em;
+  font-size: var(--fs-mono-head); font-weight: 700; letter-spacing: var(--ls-label);
   color: var(--blueprint);
   padding-block-start: 8px;
 }
@@ -586,7 +603,7 @@ hr, .rule-hatch {
 }
 
 .svc-hint {
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em;
+  font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: var(--ls-mono);
   color: var(--ink-muted); margin-block-start: 8px;
 }
 
@@ -603,9 +620,9 @@ hr, .rule-hatch {
 .fig > figcaption,
 .fig-caption {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--fs-label);
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--ls-label);
   color: var(--blueprint);
   margin-block-start: var(--s2);
 }
@@ -628,9 +645,9 @@ hr, .rule-hatch {
   display: flex;
   align-items: center;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--fs-label);
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--ls-label);
   color: var(--blueprint);
   white-space: nowrap;
   text-decoration: none;
@@ -681,9 +698,9 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
   padding: 0;
   display: none;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--fs-label);
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--ls-label);
   color: var(--blueprint);
 }
 .callout-list li { padding-block: 4px; border-block-end: 1px solid var(--grid-line); }
@@ -751,7 +768,7 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
   padding: 16px 18px;
   font-family: var(--font-mono);
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: var(--ls-label);
   color: var(--ink);
 }
 .spec-icon {
@@ -769,13 +786,13 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.spec-label { font-size: 13px; font-weight: 700; }
+.spec-label { font-size: var(--fs-mono-head); font-weight: 700; letter-spacing: var(--ls-label); }
 .spec-body p {
   margin: 0;
   padding: 0 18px 16px 58px;
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   color: var(--ink-muted);
 }
 /* each listed thing on its own row with its own icon */
@@ -792,8 +809,8 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
   align-items: center;
   gap: 11px;
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--ink-muted);
 }
@@ -861,9 +878,9 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
    and they read as pressable */
 .explode .layer .layer-label {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--fs-mono-head);
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--blueprint);
   background: var(--paper);
@@ -961,8 +978,8 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
 .ph-art .tint { fill: var(--blueprint-tint); }
 .ph-art text {
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   fill: var(--blueprint);
   text-transform: uppercase;
 }
@@ -1019,14 +1036,14 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
   max-inline-size: 48ch;
   font-family: var(--font-serif);
   color: var(--ink);
-  font-size: 16px;
+  font-size: var(--fs-small);
   line-height: 1.45;
 }
 .tempo-arrow {
   align-self: flex-end;
   font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--blueprint);
   text-decoration: underline;
@@ -1047,8 +1064,8 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
 }
 .fig-404 .missing {
   font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--blueprint);
   border: 1px dashed var(--blueprint);
@@ -1063,8 +1080,8 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
   align-items: baseline;
   gap: var(--s1);
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--blueprint);
   text-decoration: none;
@@ -1160,8 +1177,8 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
 
 .contact-sheet figcaption {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--blueprint);
   margin-block-start: var(--s1);
@@ -1192,8 +1209,8 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
 }
 .lightbox button {
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--blueprint);
   background: var(--paper);
@@ -1240,13 +1257,13 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
 .study-row:hover .arrow { visibility: visible; }
 .study-row .study-no, .study-row .study-role, .study-row .study-year {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--blueprint);
 }
 .study-row .study-year { color: var(--ink-muted); }
-.study-row .study-title { font-weight: 700; font-size: 19px; }
+.study-row .study-title { font-weight: 700; font-size: var(--fs-body); }
 .study-row .study-problem { color: var(--ink-muted); font-style: italic; }
 
 /* project-title brand icons (GitHub/Airbnb) - shared base, reused by .cs-bar
@@ -1271,8 +1288,8 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
   grid-template-columns: max-content 1fr;
   gap: var(--s1) var(--s3);
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
 }
 .spec-sheet dt { color: var(--ink-muted); }
@@ -1286,14 +1303,14 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
 }
 .metric .num {
   font-family: var(--font-mono);
-  font-size: 22px;
+  font-size: var(--fs-number);
   color: var(--blueprint);
   display: block;
 }
 .metric .what {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--ink-muted);
 }
@@ -1309,8 +1326,8 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
 .filter-bar button,
 .view-bar button {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--blueprint);
   background: var(--paper);
@@ -1399,8 +1416,8 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
 }
 .timeline .year {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   color: var(--blueprint);
   display: block;
 }
@@ -1408,8 +1425,8 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
 .status-chip {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   border: 1px solid var(--blueprint);
   background: var(--blueprint-tint);
@@ -1427,8 +1444,8 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
   transform: translateX(-50%);
   z-index: 40;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--blueprint);
   background: var(--paper);
@@ -1447,8 +1464,8 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
   display: inline-block;
   margin-block-start: var(--s3);
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--blueprint);
   background: none;
@@ -1468,8 +1485,8 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
   gap: var(--s3);
   padding-block: var(--s4);
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
 }
 .footer-cols ul { list-style: none; margin: 0; padding: 0; }
@@ -1500,8 +1517,9 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
 .nav-overlay a {
   display: block;
   font-family: var(--font-mono);
-  font-size: 16px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-mono-head);
+  font-weight: 700;
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--blueprint);
   text-decoration: none;
@@ -1511,8 +1529,8 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
 .overlay-group-label {
   margin: var(--s5) 0 0;
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.18em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   opacity: 0.55;
 }
@@ -1521,8 +1539,8 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
 
 .menu-btn, .nav-overlay .close-btn {
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--blueprint);
   background: none;
@@ -1568,7 +1586,7 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
   .photo-tap-hint { display: block; }
 
   /* experience: show swipe hint, hide on desktop */
-  .svc-swipe-hint { display: block; font-size: 11px; letter-spacing: 0.14em; color: var(--ink-muted); margin-block-end: var(--s2); }
+  .svc-swipe-hint { display: block; font-size: var(--fs-label); letter-spacing: var(--ls-label); color: var(--ink-muted); margin-block-end: var(--s2); }
 }
 
 @media (max-width: 639px) {
@@ -1731,8 +1749,8 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
   flex-wrap: wrap;
   gap: var(--s2);
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--fb-tint);
 }
@@ -1747,13 +1765,13 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
   padding-block-start: var(--s4);
   border-block-start: 1px solid rgba(255,255,255,.35);
   font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-mono);
 }
 .fb .fb-col-h {
-  font-size: 11px;
+  font-size: var(--fs-label);
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--fb-tint);
   margin: 0 0 var(--s3);
@@ -1789,8 +1807,8 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
   margin: 0;
   color: var(--fb-tint);
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 11px;
+  letter-spacing: var(--ls-label);
+  font-size: var(--fs-label);
 }
 .fb .fb-spec dd { margin: 0; color: var(--fb-ink); }
 
@@ -1804,8 +1822,8 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
   padding-block-start: var(--s3);
   border-block-start: 1px solid rgba(255,255,255,.28);
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--fb-tint);
 }
@@ -1836,8 +1854,8 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
   align-items: center;
   gap: 4px;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.18em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--blueprint);
   text-decoration: none;
@@ -1852,7 +1870,7 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
   border: 1px solid var(--stamp-bg);
 }
 .scroll-hint .scroll-hint-arrow {
-  font-size: 16px;
+  font-size: var(--fs-small);
   line-height: 1;
   animation: scrollHintBounce 1.4s ease-in-out infinite;
 }
@@ -1923,9 +1941,9 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
   min-block-size: 44px;
   color: var(--ink-muted);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--fs-label);
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--ls-label);
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
@@ -1944,7 +1962,7 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
 @media (max-width: 420px) {
   .masthead-left { gap: var(--s1); }
   .masthead-tools, .audience-switch { gap: 8px; }
-  .audience-switch a { gap: 4px; font-size: 11px; }
+  .audience-switch a { gap: 4px; }
 }
 
 /* DESIGN GALLERY: image-only frames in the Photography contact-sheet style.
@@ -1999,8 +2017,8 @@ a.proj-card:focus-visible { outline: 2px solid var(--blueprint); outline-offset:
 }
 .proj-tag {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--blueprint);
   text-align: start;
@@ -2009,7 +2027,7 @@ a.proj-card:focus-visible { outline: 2px solid var(--blueprint); outline-offset:
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 26px;
+  font-size: var(--fs-title);
   line-height: 1.15;
   letter-spacing: 0;
   text-transform: none;
@@ -2018,15 +2036,15 @@ a.proj-card:focus-visible { outline: 2px solid var(--blueprint); outline-offset:
 .proj-desc {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 20px;
+  font-size: var(--fs-body);
   line-height: 1.5;
   color: var(--ink);
 }
 .proj-dest {
   margin-block-start: auto;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--blueprint);
   overflow-wrap: anywhere;
@@ -2040,8 +2058,8 @@ a.proj-card:focus-visible { outline: 2px solid var(--blueprint); outline-offset:
 }
 .proj-btn {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   text-decoration: none;
   padding: 10px 16px;

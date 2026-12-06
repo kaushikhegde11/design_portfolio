@@ -30,8 +30,8 @@
   padding-block-end: var(--s1);
   border-block-end: 1px solid var(--grid-line);
   font-family: "Drafting Mono", ui-monospace, monospace;
-  font-size: 0.8125rem;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--blueprint);
   text-decoration: none;
