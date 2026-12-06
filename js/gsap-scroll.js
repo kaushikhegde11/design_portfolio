@@ -161,10 +161,27 @@
     };
     if (viewBar) viewBar.addEventListener("click", onView);
 
+    /* anything above the strip that changes height (the Design section's
+       grid/list switch, lazy images, web fonts) moves where the pin should
+       start. Without a refresh the strip pins at its old offset, in the
+       middle of whichever section grew. Watch every earlier section and
+       re-measure once it settles. */
+    var refreshTimer = 0;
+    var queueRefresh = function () {
+      clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(function () { ScrollTrigger.refresh(); }, 100);
+    };
+    var above = [];
+    for (var el = section.previousElementSibling; el; el = el.previousElementSibling) above.push(el);
+    var sizeWatch = typeof ResizeObserver !== "undefined" ? new ResizeObserver(queueRefresh) : null;
+    if (sizeWatch) above.forEach(function (el) { sizeWatch.observe(el); });
+
     build();
 
     teardowns.push(function () {
       if (viewBar) viewBar.removeEventListener("click", onView);
+      if (sizeWatch) sizeWatch.disconnect();
+      clearTimeout(refreshTimer);
       tear();
       /* unwrap: put the sheet back where it was, drop scaffolding */
       if (viewport.parentNode) {

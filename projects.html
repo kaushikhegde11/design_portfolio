@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/manual.css?v=73">
-<script src="js/main.js?v=31" defer></script>
+<link rel="stylesheet" href="css/manual.css?v=74">
+<script src="js/main.js?v=32" defer></script>
   <link rel="alternate" type="text/markdown" title="Markdown version" href="projects.md">
   <link rel="describedby" type="text/plain" href="llms.txt" title="Portfolio text index">
 </head>
@@ -34,7 +34,7 @@
         <svg class="ti ti-sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.6"/><line x1="12" y1="19.4" x2="12" y2="22"/><line x1="2" y1="12" x2="4.6" y2="12"/><line x1="19.4" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/></g></svg>
         <svg class="ti ti-moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
       </button>
-        <nav class="audience-switch" aria-label="Reading mode"><a href="projects.html" aria-current="page"><span aria-hidden="true">[X]</span> HUMAN</a><a href="machine-projects.html"><span aria-hidden="true">[ ]</span> MACHINE</a></nav></div>
+        <nav class="audience-switch" aria-label="Reading mode"><a href="projects.html" aria-current="page">HUMAN</a><a href="machine-projects.html">MACHINE</a></nav></div>
     </div>
     <p class="masthead-right">
       <span class="subtitle">Design and photography with a curious mind.</span>
@@ -42,7 +42,7 @@
   </div>
   <div class="rule-hatch" aria-hidden="true"></div>
   <div class="wrap">
-    <button class="menu-btn" aria-expanded="false" aria-controls="nav-overlay">[ Menu ]</button>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-overlay">Menu</button>
     <nav class="site-nav" aria-label="Primary">
       <ul>
         <li><a href="index.html">Home</a></li>
@@ -56,7 +56,7 @@
 </header>
 
 <div class="nav-overlay" id="nav-overlay" role="dialog" aria-modal="true" aria-label="Menu">
-  <button class="close-btn">[ Close ]</button>
+  <button class="close-btn">Close</button>
   <ul>
     <li><a href="index.html">Home</a></li>
     <li><a href="projects.html">Projects</a></li>
@@ -80,21 +80,23 @@
         <div class="proj-head"><h2 class="proj-title">Cutting a 3-hour password wait out of checking your PF balance</h2><span class="proj-tag">Case study · Prototype</span></div>
         <p class="proj-desc">Checking my PF balance on EPFO took two sign-ins on two websites, and a new password could take 3 hours to work. Nidhi is an unofficial redesign with one sign-in and the balance on the first screen.</p>
         <div class="proj-actions">
-          <a class="proj-btn" href="case-study-nidhi.html">View case study</a>
-          <a class="proj-btn proj-btn--ghost" href="https://nidhi-epfo-portal.kaey-codes.chatgpt.site/#login" target="_blank" rel="noopener">Open prototype ↗</a>
+          <a class="proj-btn proj-btn--ghost" href="https://nidhi-epfo-portal.kaey-codes.chatgpt.site/#login" target="_blank" rel="noopener">View website ↗</a>
+          <a class="proj-btn" href="case-study-nidhi.html">View project</a>
         </div>
       </article>
-      <a class="proj-card" href="case-study-airbnb.html">
+      <article class="proj-card" data-case="case-study-airbnb.html">
         <div class="proj-head"><h2 class="proj-title">Helping guests find their stay details after they pay</h2><span class="proj-tag">UX case study · Airbnb</span></div>
         <p class="proj-desc">Messaging my host after booking took 4 taps and 2 full-screen scrolls. A reordered trip screen puts it on the first screen, with two smaller fixes for Search and photos.</p>
-        <span class="proj-dest">Case study →</span>
-      </a>
+        <div class="proj-actions">
+          <a class="proj-btn" href="case-study-airbnb.html">View project</a>
+        </div>
+      </article>
       <article class="proj-card" data-case="design-find-the-tempo.html" data-live="https://findthetempo.netlify.app">
         <div class="proj-head"><h2 class="proj-title">Find the Tempo</h2><span class="proj-tag">Web app · Next.js</span></div>
         <p class="proj-desc">Turns a screenshot of a song list into links you can play. OCR reads each track and artist, then builds one search link per streaming service, with no paid APIs.</p>
         <div class="proj-actions">
-          <a class="proj-btn" href="https://findthetempo.netlify.app" target="_blank" rel="noopener">Visit website ↗</a>
-          <a class="proj-btn proj-btn--ghost" href="design-find-the-tempo.html">View project</a>
+          <a class="proj-btn proj-btn--ghost" href="https://findthetempo.netlify.app" target="_blank" rel="noopener">View website ↗</a>
+          <a class="proj-btn" href="design-find-the-tempo.html">View project</a>
         </div>
       </article>
       <a class="proj-card" href="https://github.com/kaushikhegde11/OpenBoard" target="_blank" rel="noopener">
@@ -106,7 +108,7 @@
   </article>
 </main>
 
-<a class="back-top" href="#">[ ↑ Back to top ]</a>
+<a class="back-top" href="#">↑ Back to top</a>
 
 <footer class="site-footer fb" aria-label="Site footer">
   <div class="fb-ruler" aria-hidden="true"></div>
@@ -118,7 +120,7 @@
       <span class="crop crop-br" aria-hidden="true"></span>
       <div class="fb-head">
         <span class="fb-tag">Bengaluru · IST</span>
-        <a class="fb-tag fb-cv" href="Kaushik-Hegde-CV.pdf" download>[ Download CV ]</a>
+        <a class="fb-tag fb-cv" href="Kaushik-Hegde-CV.pdf" download>Download CV</a>
       </div>
       <div class="fb-cols">
         <div class="fb-col" aria-label="Contact links">

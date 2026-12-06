@@ -193,8 +193,7 @@ def mode_switch(human, machine, active):
     for name, target in [('Human', human), ('Machine', machine)]:
         selected = name.lower() == active
         current = ' aria-current="page"' if selected else ''
-        mark = '[X]' if selected else '[ ]'
-        links.append('<a href="' + target + '"' + current + '><span aria-hidden="true">' + mark + '</span> ' + name.upper() + '</a>')
+        links.append('<a href="' + target + '"' + current + '>' + name.upper() + '</a>')
     return '<nav class="audience-switch" aria-label="Reading mode">' + ''.join(links) + '</nav>'
 
 for html_name, md_name in MAPPING.items():

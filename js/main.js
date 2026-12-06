@@ -394,8 +394,8 @@
         return;
       }
       indicator.style.opacity = "1";
-      /* 9px each side so the [ ] brackets flank the text, not overlap it */
-      var pad = 9;
+      /* the pill matches the link's own box (no brackets to make room for) */
+      var pad = 0;
       indicator.style.width = active.offsetWidth + pad * 2 + "px";
       indicator.style.height = active.offsetHeight + "px";
       indicator.style.transform =
