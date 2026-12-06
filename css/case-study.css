@@ -372,13 +372,13 @@ h2[id] { scroll-margin-block-start: 140px; }
 }
 
 /* Story case studies read 2px larger than the rest of the site. */
-.cs-story .cs-content.prose { font-size: 19px; }
-.cs-lede { font-size: 21px; }
+.cs-story .cs-content.prose { font-size: 21px; }
+.cs-lede { font-size: 23px; }
 .cs-meta { font-size: 14px; }
 .cs-story .cs-toc-list a { font-size: 14px; }
 .cs-story .cs-section h2 { font-size: 15px; }
 .cs-story .cs-dropped h3 { font-size: 20px; }
-.cs-story .cs-shot figcaption { font-size: 17px; }
+.cs-story .cs-shot figcaption { font-size: 19px; }
 .cs-story .metric .num { font-size: 24px; }
 .cs-story .metric .what,
 .cs-story .fig > figcaption { font-size: 13px; }
