@@ -399,3 +399,10 @@ a.cs-bar[data-brand="airbnb"]:hover .proj-ico { color: #15171C; }
 /* the footer's own back-to-top link was removed, so the centered floating
    button now stays visible at the footer too (no .at-footer hide). */
 
+/* Home intro copy: two short lines, set larger than body text. */
+.hero-spread .hero-lede {
+  font-size: var(--fs-title);
+  line-height: 1.4;
+  text-align: start;   /* justified, the big size opens wide word gaps */
+  hyphens: manual;
+}

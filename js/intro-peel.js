@@ -22,7 +22,7 @@ const WORDS = ['UI/UX', 'Product', 'Graphic'];
 const PAPER = '#FFF3A6';        // one light yellow for every note
 const INK = '#2340D9';
 const FIRST_PEEL_MS = 2500;     // after the page's load event
-const CYCLE_MS = 2300;          // one peel every 2.3 s after that
+const CYCLE_MS = 1500;          // one peel every 1.5 s after that
 const PEEL_MS = 820;            // bottom edge lifts → glue strip lets go
 const TILT = 3 * Math.PI / 180; // matches CSS rotate(-3deg) (y-up world = CCW)
 const CAM_D = 1400;             // camera distance in CSS px (perspective)

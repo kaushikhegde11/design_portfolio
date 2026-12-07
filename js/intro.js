@@ -59,7 +59,7 @@ function init() {
   root.classList.add('intro-locked');
   root.dataset.intro = '0';
 
-  import('./intro-peel.js');
+  import('./intro-peel.js?v=2');   // bump with intro-peel.js changes (cache)
 
   const hold = (on) => dispatchEvent(new CustomEvent('peel:hold', { detail: on }));
   const clamp01 = (v) => Math.min(1, Math.max(0, v));
