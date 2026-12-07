@@ -105,7 +105,11 @@
 .scroll-rail {
   position: fixed;
   inset-block-start: 50%;
-  inset-inline-end: 14px;
+  /* flush with the window edge, so the strip between the ticks and the edge
+     is part of the hit area (a pointer thrown to the edge lands on the rail);
+     the ticks keep their 14px inset via --rail-edge on the links */
+  inset-inline-end: 0;
+  --rail-edge: 14px;
   /* centred on the viewport, so on hover the rows spread evenly up and
      down from the rail's centre */
   transform: translateY(-50%);
@@ -122,7 +126,7 @@
   /* hit area, at rest and on hover: 8px + the longest label at 1.25x + the
      32px tick column (--rail-hit, set by experience.js). 24px tall with no
      gap, so the rail is one hit area. Ticks stay pinned right. */
-  inline-size: var(--rail-hit, 150px);
+  inline-size: calc(var(--rail-hit, 150px) + var(--rail-edge));
   block-size: 24px;
   position: relative;
   text-decoration: none;
@@ -131,7 +135,7 @@
   content: "";
   position: absolute;
   inset-block-start: 50%;
-  inset-inline-end: 0;
+  inset-inline-end: var(--rail-edge);
   inline-size: 14.4px;   /* ticks at 0.8x: 18 -> 14.4, 28 -> 22.4 */
   block-size: 2px;
   background: var(--blueprint);
