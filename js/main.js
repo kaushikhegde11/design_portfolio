@@ -334,7 +334,8 @@
     var updateProgress = function () {
       var doc = document.documentElement;
       var max = doc.scrollHeight - window.innerHeight;
-      progress.style.width = max > 0 ? (window.scrollY / max) * 100 + "%" : "0";
+      /* scaleX, not width: a transform skips layout on every scroll frame */
+      progress.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0).toFixed(4) + ")";
     };
     var progressTick = false;
     var onProgress = function () {

@@ -17,14 +17,17 @@
   if (headerEl) {
     var root = document.documentElement;
     var headTick = false;
+    var lastHead = -1;
     var setHead = function () {
       headTick = false;
       /* the home page's nav row overlays the page once revealed (css/figures.css); count it */
       var navEl = headerEl.classList.contains("nav-revealed") ? headerEl.querySelector(".nav-reveal-inner") : null;
-      root.style.setProperty(
-        "--head-now",
-        Math.round(headerEl.getBoundingClientRect().height + (navEl ? navEl.offsetHeight : 0)) + "px"
-      );
+      var h = Math.round(headerEl.getBoundingClientRect().height + (navEl ? navEl.offsetHeight : 0));
+      /* Write only when it changes: a custom property on <html> restyles the
+         whole page, and this runs on every scroll frame. */
+      if (h === lastHead) return;
+      lastHead = h;
+      root.style.setProperty("--head-now", h + "px");
     };
     var queueHead = function () {
       if (!headTick) {

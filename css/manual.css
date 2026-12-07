@@ -276,7 +276,9 @@ hr, .rule-hatch {
   inset-block-start: 0;
   inset-inline-start: 0;
   block-size: 2px;
-  inline-size: 0;
+  inline-size: 100%;
+  transform: scaleX(0);       /* main.js scales it with the scroll */
+  transform-origin: left center;
   background: var(--blueprint);
   z-index: 60;
 }
