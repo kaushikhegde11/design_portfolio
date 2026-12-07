@@ -1,0 +1,190 @@
+/* Home-page scroll intro (index.html only; js/intro.js + js/intro-peel.js).
+ *
+ *   "I'm Kaushik, a [note] designer" + a welcome line, with peeling notes.
+ *   Scrolling wipes everything except "Kaushik" right to left; the next
+ *   scroll flies "Kaushik" into the header wordmark and the page fades in.
+ *
+ * Everything here is scoped to html.intro-on, which a tiny script in the
+ * <head> adds only when the intro should play (a fresh visit or a reload,
+ * no #hash, not arriving from another page of the site). Without it, or
+ * without JS, the home page renders exactly as before.
+ *
+ * State lives on <html>: data-intro="0" (hero / wiping), "1" (wiped),
+ * "2" (site); .intro-locked stops page scrolling until stage 2.
+ */
+
+/* ------------------------------------------------------------ off by default */
+.intro, #intro-canvas { display: none; }
+
+html.intro-on {
+  --note-w: 2.6em;
+  --note-h: 1.7em;
+  --note-tilt: -3deg;
+  --type-ms: 1000ms;   /* welcome line reveal (intro.js reads it) */
+  --morph-ms: 1000ms;  /* name → wordmark flight (intro.js sets it) */
+  --reveal-ms: 700ms;
+  scrollbar-gutter: stable;   /* unlocking the scroll doesn't shift the layout */
+}
+html.intro-locked, html.intro-locked body { overflow: hidden; overscroll-behavior: none; }
+
+/* --------------------------------------------------------------- the page */
+/* Until stage 2 the page is invisible (but laid out, so nothing jumps), and
+   only the wordmark's "Kaushik" is waiting for the flight to land. */
+html.intro-on:not([data-intro="2"]) .site-header { background: transparent; }
+html.intro-on .wm-first { display: inline-block; transform-origin: 50% 50%; }
+html.intro-on:not([data-intro="2"]) .wm-first { opacity: 0; }
+
+html.intro-on .wm-rest,
+html.intro-on .masthead-tools,
+html.intro-on .masthead-right,
+html.intro-on .site-header .rule-hatch,
+html.intro-on .nav-reveal,
+html.intro-on .progress,
+html.intro-on .scroll-rail,
+html.intro-on .rail-veil,
+html.intro-on #main,
+html.intro-on .site-footer {
+  transition:
+    opacity var(--reveal-ms) cubic-bezier(.2, .7, .2, 1) var(--d, 0ms),
+    translate var(--reveal-ms) cubic-bezier(.2, .7, .2, 1) var(--d, 0ms);
+}
+html.intro-on:not([data-intro="2"]) :is(.wm-rest, .masthead-tools, .masthead-right,
+  .site-header .rule-hatch, .nav-reveal, .progress, .scroll-rail, .rail-veil,
+  #main, .site-footer) {
+  opacity: 0;
+  pointer-events: none;
+  transition-delay: 0ms;
+}
+html.intro-on:not([data-intro="2"]) #main { translate: 0 18px; }
+
+/* stage 2: each piece comes in on its own beat, after the name lands */
+html.intro-on .wm-rest { --d: 700ms; }
+html.intro-on .site-header .rule-hatch { --d: 560ms; }
+html.intro-on .masthead-tools,
+html.intro-on .masthead-right { --d: 640ms; }
+html.intro-on .nav-reveal { --d: 720ms; }
+html.intro-on #main { --d: 800ms; }
+html.intro-on :is(.progress, .scroll-rail, .rail-veil, .site-footer) { --d: 900ms; }
+
+/* ---------------------------------------------------------------- the intro */
+html.intro-on .intro {
+  display: grid;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  align-content: center;
+  --pad: clamp(16px, 7vw, 120px);
+  padding: 0 var(--pad);
+  color: var(--ink);
+}
+html.intro-on[data-intro="2"] .intro.is-done { visibility: hidden; }
+
+/* Same face, case and tracking as the header wordmark, so the name can
+   fly straight into it. */
+.intro-headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  /* shrinks only when the one line (~20.2em) wouldn't fit */
+  font-size: min(clamp(18px, 4.3vw, 64px), calc((100vw - 2 * var(--pad)) / 20.4));
+  line-height: 1.75;
+  letter-spacing: var(--ls-display);
+  text-transform: uppercase;
+}
+.intro-headline .line { display: block; white-space: nowrap; }
+
+/* The wipe: one soft-edged mask gradient shared by every piece (.wipe).
+   intro.js sets --wipe (the edge's x in viewport px) on <html>, and each
+   piece's own --l (its left edge), so the gradient lines up across the
+   words, the note, the welcome line and the canvas. */
+.intro .fade { display: inline-block; }
+html.wiping .intro .wipe,
+html.wiping #intro-canvas {
+  --edge: calc((var(--wipe) - var(--l, 0)) * 1px);
+  -webkit-mask-image: linear-gradient(to right, #000 calc(var(--edge) - var(--soft) * 1px), transparent var(--edge));
+          mask-image: linear-gradient(to right, #000 calc(var(--edge) - var(--soft) * 1px), transparent var(--edge));
+}
+html.wiped #intro-canvas { visibility: hidden; }   /* a mid-fall note can't linger past the edge */
+
+.intro-name { display: inline-block; transform-origin: 50% 50%; }
+html.intro-on[data-intro="2"] .intro-name { opacity: 0; }
+
+.intro-slot {
+  position: relative;
+  display: inline-block;
+  width: calc(var(--note-w) + 0.35em);
+  height: 1em;
+  vertical-align: -0.12em;
+}
+.intro-note {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: var(--note-w);
+  height: var(--note-h);
+  margin: calc(var(--note-h) / -2) 0 0 calc(var(--note-w) / -2);
+  transform: rotate(var(--note-tilt));
+  background: #FFF3A6;
+  box-shadow: 3px 4px 7px rgba(13, 15, 33, .22);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  font-family: "Caveat", "Bradley Hand", cursive;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #2340D9;
+  padding-top: 0.1em;
+  user-select: none;
+}
+.intro-note span { font-size: 0.63em; transform: rotate(-2.5deg); display: block; }
+html.gl-ready .intro-note { visibility: hidden; }
+
+/* "Welcome to my website space …": types in left to right once the page is
+   ready, then "website" is struck through as soon as it's fully shown. */
+.intro-welcome {
+  margin: 1.6em 0 0;
+  font-family: "Taprom", var(--font-display);
+  font-size: clamp(18px, 2.1vw, 32px);   /* Taprom runs small */
+  line-height: 1.5;
+  color: var(--ink);
+  clip-path: inset(0 100% 0 0);
+}
+.intro-welcome.in { animation: intro-type-in var(--type-ms) linear forwards; }
+@keyframes intro-type-in { to { clip-path: inset(0 0 0 0); } }
+.intro-strike { position: relative; color: color-mix(in srgb, var(--ink) 38%, transparent); }
+.intro-strike::after {
+  content: "";
+  position: absolute;
+  left: -0.08em; right: -0.08em; top: 52%;
+  height: max(2px, 0.09em);
+  background: var(--blueprint);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.intro-welcome.struck .intro-strike::after {
+  transform: scaleX(1);
+  transition: transform 260ms cubic-bezier(.3, .7, .3, 1);
+}
+
+html.intro-on #intro-canvas {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 70;
+}
+html.intro-on[data-intro="2"] #intro-canvas { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.intro-on { --reveal-ms: 1ms; }
+  html.intro-on:not([data-intro="2"]) #main { translate: none; }
+  .intro-welcome.in { animation-duration: 1ms; }
+  .intro-welcome.struck .intro-strike::after { transition-duration: 1ms; }
+}
+@media print {
+  .intro, #intro-canvas { display: none !important; }
+  html.intro-on :is(.wm-first, .wm-rest, .masthead-tools, .masthead-right, .site-header .rule-hatch,
+    .nav-reveal, #main, .site-footer) { opacity: 1 !important; translate: none !important; }
+}

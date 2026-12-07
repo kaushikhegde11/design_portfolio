@@ -7,6 +7,8 @@
   <script>if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQC3R9TT');}</script>
   <!-- End Google Tag Manager -->
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <!-- Scroll intro gate: play on a fresh visit or a reload (not from another page of the site, not with a #hash; ?intro forces it). Fails safe after 6 s if js/intro.js never starts. -->
+  <script>try{(function(d,l){var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0],t=n?n.type:"navigate",r=document.referrer,s=false;try{s=!!r&&new URL(r).origin===l.origin}catch(e){}var f=/[?&]intro\b/.test(l.search);if(f||(!l.hash&&(t==="reload"||(t==="navigate"&&!s)))){d.classList.add("intro-on","intro-locked");d.setAttribute("data-intro","0");setTimeout(function(){if(!window.__intro){d.classList.remove("intro-on","intro-locked");d.removeAttribute("data-intro")}},6000)}})(document.documentElement,location)}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kaushik Hegde - UI/UX Designer &amp; Design Engineer in Bengaluru</title>
   <meta name="description" content="UI/UX designer and front-end design engineer in Bengaluru. Mechanical engineer turned designer; I&#39;m open to UI/UX and design-engineering roles.">
@@ -39,15 +41,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
+  <!-- scroll intro: handwriting for the sticky notes (subset to their glyphs) + the welcome line -->
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap&text=UI%2FXProductGraphic" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Taprom&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/manual.css?v=74">
   <link rel="stylesheet" href="css/experience.css?v=24">
   <link rel="stylesheet" href="css/figures.css?v=11">
+  <link rel="stylesheet" href="css/intro.css?v=1">
   <script src="js/main.js?v=32" defer></script>
   <script src="js/experience.js?v=10" defer></script>
   <script src="js/figures.js?v=5" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="js/gsap-scroll.js?v=7" defer></script>
+  <script type="module" src="js/intro.js?v=1"></script>
   <link rel="alternate" type="text/markdown" title="Markdown version" href="portfolio.md">
   <link rel="describedby" type="text/plain" href="llms.txt" title="Portfolio text index">
 </head>
@@ -62,7 +69,7 @@
   <header class="site-header">
     <div class="wrap masthead">
       <div class="masthead-left">
-        <a class="wordmark" href="index.html">Kaushik Hegde</a>
+        <a class="wordmark" href="index.html"><span class="wm-first" id="wm-first">Kaushik</span> <span class="wm-rest">Hegde</span></a>
         <div class="masthead-tools"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
           <svg class="ti ti-sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.6"/><line x1="12" y1="19.4" x2="12" y2="22"/><line x1="2" y1="12" x2="4.6" y2="12"/><line x1="19.4" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/></g></svg>
           <svg class="ti ti-moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
@@ -748,6 +755,15 @@
       </div>
     </div>
   </footer>
+
+  <!-- ============================================ SCROLL INTRO (css/intro.css, js/intro.js) -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <p class="intro-headline">
+      <span class="line"><span class="fade wipe">I'm</span> <span class="intro-name" id="intro-name">Kaushik</span><span class="fade wipe">,&nbsp;a</span> <span class="intro-slot wipe" id="intro-slot"><span class="intro-note" id="intro-note"><span>UI/UX</span></span></span> <span class="fade wipe">designer</span></span>
+    </p>
+    <p class="intro-welcome wipe" id="intro-welcome">Welcome to my <span class="intro-strike">website</span> space for ideas, experiments and projects</p>
+  </div>
+  <canvas id="intro-canvas" aria-hidden="true"></canvas>
 </body>
 
 </html>
