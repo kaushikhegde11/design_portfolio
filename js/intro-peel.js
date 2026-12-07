@@ -48,6 +48,11 @@ const onLoad = (fn) => fn();
 let held = false;
 let onHold = () => {};
 addEventListener('peel:hold', (e) => { held = !!e.detail; onHold(held); });
+// Once the site is showing, intro.js parks the peel (`peel:park`, true):
+// nothing is drawn at all, not even on scroll, until it's unparked.
+let parked = false;
+let onPark = () => {};
+addEventListener('peel:park', (e) => { parked = !!e.detail; onPark(parked); });
 
 const gl = reduceMotion ? null : canvas.getContext('webgl2', {
   antialias: true, alpha: true, premultipliedAlpha: true,
@@ -74,7 +79,7 @@ function htmlFallback() {
       noteEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220 });
     };
   };
-  onLoad(() => setTimeout(function tick() { if (!held) step(); setTimeout(tick, CYCLE_MS); }, FIRST_PEEL_MS));
+  onLoad(() => setTimeout(function tick() { if (!held && !parked) step(); setTimeout(tick, CYCLE_MS); }, FIRST_PEEL_MS));
 }
 
 // ----------------------------------------------------------------- shaders
@@ -501,13 +506,13 @@ async function startGL() {
   }
 
   function kick() {
-    if (raf || document.hidden) return;
+    if (raf || parked || document.hidden) return;
     raf = requestAnimationFrame(frame);
   }
 
   function sleep() {
     clearTimeout(timer);
-    if (held || !Number.isFinite(nextPeelAt)) return;
+    if (held || parked || !Number.isFinite(nextPeelAt)) return;
     timer = setTimeout(kick, Math.max(0, (nextPeelAt - now()) * SLOW - 20));
   }
 
@@ -526,6 +531,12 @@ async function startGL() {
   onHold = (h) => {
     if (h) { clearTimeout(timer); return; }
     if (Number.isFinite(nextPeelAt)) nextPeelAt = Math.max(nextPeelAt, now() + 1200);
+    kick();
+  };
+
+  onPark = (p) => {
+    if (p) { cancelAnimationFrame(raf); raf = 0; clearTimeout(timer); return; }
+    resize();   // the window may have changed size while parked
     kick();
   };
 

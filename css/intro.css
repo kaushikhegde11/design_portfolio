@@ -34,16 +34,13 @@ html.intro-on:not([data-intro="2"]) .site-header { background: transparent; }
 html.intro-on .wm-first { display: inline-block; transform-origin: 50% 50%; }
 html.intro-on:not([data-intro="2"]) .wm-first { opacity: 0; }
 
-html.intro-on .wm-rest,
-html.intro-on .masthead-tools,
-html.intro-on .masthead-right,
-html.intro-on .site-header .rule-hatch,
-html.intro-on .nav-reveal,
-html.intro-on .progress,
-html.intro-on .scroll-rail,
-html.intro-on .rail-veil,
-html.intro-on #main,
-html.intro-on .site-footer {
+/* Only while the intro is playing: once the page has faded in, intro.js adds
+   .intro-settled and these pieces get their own transitions back (the nav,
+   rails and header hatch animate on scroll and must not inherit 0.7 s fades
+   with up to 0.9 s of delay). */
+html.intro-on:not(.intro-settled) :is(.wm-rest, .masthead-tools, .masthead-right,
+  .site-header .rule-hatch, .nav-reveal, .progress, .scroll-rail, .rail-veil,
+  #main, .site-footer) {
   transition:
     opacity var(--reveal-ms) cubic-bezier(.2, .7, .2, 1) var(--d, 0ms),
     translate var(--reveal-ms) cubic-bezier(.2, .7, .2, 1) var(--d, 0ms);
@@ -176,6 +173,8 @@ html.intro-on #intro-canvas {
   z-index: 70;
 }
 html.intro-on[data-intro="2"] #intro-canvas { visibility: hidden; }
+/* settled: drop the full-screen canvas layer entirely (the peel is parked) */
+html.intro-on.intro-settled #intro-canvas { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html.intro-on { --reveal-ms: 1ms; }

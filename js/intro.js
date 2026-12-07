@@ -59,9 +59,15 @@ function init() {
   root.classList.add('intro-locked');
   root.dataset.intro = '0';
 
-  import('./intro-peel.js?v=2');   // bump with intro-peel.js changes (cache)
+  import('./intro-peel.js?v=3');   // bump with intro-peel.js changes (cache)
 
   const hold = (on) => dispatchEvent(new CustomEvent('peel:hold', { detail: on }));
+  const park = (on) => dispatchEvent(new CustomEvent('peel:park', { detail: on }));
+  // After the page has faded in, html.intro-settled turns the reveal's slow,
+  // delayed transitions off again, so the header, rails and nav react to
+  // scrolling with their own timing for the rest of the visit.
+  const SETTLE_MS = 800;   // morph ends → last piece's delay (900) + fade (700) has passed
+  let settleTimer = 0;
   const clamp01 = (v) => Math.min(1, Math.max(0, v));
 
   // Hand the page back for good (used if something is missing).
@@ -178,16 +184,22 @@ function init() {
       stage = 2;
       const done = morph(true);
       root.dataset.intro = '2';          // header + page fade in on their delays
+      park(true);                        // canvas is hidden from here: stop drawing it
       const anims = await done;
       intro.classList.add('is-done');
       anims.forEach((x) => x.cancel());  // CSS for stage 2 now holds the end state
       root.classList.remove('intro-locked');
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => root.classList.add('intro-settled'), SETTLE_MS);
       // The page was measured while locked; let scroll-driven code re-measure.
       window.ScrollTrigger?.refresh?.();
       busy = false;
     } else if (next === 1 && stage === 2) {
       busy = true;
+      clearTimeout(settleTimer);
+      root.classList.remove('intro-settled');   // the fade-out needs the transitions back
       root.classList.add('intro-locked');
+      park(false);
       scrollTo(0, 0);
       intro.classList.remove('is-done');
       stage = 1;
