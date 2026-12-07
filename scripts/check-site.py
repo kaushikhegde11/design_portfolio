@@ -103,9 +103,11 @@ for name in pages:
         )
         if loads_now:
             upfront += size(p)
-            # fonts a loaded stylesheet pulls in (counted once per page)
+            # fonts a loaded stylesheet pulls in (counted once per page). Only
+            # the first url() of each src: counts; later ones are fallbacks
+            # the browser skips when it supports the first format.
             if p.endswith(".css"):
-                for m in re.finditer(r"url\(\s*['\"]?([^'\")?#]+\.(?:woff2?|ttf|otf))", open(p, encoding="utf-8").read()):
+                for m in re.finditer(r"src:\s*url\(\s*['\"]?([^'\")?#]+\.(?:woff2?|ttf|otf))", open(p, encoding="utf-8").read()):
                     fp = os.path.normpath(os.path.join(os.path.dirname(p), m.group(1)))
                     if fp not in seen and os.path.exists(fp):
                         seen.add(fp)
