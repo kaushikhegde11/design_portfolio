@@ -46,7 +46,12 @@
    matching `h2[id]`, and sets aria-current on the section in view.
    ============================================================================ */
 
-.cs-head { padding-block: var(--s4) 0; }
+.cs-head { padding-block: var(--s4) 0; --cs-rail: 240px; }
+/* Desktop: the title block starts where the content column starts, to the
+   right of the Contents rail. The back link stays over the rail. */
+@media (min-width: 900px) {
+  .cs-head > :not(.page-no) { margin-inline-start: calc(var(--cs-rail) + var(--s5)); }
+}
 
 .cs-layout {
   display: flex;
@@ -55,7 +60,7 @@
   padding-block: var(--s3) var(--s6);
 }
 
-.cs-toc { flex: 0 0 232px; position: sticky; inset-block-start: 140px; }
+.cs-toc { flex: 0 0 240px; position: sticky; inset-block-start: 140px; }
 .cs-toc-title {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
@@ -84,7 +89,14 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
-.cs-toc-list a[aria-current="true"]::before { content: "► "; }
+/* The marker sits in the gutter left of the rail, out of the text's way,
+   so the active label never shifts right or wraps onto a second line. */
+.cs-toc-list a { position: relative; }
+.cs-toc-list a[aria-current="true"]::before {
+  content: "►";
+  position: absolute;
+  inset-inline-start: -1.4em;
+}
 
 /* inline section number that leads each h2 */
 .cs-num { display: inline; margin: 0; color: var(--blueprint); }
@@ -148,11 +160,39 @@ h2[id] { scroll-margin-block-start: 140px; }
      </div>
    ============================================================================ */
 
-.cs-layout--deck .cs-toc { flex: 0 0 236px; }
 
 .cs-deck { flex: 1 1 auto; min-inline-size: 0; display: flex; flex-direction: column; gap: 20px; }
 
-.deck-lede { margin: 0 0 var(--s2); max-inline-size: 68ch; }
+/* Plain paragraph, left aligned, as wide as the slides. */
+.deck-lede { margin: 0; max-inline-size: none; }
+
+/* "Tools used:" row under the description: label, then each tool's logo
+   to the left of its name. */
+.deck-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s1) var(--s3);
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.deck-tools-label { color: var(--ink-muted); }
+.deck-tool { display: inline-flex; align-items: center; gap: 8px; }
+.deck-tool--claude .deck-ico { color: #D97757; }
+
+.deck-ico { inline-size: 18px; block-size: 18px; flex: none; }
+.deck-actions a .deck-ico { margin-inline-end: 8px; }
+/* GitHub keeps its own black mark; on the dark theme it takes the ink
+   colour, or it would vanish into the navy paper. */
+.deck-link--github .deck-ico { color: var(--brand-github); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .deck-link--github .deck-ico { color: var(--ink); }
+}
+:root[data-theme="dark"] .deck-link--github .deck-ico { color: var(--ink); }
 
 .deck-actions {
   display: flex;
@@ -176,6 +216,13 @@ h2[id] { scroll-margin-block-start: 140px; }
   border: 1px solid var(--grid-line);
 }
 .deck-actions a:hover { background: var(--blueprint-tint); }
+/* The same links row at the end of the deck: rule above instead of below. */
+.deck-actions--end {
+  margin-block: var(--s3) 0;
+  padding-block: var(--s3) 0;
+  border-block-end: 0;
+  border-block-start: 1px solid var(--grid-line);
+}
 
 .deck-page {
   margin: 0;
@@ -183,6 +230,29 @@ h2[id] { scroll-margin-block-start: 140px; }
   border: 1px solid var(--grid-line);
   background: var(--paper, #fff);
   padding: 10px;
+}
+/* Seamless deck (Find the Tempo): slides are cut from one continuous Figma
+   canvas, so they sit edge to edge with no gap, border or padding. The strip
+   keeps the light paper colour in both themes, so the joins never show. */
+.deck-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: #FAFAF8;
+  border: 1px solid var(--grid-line);
+}
+.deck-slide { margin: 0; scroll-margin-block-start: 140px; }
+.deck-slide img { display: block; inline-size: 100%; block-size: auto; }
+/* The video slide gets the same 80/1440 side margin as the slides. */
+.deck-slide--video { padding: 5.5556% 5.5556% 0; }
+
+/* Walkthrough loop: plays like a GIF (muted, looping, no controls). */
+.deck-video {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1440 / 900;
+  background: #f2e9d7;
 }
 .deck-page img {
   display: block;
@@ -258,7 +328,7 @@ h2[id] { scroll-margin-block-start: 140px; }
   margin: var(--s2) 0 0;
 }
 .cs-meta a { color: var(--blueprint); }
-.cs-lede { max-inline-size: 62ch; font-size: var(--fs-lede); margin: var(--s3) 0 0; }
+.cs-lede { max-inline-size: none; font-size: var(--fs-lede); margin: var(--s3) 0 0; }
 
 .cs-story .cs-section { grid-template-columns: minmax(0, 1fr); row-gap: var(--s3); }
 .cs-story .cs-section > .cs-text { max-inline-size: 64ch; padding-inline-end: 0; }
@@ -363,7 +433,6 @@ h2[id] { scroll-margin-block-start: 140px; }
 @media (max-width: 899px) {
   .cs-story .cs-section--side { grid-template-columns: minmax(0, 1fr); }
   .cs-story .cs-toc-list a { display: flex; gap: 6px; padding: 8px 12px; }
-  .cs-story .cs-toc-list a[aria-current="true"]::before { position: static; }
   .cs-pair {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "bt" "bi" "at" "ai";
@@ -394,3 +463,170 @@ h2[id] { scroll-margin-block-start: 140px; }
   color: var(--blueprint);
 }
 .cs-verdict dd { margin: 0; }
+
+/* ============================================================================
+   USER FLOW FULL-SCREEN VIEWER (Find the Tempo, slide 06)
+   A full-screen button sits over the flow on the slide image; the slide
+   itself stays one uncut image. The button opens a <dialog> with the flow at
+   full width: close (X) top left, zoom out / level / zoom in / fit, drag to
+   pan, wheel or pinch to zoom. Markup lives in design-find-the-tempo.html,
+   behaviour in js/case-study.js.
+   ============================================================================ */
+.deck-slide--flow { position: relative; }
+/* Right side, just above the flow box on the 1440 x 776 slide: right edge
+   on the box's right edge (x 1360), bottom 6px above the box (y 314). That
+   strip (x 1240-1440, y 150-308) is empty: the intro text ends at x 1226,
+   so the button never covers text or a flow node. Percentages keep it there
+   at every width. Fixed light colours: the slides stay light in both themes. */
+.deck-fs-btn {
+  position: absolute;
+  inset-block-end: calc((776 - 314) / 776 * 100% + 6px);
+  inset-inline-end: calc(80 / 1440 * 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 1px solid #2B4CFF;
+  background: #FAFAF8;
+  color: #2B4CFF;
+  cursor: pointer;
+}
+.deck-fs-btn:hover { background: #2B4CFF; color: #FAFAF8; }
+.deck-fs-btn:focus-visible { outline: 2px solid #2B4CFF; outline-offset: 2px; }
+/* Narrow screens: the empty strip shrinks, so the button gets smaller and
+   moves into the slide's right margin. An invisible ring keeps a 44px tap
+   target. */
+@media (max-width: 599px) {
+  .deck-fs-btn {
+    inline-size: 36px;
+    block-size: 36px;
+    inset-inline-end: 4px;
+    inset-block-end: calc((776 - 314) / 776 * 100% + 2px);
+  }
+  .deck-fs-btn::after { content: ""; position: absolute; inset: -4px; }
+}
+@media (max-width: 359px) {
+  .deck-fs-btn { inline-size: 30px; block-size: 30px; }
+  .deck-fs-btn::after { inset: -7px; }
+}
+
+html.fv-lock { overflow: hidden; }
+
+.flow-viewer {
+  position: fixed;
+  inset: 0;
+  inline-size: 100vw;
+  block-size: 100dvh;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+.flow-viewer[open] { display: flex; flex-direction: column; }
+.flow-viewer::backdrop { background: rgba(16, 21, 43, 0.6); }
+
+.fv-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: 10px 16px;
+  border-block-end: 1px solid var(--grid-line);
+}
+.fv-title {
+  flex: 1 1 auto;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--blueprint);
+}
+.fv-zoom { display: flex; align-items: center; gap: 8px; }
+.fv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 1px solid var(--grid-line);
+  background: var(--paper);
+  color: var(--blueprint);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.fv-btn:hover { background: var(--blueprint-tint); }
+.fv-btn:focus-visible, .fv-stage:focus-visible { outline: 2px solid var(--blueprint); outline-offset: -2px; }
+.fv-btn:disabled { opacity: 0.4; cursor: default; background: var(--paper); }
+.fv-fit { padding-inline: 12px; }
+.fv-level {
+  min-inline-size: 5ch;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
+  color: var(--ink);
+}
+
+/* The stage takes the flow's own grey, so panning past an edge never
+   shows a seam. */
+.fv-stage {
+  position: relative;
+  flex: 1 1 auto;
+  overflow: hidden;
+  background: #E5E5E5;
+  cursor: grab;
+  touch-action: none;
+}
+.fv-stage.is-dragging { cursor: grabbing; }
+.fv-img {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  max-inline-size: none;
+  transform-origin: 0 0;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.fv-stage.is-animating .fv-img { transition: transform 160ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .fv-stage.is-animating .fv-img { transition: none; }
+}
+.fv-hint {
+  position: absolute;
+  inset-block-end: 16px;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  margin: 0;
+  padding: 6px 10px;
+  background: var(--paper);
+  border: 1px solid var(--grid-line);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 300ms ease-out;
+}
+.fv-hint-touch { display: none; }
+@media (pointer: coarse) {
+  .fv-hint-fine { display: none; }
+  .fv-hint-touch { display: inline; }
+}
+/* The hint goes once the visitor has dragged or zoomed. */
+.flow-viewer.is-used .fv-hint { opacity: 0; }
+@media (max-width: 599px) {
+  .fv-bar { gap: 8px; padding: 8px; }
+  .fv-title { display: none; }
+  .fv-zoom { margin-inline-start: auto; }
+}

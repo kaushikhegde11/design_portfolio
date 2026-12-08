@@ -8,7 +8,7 @@
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Find the Tempo - Design - Kaushik Hegde</title>
-<meta name="description" content="Find the Tempo: a web app that turns a screenshot of songs into openable streaming links. The full case-study deck - problem, constraints, decisions, light and dark themes, wireframe, screen flow, user flow, and reflection.">
+<meta name="description" content="Find the Tempo: a web app that turns a screenshot of songs into openable streaming links. The case study: the decisions and why behind them, the user flow mapped from the code, wireframes, the hi-fi prototype, and what comes next.">
 <link rel="canonical" href="https://kaushikhegde.com/design-find-the-tempo">
 <meta property="og:title" content="Find the Tempo - Design - Kaushik Hegde">
 <meta property="og:description" content="Turning a screenshot of songs into openable streaming links - a design case study.">
@@ -21,9 +21,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/manual.css?v=76">
-<link rel="stylesheet" href="css/case-study.css?v=16">
+<link rel="stylesheet" href="css/case-study.css?v=29">
 <script src="js/main.js?v=33" defer></script>
-<script src="js/case-study.js?v=7" defer></script>
+<script src="js/case-study.js?v=12" defer></script>
   <link rel="alternate" type="text/markdown" title="Markdown version" href="design-find-the-tempo.md">
   <link rel="describedby" type="text/plain" href="llms.txt" title="Portfolio text index">
 </head>
@@ -84,73 +84,117 @@
     <aside class="cs-toc" aria-label="Contents">
       <p class="cs-toc-title">Contents</p>
       <ol class="cs-toc-list">
-        <li><a href="#pg-1">01 · Snapshot</a></li>
-        <li><a href="#pg-2">02 · The problem</a></li>
-        <li><a href="#pg-3">03 · Who it's for</a></li>
-        <li><a href="#pg-4">04 · Constraints</a></li>
-        <li><a href="#pg-5">05 · Decisions 1-2</a></li>
-        <li><a href="#pg-6">06 · Decision 3</a></li>
-        <li><a href="#pg-7">07 · Light theme</a></li>
-        <li><a href="#pg-8">08 · Dark theme</a></li>
-        <li><a href="#pg-9">09 · Wireframe</a></li>
-        <li><a href="#pg-10">10 · The flow</a></li>
-        <li><a href="#pg-user-flow">11 · User flow</a></li>
-        <li><a href="#pg-11">12 · What's next</a></li>
+        <li><a href="#s-00">Walkthrough</a></li>
+        <li><a href="#s-01">01 · Snapshot</a></li>
+        <li><a href="#s-02">02 · The problem</a></li>
+        <li><a href="#s-03">03 · Who it’s for</a></li>
+        <li><a href="#s-04">04 · Design system</a></li>
+        <li><a href="#s-05">05 · Constraints</a></li>
+        <li><a href="#s-06">06 · Decisions 1–3</a></li>
+        <li><a href="#s-07">07 · User flow</a></li>
+        <li><a href="#s-08">08 · Wireframes</a></li>
+        <li><a href="#s-09">09 · Hi-fi prototype</a></li>
+        <li><a href="#s-10">10 · Upload and choose</a></li>
+        <li><a href="#s-11">11 · Results</a></li>
+        <li><a href="#s-12">12 · Errors and content</a></li>
+        <li><a href="#s-13">13 · What’s next</a></li>
       </ol>
     </aside>
 
     <div class="cs-deck">
-      <p class="deck-lede dropcap">A web app that turns a screenshot of songs into openable streaming links. OCR reads each track and artist, then builds one search link per streaming service. Twelve pages: the problem, the constraints that shaped it, the decisions, the user flow mapped from the live code, and what I would change.</p>
+      <p class="deck-lede">A web app that turns a screenshot of songs into openable streaming links. Thirteen slides on the decisions I made and why: the problem, the constraints, the user flow mapped from the code, the wireframes, the hi-fi prototype, and what comes next.</p>
 
-      <p class="deck-actions">
-        <a href="find-the-tempo.pdf" download>Download PDF</a>
-        <a href="https://findthetempo.netlify.app" rel="noopener">Live site ↗</a>
-        <a href="https://github.com/kaushikhegde11/find_the_tempo" rel="noopener">Repository ↗</a>
+      <p class="deck-tools">
+        <span class="deck-tools-label">Tools used:</span>
+        <span class="deck-tool deck-tool--claude"><svg class="deck-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Claude</span>
+        <span class="deck-tool"><svg class="deck-ico" viewBox="0 0 38 57" aria-hidden="true"><path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>Figma</span>
       </p>
 
-      <figure class="deck-page" id="pg-1">
-        <img src="img/tempo-deck/page-1.webp?v=1" alt="Find the Tempo case study, page 1: Snapshot" width="1500" height="1125" loading="eager" decoding="async">
-      </figure>
-      <figure class="deck-page" id="pg-2">
-        <img src="img/tempo-deck/page-2.webp?v=1" alt="Find the Tempo case study, page 2: The problem" width="1500" height="1125" loading="lazy" decoding="async">
-      </figure>
-      <figure class="deck-page" id="pg-3">
-        <img src="img/tempo-deck/page-3.webp?v=1" alt="Find the Tempo case study, page 3: Who it's for" width="1500" height="1125" loading="lazy" decoding="async">
-      </figure>
-      <figure class="deck-page" id="pg-4">
-        <img src="img/tempo-deck/page-4.webp?v=1" alt="Find the Tempo case study, page 4: Constraints" width="1500" height="1125" loading="lazy" decoding="async">
-      </figure>
-      <figure class="deck-page" id="pg-5">
-        <img src="img/tempo-deck/page-5.webp?v=1" alt="Find the Tempo case study, page 5: Decisions 1-2" width="1500" height="1125" loading="lazy" decoding="async">
-      </figure>
-      <figure class="deck-page" id="pg-6">
-        <img src="img/tempo-deck/page-6.webp?v=1" alt="Find the Tempo case study, page 6: Decision 3" width="1500" height="1125" loading="lazy" decoding="async">
-      </figure>
-      <figure class="deck-page" id="pg-7">
-        <img src="img/tempo-deck/page-7.webp?v=2" alt="Find the Tempo case study, page 7: Light theme" width="1500" height="1125" loading="lazy" decoding="async">
-      </figure>
-      <figure class="deck-page" id="pg-8">
-        <img src="img/tempo-deck/page-8.webp?v=2" alt="Find the Tempo case study, page 8: Dark theme" width="1500" height="1125" loading="lazy" decoding="async">
-      </figure>
-      <figure class="deck-page deck-page--wire" id="pg-9">
-        <div class="wire-view" tabindex="0" role="region" aria-label="Find the Tempo wireframe, six screens. Drag or scroll to pan, Cmd or Ctrl plus scroll to zoom.">
-          <img src="img/tempo-deck/wireframe.webp?v=1" alt="Find the Tempo wireframe, page 9: six mobile screens in order - Landing, Upload, File selection, Processing, Services, Results" width="4400" height="1365" loading="lazy" decoding="async" draggable="false">
-        </div>
-      </figure>
-      <figure class="deck-page" id="pg-10">
-        <img src="img/tempo-deck/page-10.webp?v=1" alt="Find the Tempo case study, page 10: The flow" width="1500" height="1125" loading="lazy" decoding="async">
-      </figure>
-      <figure class="deck-page deck-page--wire" id="pg-user-flow">
-        <div class="wire-view wire-view--fit" tabindex="0" role="region" aria-label="Find the Tempo user flow on the live site. Cmd or Ctrl plus scroll to zoom, then drag or scroll to pan.">
-          <img src="img/tempo-deck/user-flow.webp?v=1" alt="Find the Tempo user flow on the live site, December 2026: Start, a friend sends song screenshots. 1, Landing: Upload a screenshot. 2, an upload card opens over the landing page. Drop one or more screenshots. Every file must be PNG, JPEG or WebP up to 10 MB; if not, the whole batch is rejected and you try again. 3, Platform picker: 1 or more of 7 services. 4, Scanning: screenshots read one by one. Cancel at either step returns to upload. Outcome: no songs, try a clearer image; a request fails or you go over 10 an hour, the whole batch is lost; songs found go to Results. 5, Results: links per song, switch between picked services. Edit or delete a row when not found or misread, tap a song to open it, or copy the list or share. Upload more asks to confirm, because a new scan replaces the list. Risks noted: one bad file rejects the whole batch, one failed request loses every screenshot, a refresh or closing the tab loses the list." width="3576" height="915" loading="lazy" decoding="async" draggable="false">
-        </div>
-        <figcaption class="deck-caption"><a href="img/tempo-deck/user-flow.webp?v=1" target="_blank" rel="noopener">Open full size ↗</a></figcaption>
-      </figure>
-      <figure class="deck-page" id="pg-11">
-        <img src="img/tempo-deck/page-11.webp?v=1" alt="Find the Tempo case study, page 11: What's next" width="1500" height="1125" loading="lazy" decoding="async">
-      </figure>
+      <p class="deck-actions">
+        <a href="https://findthetempo.netlify.app" rel="noopener"><svg class="deck-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Live site ↗</a>
+        <a class="deck-link--github" href="https://github.com/kaushikhegde11/find_the_tempo" rel="noopener"><svg class="deck-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85l-.01 2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub ↗</a>
+      </p>
+
+      <div class="deck-strip">
+        <figure class="deck-slide deck-slide--video" id="s-00">
+          <video class="deck-video" src="img/tempo-deck/walkthrough.mp4?v=1" poster="img/tempo-deck/walkthrough-poster.webp?v=1" width="1440" height="900" muted loop playsinline preload="metadata" aria-label="Find the Tempo walkthrough, 19 seconds, no sound: the home page, uploading a tracklist screenshot, picking streaming services, the scan, and the results list with a link per song."></video>
+        </figure>
+        <figure class="deck-slide" id="s-01">
+          <img src="img/tempo-deck/slide-01.webp?v=5" alt="Case study: Find the Tempo. Upload screenshots of song titles and find your song links based on your preferred music platform: a web app that reads a screenshot of a tracklist or song and gives one link per song on the streaming service you use. Role: solo, product, UX/UI and front end. Tools: Figma, Next.js, TypeScript, Vertex AI OCR, GA4. Status: live on Netlify." width="1440" height="794" loading="eager" decoding="async">
+        </figure>
+        <figure class="deck-slide" id="s-02">
+          <img src="img/tempo-deck/slide-02.webp?v=5" alt="The problem. Recommendations arrive as screenshots, shared links and Shazams. I don&#x27;t use the same platform for music, so every song meant retyping its name into another app." width="1440" height="374" loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide" id="s-03">
+          <img src="img/tempo-deck/slide-03.webp?v=5" alt="Who it&#x27;s for. Primary user: people who collect tracks across several streaming services and want them in one place: DJs, selectors and everyday listeners. Success signals: 01 repeat uploads, 02 link clicks per upload, 03 willingness to pay." width="1440" height="600" loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide" id="s-04">
+          <img src="img/tempo-deck/slide-04.webp?v=5" alt="Design system. Based on real analogue audio systems used by artists, DJs and producers. Every neutral carries a little warmth (chroma 0.02 to 0.03, hue 66 to 84), so the interface reads as warm plastic rather than default grey. Primary accent orange #FF5C34, background #F2E9D7, card #FFFDF5, text #190B07, muted text #635548, secondary surface #E6DDCB, border #C6BDAB, text on accent #FCFCFC, destructive #E7000B. Each service keeps its own colour on the toggle: Apple Music, Spotify, YouTube Music, Beatport, SoundCloud, Discogs, Bandcamp. Loader: a VU-meter ramp, green #3AC15A, yellow #F5C518, red #E5484D." width="1440" height="1497" loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide" id="s-05">
+          <img src="img/tempo-deck/slide-05.webp?v=5" alt="Constraints. Cost: streaming API pricing put full playlist conversion out of reach for a user base this small. API access: no partner APIs; Beatport is partner-only and Bandcamp has no API. Solo builder: shipping speed beats polish at this stage. Options. Option 1, not chosen: full playlist conversion through streaming APIs, the experience people want, but the API cost could not be justified for demand nobody had confirmed. Option 2, chosen: a search link per service, no API. People land on the service&#x27;s search instead of the exact track; near-zero cost, no API terms, shipped in days." width="1440" height="927" loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide" id="s-06">
+          <img src="img/tempo-deck/slide-06.webp?v=5" alt="Decisions 1 to 3. Decision 01, test demand before build: shipped a search link per service and did not build full playlist conversion, because building conversion first bets real money on unconfirmed demand, and the link version costs nothing and shipped in days. Decision 02, make the core work: version 1 was black and white, with no header and no footer, because nobody likes a product that doesn&#x27;t work. Decision 03, use the look of music hardware: an orange palette and key-style buttons taken from Teenage Engineering mixers, because DJ hardware uses bright, high-contrast controls you can find in a dark room, and the product is about music. Below, the Figma components: icons, keys and the header." width="1440" height="1480" loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide deck-slide--flow" id="s-07">
+          <img src="img/tempo-deck/slide-07.webp?v=5" alt="User flow. I mapped every step, branch and error state from the app&#x27;s code, not from memory. Up to 40 screenshots an hour per visitor. Orange notes mark risks I found in the flow. The whole flow on one line: a friend sends song screenshots; landing, upload a screenshot; the upload card over the landing page; drop one or more screenshots; every file must be PNG, JPEG or WebP up to 10 MB, or the whole batch is rejected (risk: one bad file rejects the whole batch); the platform picker, one or more of 7 services; scanning reads the screenshots one by one; the outcome is songs found, no songs detected, or a failed request that loses the whole batch, including going over 40 an hour (risk: one failed request loses every screenshot); results with links per song and a switch between picked services (risk: refresh or closing the tab loses the list); from results, tap a song to open it on that service, edit or delete a row that was not found or misread, copy the list for Notion or Sheets or share it, or Upload more, which asks to confirm because a new scan replaces the list." width="1440" height="776" loading="lazy" decoding="async">
+          <button class="deck-fs-btn" type="button" aria-haspopup="dialog" aria-controls="flow-viewer" aria-label="Open the user flow full screen" title="Full screen">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+          </button>
+        </figure>
+        <figure class="deck-slide" id="s-08">
+          <img src="img/tempo-deck/slide-08.webp?v=5" alt="Wireframes. Eight annotated desktop wireframes. States: loading, editing, empty and error. 01 Home, 02 Upload, 03 Platform picker, 04 Processing, 05 Results, 06 Results states, 07 Content page, 08 Error screen." width="1440" height="2222" loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide" id="s-09">
+          <img src="img/tempo-deck/slide-09.webp?v=5" alt="Hi-fi prototype. Arrows lead from 1 Home to 2 Upload, 3 Choose services, 4 Scanning and 5 Results. On the results screen, the Devotion row is highlighted: real data, 8 of 9 songs matched, the miss became the not-found row. Decision 04, show progress while scanning to keep trust: the scan screen shows a VU-meter loader and reads the screenshots one at a time, because OCR takes a few seconds per image and visible progress that fits the music theme makes the wait feel shorter than a spinner. Decision 05, design with real data, including the failure: the hi-fi screens use the 9 real tracks from a real screenshot, matched with the iTunes API, 8 of 9 matched, because placeholder data hides edge cases; real data showed the not-found state and long titles wrapping before any user ran into them." width="1440" height="3034" loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide" id="s-10">
+          <img src="img/tempo-deck/slide-10.webp?v=5" alt="Upload and choose. Decision 06, upload, then choose the services: the upload card opens first and the service picker comes after the files pass the check, because finding the songs is the primary goal and which app opens them comes second. Decision 07, select 3 of 7 services by default: Apple Music, Spotify and YT Music start on, Beatport, SoundCloud, Discogs and Bandcamp start off, because most listeners only need the big three, so they can press Scan without changing anything." width="1440" height="1472" loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide" id="s-11">
+          <img src="img/tempo-deck/slide-11.webp?v=5" alt="Results. Decision 08, switch services on the results page: results has a toggle for every service selected, because choosing the wrong service should not lead to another upload or another scan; shown with the Apple Music and Spotify views of the same list. Decision 09, fix a row where it is: every result row can be edited or deleted, and a not-found row says so and never shows a wrong match, because OCR will sometimes misread a song, fixing one row is faster than a new screenshot, and an honest not found keeps more trust than a wrong link. Decision 10, ask before Upload more: a confirm dialog appears before a new scan, because the list lives only in memory and a new scan replaces the previous one; the dialog stops someone from losing a list by accident." width="1440" height="2298" loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide" id="s-12">
+          <img src="img/tempo-deck/slide-12.webp?v=5" alt="Errors and content pages. Decision 11, design the error screens and legal pages too: 404, error and global error screens plus About, FAQ, Privacy and Terms, with copy taken from the source files, because visitors land on these pages too and a dead end in the default style breaks trust in a product that asks for their screenshots. Shown: no songs detected, empty results, 404, error, About and FAQ." width="1440" height="1065" loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide" id="s-13">
+          <img src="img/tempo-deck/slide-13.webp?v=5" alt="What&#x27;s next. What happened: the MVP is live on Netlify with GA4 tracking usage; wireframes, 24 hi-fi screens and a clickable prototype in Figma, designed from the live code. What&#x27;s next: two bias-free surveys are drafted, one for DJs and one for everyday listeners; the open question is a link collector for listeners or a crate-building tool for DJs, and the surveys decide it, not my preference. What worked: cutting scope to the free core; the product exists and can be tested. What I&#x27;d change: find a larger user base, and more volume, for surveys and interviews." width="1440" height="842" loading="lazy" decoding="async">
+        </figure>
+      </div>
+
+      <p class="deck-actions deck-actions--end">
+        <a href="https://www.figma.com/proto/EFzoxT2t6DQB2vFS6SFkRt?node-id=7-54&amp;starting-point-node-id=7%3A54" rel="noopener">Prototype ↗</a>
+        <a href="https://www.figma.com/design/EFzoxT2t6DQB2vFS6SFkRt" rel="noopener">Figma file ↗</a>
+        <a href="https://www.figma.com/board/FVyqR0pkBVynSoL6oJjkkF" rel="noopener">User flow ↗</a>
+        <a href="find-the-tempo.pdf" download>Download PDF</a>
+      </p>
+
     </div>
   </div>
+
+  <dialog class="flow-viewer" id="flow-viewer" aria-label="User flow, full size">
+    <div class="fv-bar">
+      <button class="fv-btn fv-close" type="button" aria-label="Close full screen view" title="Close (Esc)">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      <p class="fv-title">User flow</p>
+      <div class="fv-zoom" role="group" aria-label="Zoom">
+        <button class="fv-btn" type="button" data-fv="out" aria-label="Zoom out" title="Zoom out (−)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14"/></svg>
+        </button>
+        <output class="fv-level" aria-live="polite">100%</output>
+        <button class="fv-btn" type="button" data-fv="in" aria-label="Zoom in" title="Zoom in (+)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+        </button>
+        <button class="fv-btn fv-fit" type="button" data-fv="fit" title="Fit to width (0)">Fit</button>
+      </div>
+    </div>
+    <div class="fv-stage" tabindex="0" aria-label="User flow image. Drag or use the arrow keys to pan; scroll, pinch or use plus and minus to zoom.">
+      <img class="fv-img" src="img/tempo-deck/user-flow-full.webp" alt="" width="3572" height="914" decoding="async" loading="lazy" draggable="false">
+    </div>
+    <p class="fv-hint" aria-hidden="true"><span class="fv-hint-fine">Drag to pan · scroll or pinch to zoom</span><span class="fv-hint-touch">Drag to pan · pinch to zoom</span></p>
+  </dialog>
 </main>
 
 <a class="back-top" href="#">↑ Back to top</a>

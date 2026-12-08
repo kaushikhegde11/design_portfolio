@@ -53,168 +53,165 @@
     </div>
     <pre id="markdown-content" tabindex="0" aria-label="Find the Tempo in Markdown"># Find the Tempo
 
-Turn a screenshot of songs into openable streaming links.
+Screenshot in, playable links out. A web app that reads a screenshot of a tracklist and gives one link per song on the streaming service you use.
 
-- **Role:** Solo: product, design, build.
-- **Timeline:** July 2026.
-- **Tools:** Next.js, TypeScript, Tailwind, shadcn/ui, Vertex AI OCR, Netlify, GA4.
+- **Role:** Solo: product, UX/UI and front end.
+- **Timeline:** Built July 2026. Wireframes, hi-fi screens and prototype, December 2026.
+- **Tools:** Figma, Next.js, TypeScript, Tailwind, shadcn/ui, Vertex AI OCR, Netlify, GA4.
 - [Live app](https://findthetempo.netlify.app)
+- [Clickable prototype](https://www.figma.com/proto/EFzoxT2t6DQB2vFS6SFkRt?node-id=7-54&amp;starting-point-node-id=7%3A54)
+- [Figma file: wireframes and hi-fi screens](https://www.figma.com/design/EFzoxT2t6DQB2vFS6SFkRt)
+- [User flow board](https://www.figma.com/board/FVyqR0pkBVynSoL6oJjkkF)
 - [Repository](https://github.com/kaushikhegde11/find_the_tempo)
 - [Original case-study PDF](find-the-tempo.pdf)
 
 ## The problem
 
-Song recommendations arrive scattered: screenshots, shared links, Shazams. Collecting them into one playable list is manual work, and most of them get lost.
+Friends send songs as screenshots. Recommendations arrive as Apple Music screenshots, shared links and Shazams. I don&#x27;t use Apple Music, so every song meant retyping its name into another app. Most of them got lost. I built this because it was my own problem.
 
-I built this because it was my problem. Friends kept sending me song names as Apple Music screenshots. I don&#x27;t use Apple Music, so I had no way to turn those names into something I could play.
+**The job to be done:** screenshot in, playable links out, with as few steps as possible in between.
 
 ## Who it&#x27;s for
 
 **Primary user:** People who collect tracks across several streaming services and want them in one place.
 
-**What I know:** My own behaviour as the first user.
+**What I know:** My own behaviour, as the first user.
 
-**What I don&#x27;t know yet:** Whether the real segment is everyday listeners or DJs building crates. Two surveys are drafted to answer that.
+**What I don&#x27;t know yet:** Whether the real segment is everyday listeners or DJs building crates. Two surveys are drafted to answer it.
 
-### Goals and success signals
-
-- **User goal:** Screenshot in, playable links out, minimum steps in between.
-- **Product goal:** Test demand before paying for deeper integrations.
-- **Success signals:** Candidates are repeat uploads in GA4, willingness-to-pay answers from the surveys, and link clicks per upload. Pick the ones I will actually check.
+**Success signals I will actually check:** repeat uploads (GA4), link clicks per upload (GA4), and willingness to pay (the two surveys).
 
 ## Constraints
 
-- **Cost:** Streaming API pricing put the original playlist-conversion idea out of reach for a user base this small.
-- **API access:** No official partner APIs available to me. Beatport is partner-only, Bandcamp has no API. OAuth and quota terms add work the MVP doesn&#x27;t justify.
+- **Cost:** Streaming API pricing put full playlist conversion out of reach for a user base this small.
+- **API access:** No partner APIs. Beatport is partner-only and Bandcamp has no API.
 - **Solo builder:** Shipping speed beats polish at this stage.
 
-### Options considered
+### Options I weighed
 
-1. **Full playlist conversion via streaming APIs:** The experience users want, but the API cost was unjustifiable for unproven demand.
-2. **Query-based search links, no API:** The user lands on the service&#x27;s search page instead of the exact track. Less impressive, near-zero cost, no API terms, ships in days.
+1. **Not chosen: full playlist conversion through streaming APIs.** The experience people want, but the API cost could not be justified for demand nobody had confirmed.
+2. **Chosen: a search link per service, no API.** People land on the service&#x27;s search instead of the exact track. Near-zero cost, no API terms, and it shipped in days.
 
-## Decision 1: Test before building
+## Decisions and why
 
-- **Problem:** Full conversion was the vision and the expensive part.
-- **Choice:** Ship the query-search core only, then research whether people would pay.
-- **Why:** Building the expensive version first bets real money on demand nobody has confirmed.
-- **Revisit when:** Survey results show willingness to pay, or a partner API opens up.
+### Decision 1: Test demand before building the expensive version
 
-## Decision 2: Core function first, design later
+- **What I did:** Shipped a search link per service. Did not build full playlist conversion.
+- **Why:** Building conversion first bets real money on demand nobody has confirmed. The link version costs almost nothing and shipped in days.
 
-- **Problem:** Version 1 had no design. Black and white, no header, no footer, nothing aligned.
-- **Choice:** Held off on visual design until the core function worked.
+### Decision 2: Make the core work before designing it
+
+- **What I did:** Version 1 was black and white, with no header and no footer.
 - **Why:** A styled app that doesn&#x27;t work proves nothing. An ugly app that works proves the concept.
 
-## Decision 3: Analog hardware, not another SaaS gradient
+### Decision 3: Use the look of music hardware
 
-- **Problem:** Once the function worked, the app needed an identity.
-- **Choice:** Bright orange palette, borrowed from Teenage Engineering mixers.
-- **Why:** DJ and audio hardware uses bright, high-contrast colour so performers can find controls in a dark room. The product is about music, so the visual language of music hardware connects the look to the job.
-- **Revisit when:** The segment question is answered. A DJ product can push this further, a consumer product may need softening.
+- **What I did:** An orange palette and key-style buttons, taken from Teenage Engineering mixers.
+- **Why:** DJ hardware uses bright, high-contrast controls you can find in a dark room. The product is about music, so the look connects to the job.
 
-## Visual design system
+### Decision 4: Show progress while scanning
 
-Colours are defined as OKLCH custom properties in `app/globals.css`. Hex values below are the sRGB equivalents.
+- **What I did:** The scan screen shows a VU-meter loader and reads the screenshots one at a time.
+- **Why:** OCR takes a few seconds per image. Visible progress that fits the music theme makes the wait feel shorter than a spinner.
 
-### Light theme
+### Decision 5: Design with real data, including the failure
 
-| Role | Colour | OKLCH | Hex |
-| --- | --- | --- | --- |
-| Primary accent (`--primary`, `--accent`, `--ring`) | Signature orange | `oklch(0.71 0.22 34)` | `#FF5C34` |
-| Background (`--background`) | Warm grey, tinted toward the accent | `oklch(0.936 0.026 84)` | `#F2E9D7` |
-| Card / panel (`--card`, `--popover`) | Near-white cream | `oklch(0.995 0.012 84)` | `#FFFDF5` |
-| Text (`--foreground`) | Warm near-black ink | `oklch(0.17 0.025 39)` | `#190B07` |
-| Muted text (`--muted-foreground`) | Warm grey | `oklch(0.46 0.027 66)` | `#635548` |
-| Secondary surface (`--secondary`, `--muted`) | Warm grey | `oklch(0.9 0.026 84)` | `#E6DDCB` |
-| Border / input (`--border`, `--input`) | Warm grey | `oklch(0.8 0.026 84)` | `#C6BDAB` |
-| On-accent text (`--primary-foreground`) | Off-white | `oklch(0.99 0 0)` | `#FCFCFC` |
-| Destructive (`--destructive`) | Red | `oklch(0.577 0.245 27.325)` | `#E7000B` |
+- **What I did:** The hi-fi screens use the 9 real tracks from a real screenshot, matched with the iTunes API. 8 of 9 matched.
+- **Why:** Placeholder data hides edge cases. Real data showed the not-found state and long titles wrapping before any user ran into them.
 
-### Dark theme
+### Decision 6: Upload, then choose the services
 
-`.dark` uses a separate palette, not a filter over the light one.
+- **What I did:** The upload card opens first. The service picker comes after the files pass the check.
+- **Why:** Finding the songs is the primary goal. Which app opens them comes second.
 
-| Role | OKLCH | Hex |
-| --- | --- | --- |
-| Primary accent | `oklch(0.74 0.185 38)` | `#FF794B` |
-| Background | `oklch(0.175 0.022 66)` | `#170F06` |
-| Card / panel | `oklch(0.225 0.022 66)` | `#231A11` |
-| Text | `oklch(0.95 0.022 84)` | `#F5EEDE` |
-| Muted text | `oklch(0.72 0.023 75)` | `#ADA395` |
-| Secondary / accent surface | `oklch(0.27 0.022 66)` | `#2E241B` |
-| Border / input | `oklch(0.31 0.022 66)` | `#382E25` |
-| Destructive | `oklch(0.6 0.2 27)` | `#DE3C37` |
+### Decision 7: Select 3 of 7 services by default
 
-The accent hue sits at 34 in light and shifts to 38 in dark so it stays legible against the dark ground. Neutrals are never pure grey. Every one carries chroma 0.02–0.03 at hue 66–84, which makes the interface read as warm plastic rather than default shadcn slate.
+- **What I did:** Apple Music, Spotify and YT Music start on. Beatport, SoundCloud, Discogs and Bandcamp start off.
+- **Why:** Most listeners only need the big three, so they can press Scan without changing anything. The DJ services stay one tap away, and the listener-or-DJ question stays open until the surveys answer it.
 
-## Brand accents
+### Decision 8: Switch services on the results page
 
-Each streaming service keeps its own colour on the platform toggle, hardcoded in `components/platform-toggle.tsx`.
+- **What I did:** Results has a toggle for every service the visitor picked.
+- **Why:** Choosing the wrong service should not cost another upload and another scan.
 
-| Service | Hex |
-| --- | --- |
-| Apple Music | `#FA2D48` |
-| Spotify | `#1DB954` |
-| YouTube Music | `#FF0000` |
-| Beatport | `#A8E00F` |
-| SoundCloud | `#FF5500` |
-| Discogs | `#333333` |
-| Bandcamp | `#4FD1C5` |
+### Decision 9: Fix a row where it is
 
-The loader uses a VU-meter ramp in `components/music-loader.tsx`: green `#3AC15A` low, yellow `#F5C518` upper-mid, red `#E5484D` at the top.
+- **What I did:** Every result row can be edited or deleted. A not-found row says so. It never shows a wrong match.
+- **Why:** OCR will sometimes misread a song. Fixing one row is faster than a new screenshot, and an honest &quot;not found&quot; keeps more trust than a wrong link that looks right.
 
-### Typography
+### Decision 10: Ask before &quot;Upload more&quot;
 
-Geist Sans for body and UI, Geist Mono for labels, both loaded via `next/font/google` in `app/layout.tsx`.
+- **What I did:** A confirm dialog appears before a new scan.
+- **Why:** The list lives only in memory, and a new scan replaces it. The dialog stops someone from losing a list by accident.
 
-**Status:** Placeholder. The type system is the next design task.
+### Decision 11: Design the error screens and legal pages too
 
-## The flow
+- **What I did:** 404, error and global error screens, plus About, FAQ, Privacy and Terms, with the copy taken from the source files.
+- **Why:** Visitors land on these pages too. A dead end in the default style breaks trust in a product that asks for their screenshots.
 
-1. Landing page.
-2. Upload window.
-3. Loading screen.
-4. Results page.
+## User flow
 
-### User flow
-
-Mapped from the app&#x27;s code, as the live site works in December 2026.
+I mapped every step, branch and error state from the app&#x27;s code, not from memory.
 
 1. **Start:** a friend sends song screenshots.
 2. **Landing:** tap Upload a screenshot. An upload card opens over the landing page.
 3. **Upload:** drop one or more screenshots. Every file must be PNG, JPEG or WebP, up to 10 MB. If any file fails the check, the whole batch is rejected.
-4. **Platforms:** choose one or more of 7 services. Apple Music, Spotify and YT Music are picked by default.
-5. **Scanning:** screenshots are read one by one. Cancel at either step returns to upload.
+4. **Platforms:** choose one or more of 7 services. Apple Music, Spotify and YT Music are on by default.
+5. **Scanning:** screenshots are read one by one. Up to 40 screenshots an hour per visitor. Cancel at either step returns to upload.
 6. **Outcome:**
    - No songs found: &quot;No songs detected&quot;, try a clearer image.
-   - A request fails, or the visitor goes over 10 screenshots an hour: the whole batch is lost.
+   - A request fails, or the visitor goes over 40 screenshots an hour: the whole batch is lost.
    - Songs found: go to Results.
-7. **Results:** links per song. Switch between the services you picked. Edit or delete a row when a song is not found or misread, and its Apple link is looked up again.
+7. **Results:** links per song. Switch between the services you picked. Edit or delete a row when a song is not found or misread.
 8. **End:** tap a song to open it on that service, or copy the list for Notion or Sheets, or share it.
 9. **Upload more** asks first, because a new scan replaces the list.
 
-**Known risks on the live site, with fixes in progress:**
+**Risks I found in the flow:**
 
 - One bad file rejects the whole batch.
 - One failed request loses every screenshot.
 - A refresh or closing the tab loses the list.
 
-## What happened / what&#x27;s next
+## Wireframes and prototype
 
-- MVP live on Netlify, GA4 tracking usage.
-- Two bias-free surveys drafted, one for DJs and one for everyday listeners, to pick the target segment.
-- Open question: consumer link-collector or DJ crate-building. The surveys decide this, not my preference.
+- **Wireframes:** eight annotated desktop wireframes, before any colour: Home, Upload, Platform picker, Processing, Results, Results states, Content page and Error screen. I settled the order of the steps and every state each step needs (loading, editing, empty and error) before choosing a colour.
+- **Hi-fi prototype:** 24 hi-fi screens with a clickable prototype and five starting points: the main flow, a first visit with the cookie banner, results, content pages and error screens.
+- **Walkthrough:** a 19-second video of the main flow: Home, Upload, Choose services, Scanning, Results.
+
+## Light theme
+
+Every neutral carries a little warmth (chroma 0.02–0.03, hue 66–84), so the interface reads as warm plastic rather than default grey. Colours are OKLCH custom properties in `app/globals.css`. Hex values are the sRGB equivalents.
+
+| Role | OKLCH | Hex |
+| --- | --- | --- |
+| Primary accent: signature orange | `oklch(0.71 0.22 34)` | `#FF5C34` |
+| Background: warm grey | `oklch(0.936 0.026 84)` | `#F2E9D7` |
+| Card and panel: cream | `oklch(0.995 0.012 84)` | `#FFFDF5` |
+| Text: warm near-black | `oklch(0.17 0.025 39)` | `#190B07` |
+| Muted text | `oklch(0.46 0.027 66)` | `#635548` |
+| Secondary surface | `oklch(0.9 0.026 84)` | `#E6DDCB` |
+| Border and input | `oklch(0.8 0.026 84)` | `#C6BDAB` |
+| Text on accent | `oklch(0.99 0 0)` | `#FCFCFC` |
+| Destructive | `oklch(0.577 0.245 27.325)` | `#E7000B` |
+
+Each service keeps its own colour on the toggle: Apple Music `#FA2D48`, Spotify `#1DB954`, YouTube Music `#FF0000`, Beatport `#A8E00F`, SoundCloud `#FF5500`, Discogs `#333333`, Bandcamp `#4FD1C5`.
+
+The loader is a VU-meter ramp: green `#3AC15A` low, yellow `#F5C518` upper-mid, red `#E5484D` at the peak.
+
+## What&#x27;s next
+
+- **What happened:** The MVP is live on Netlify, with GA4 tracking usage. Wireframes, 24 hi-fi screens and a clickable prototype in Figma, designed from the live code.
+- **What&#x27;s next:** Two bias-free surveys are drafted: one for DJs, one for everyday listeners. The open question is a link collector for listeners or a crate-building tool for DJs. The surveys decide it, not my preference.
 
 ### Reflection
 
 **What worked:** Cutting scope to the free core. The product exists and can be tested, instead of sitting half-built and expensive.
 
-**What I&#x27;d change:** Find a larger user base and larger volume for user surveys and interviews.
+**What I&#x27;d change:** Find a larger user base, and more volume, for surveys and interviews.
 
-**Strongest criticism I expect:** “The playlist-mover space already has Soundiiz and TuneMyMusic, and the DJ version runs into locked APIs and Lexicon. Why does this exist?”
+**The strongest criticism I expect:** &quot;Soundiiz and TuneMyMusic already move playlists, and the DJ version runs into locked APIs and Lexicon. Why does this exist?&quot;
 
-**My answer:** “That&#x27;s why I&#x27;m surveying before building further. The MVP cost almost nothing. The research decides whether anything more gets built.”
+**My answer:** &quot;That&#x27;s why I&#x27;m surveying before building further. The MVP cost almost nothing. The research decides whether anything more gets built.&quot;
 
 [Visual case study](design-find-the-tempo.html) · [Projects](projects.md) · [Portfolio](portfolio.md)
 </pre>

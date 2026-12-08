@@ -7,7 +7,7 @@
 - [Full portfolio](https://kaushikhegde.com/portfolio.md): About Me, projects, case-study links, and photography as a hobby.
 - [About Me](https://kaushikhegde.com/about.md): Experience, skills, tools, interests, and background.
 - [Projects](https://kaushikhegde.com/projects.md): Nidhi (EPFO redesign case study), Airbnb (booked-trip case study), Find the Tempo and OpenBoard.
-- [Find the Tempo](https://kaushikhegde.com/design-find-the-tempo.md): Full case study transcribed from the portfolio PDF.
+- [Find the Tempo](https://kaushikhegde.com/design-find-the-tempo.md): Full case study: 11 design decisions and why, the user flow mapped from the code, wireframes, the hi-fi prototype and what comes next.
 - [Nidhi](https://kaushikhegde.com/case-study-nidhi.md): Full text of the Nidhi case study.
 - [Airbnb](https://kaushikhegde.com/case-study-airbnb.md): Full text of the Airbnb case study.
 - [Photography](https://kaushikhegde.com/photography.md): Hobby; see Instagram @artofkaey for the photographs.
