@@ -91,7 +91,7 @@ function buildPanel() {
   var css = document.createElement("style");
   css.textContent = [
     ".shader-tuner{position:fixed;right:16px;bottom:16px;z-index:9999;width:280px;",
-    "font:12px/1.4 'JetBrains Mono',ui-monospace,monospace;color:#15171C;",
+    "font:12px/1.4 'Droid Serif',Georgia,serif;color:#15171C;",
     "background:#FAFAF8;border:1.5px solid #2B4CFF;box-shadow:0 8px 30px rgba(0,0,0,.18)}",
     ".shader-tuner header{display:flex;justify-content:space-between;align-items:center;",
     "padding:8px 10px;background:#2B4CFF;color:#fff;letter-spacing:.08em;text-transform:uppercase;font-size:11px}",
@@ -102,7 +102,7 @@ function buildPanel() {
     ".shader-tuner input[type=range]{width:100%}",
     ".shader-tuner select,.shader-tuner input[type=color]{width:100%}",
     ".shader-tuner .row2{grid-template-columns:1fr 1fr}",
-    ".shader-tuner textarea{width:100%;height:150px;font:11px/1.4 monospace;",
+    ".shader-tuner textarea{width:100%;height:150px;font:11px/1.4 'Droid Serif',Georgia,serif;",
     "border:1px solid #DFE4F7;background:#fff;color:#15171C;resize:vertical}",
     ".shader-tuner .copy{all:unset;cursor:pointer;text-align:center;padding:6px;",
     "background:#2B4CFF;color:#fff;letter-spacing:.06em;text-transform:uppercase;font-size:11px}",

@@ -8,43 +8,29 @@
 
 /* 0 ── SELF-HOSTED FONTS -------------------------------------------------- */
 @font-face {
-  font-family: "Cormorant";
-  src: url("../fonts/Cormorant.woff2") format("woff2"), url("../fonts/Cormorant.ttf") format("truetype");
-  font-weight: 300 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Cormorant";
-  src: url("../fonts/Cormorant-Italic.woff2") format("woff2"), url("../fonts/Cormorant-Italic.ttf") format("truetype");
-  font-weight: 300 700;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Drafting Mono";
-  src: url("../fonts/DraftingMono-Regular.woff2") format("woff2"), url("../fonts/DraftingMono-Regular.ttf") format("truetype");
+  font-family: "Droid Serif";
+  src: url("../fonts/DroidSerif-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Drafting Mono";
-  src: url("../fonts/DraftingMono-Bold.woff2") format("woff2"), url("../fonts/DraftingMono-Bold.ttf") format("truetype");
+  font-family: "Droid Serif";
+  src: url("../fonts/DroidSerif-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Drafting Mono";
-  src: url("../fonts/DraftingMono-Italic.woff2") format("woff2"), url("../fonts/DraftingMono-Italic.ttf") format("truetype");
+  font-family: "Droid Serif";
+  src: url("../fonts/DroidSerif-Italic.ttf") format("truetype");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
-  font-family: "Drafting Mono";
-  src: url("../fonts/DraftingMono-BoldItalic.woff2") format("woff2"), url("../fonts/DraftingMono-BoldItalic.ttf") format("truetype");
+  font-family: "Droid Serif";
+  src: url("../fonts/DroidSerif-BoldItalic.ttf") format("truetype");
   font-weight: 700;
   font-style: italic;
   font-display: swap;
@@ -61,26 +47,26 @@
   --ink: #15171C;
   --ink-muted: #5C6070;
 
-  --font-display: "Silkscreen", "Courier New", monospace;
-  --font-serif: "Cormorant", "Iowan Old Style", Georgia, serif;
-  --font-mono: "Drafting Mono", "SF Mono", "Menlo", monospace;
+  --font-display: "Silkscreen", "Droid Serif", Georgia, serif;
+  --font-serif: "Droid Serif", "Iowan Old Style", Georgia, serif; /* self-hosted: 400, 700 + italics */
 
   /* Type scale: ten sizes, three letter-spacings. Every font-size and
      letter-spacing in the site reads from these; hierarchy inside the mono
      labels comes from colour (blueprint vs ink-muted) and weight, not size. */
   --fs-display: clamp(24px, 3.5vw, 44px); /* Silkscreen h1 */
   --fs-wordmark: clamp(20px, 2.6vw, 34px); /* Silkscreen wordmark */
-  --fs-lede: 23px;      /* Cormorant: case-study lede */
-  --fs-title: 26px;     /* Cormorant Bold: card titles */
-  --fs-body: 19px;      /* Cormorant: all reading text */
-  --fs-small: 17px;     /* Cormorant: captions, experience bullets */
-  --fs-mono-head: 13px; /* Drafting Mono Bold: h2/h3, card + menu headings */
-  --fs-label: 12px;     /* Drafting Mono: labels, nav, buttons, tags, meta */
-  --fs-number: 24px;    /* Drafting Mono: metric figures */
-  --fs-reader: clamp(14px, 1.2vw, 18px); /* Drafting Mono: machine view */
+  --fs-lede: 23px;      /* Droid Serif: case-study lede */
+  --fs-title: 26px;     /* Droid Serif Bold: card titles */
+  --fs-body: 19px;      /* Droid Serif: all reading text */
+  --fs-small: 17px;     /* Droid Serif: captions, experience bullets */
+  --fs-mono-head: 13px; /* Droid Serif Bold: h2/h3, card + menu headings */
+  --fs-label: 12px;     /* Droid Serif: labels, nav, buttons, tags, meta */
+  --fs-number: 24px;    /* Droid Serif: metric figures */
+  --fs-reader: clamp(14px, 1.2vw, 18px); /* Droid Serif: machine view */
   --ls-display: 0.08em; /* Silkscreen */
-  --ls-label: 0.12em;   /* uppercase mono */
-  --ls-mono: 0.04em;    /* sentence-case mono */
+  --ls-label: 0.02em;   /* uppercase labels (Droid Serif Bold) */
+  --ls-mono: 0.02em;    /* sentence-case small text */
+  --ls-serif: 0.02em;   /* Droid Serif, all text (line height 1.55) */
 
   /* cone-cell accents for the about spec stack (red / green / blue / ink) */
   --c-skills: #D64550;
@@ -180,12 +166,18 @@ body {
   font-family: var(--font-serif);
   font-size: var(--fs-body);
   line-height: 1.55;
+  letter-spacing: var(--ls-serif);
   color: var(--ink);
   counter-reset: fig;
   -webkit-font-smoothing: antialiased;
 }
 
 img, svg { max-inline-size: 100%; block-size: auto; display: block; }
+
+/* Two fonts only: Silkscreen (display) and Droid Serif. Stop the browser's
+   own monospace and system fonts from showing in code blocks and controls. */
+pre, code, kbd, samp { font-family: var(--font-serif); }
+button, input, select, textarea { font-family: inherit; }
 
 a { color: var(--blueprint); }
 
@@ -202,7 +194,7 @@ h1 {
 }
 
 h2, h3 {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: var(--ls-label);
@@ -232,7 +224,8 @@ p { margin: 0 0 var(--s2); }
 
 .mono,
 .label {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   text-transform: uppercase;
   letter-spacing: var(--ls-label);
@@ -262,7 +255,8 @@ hr, .rule-hatch {
   padding: var(--s1) var(--s2);
   background: var(--stamp-bg);
   color: var(--stamp-ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   text-transform: uppercase;
   letter-spacing: var(--ls-label);
@@ -360,11 +354,13 @@ hr, .rule-hatch {
 .masthead-right {
   text-align: end;
   font-size: var(--fs-small);
-  line-height: 1.35;
+  line-height: 1.55;
+  letter-spacing: var(--ls-serif);
 }
 .masthead-right .subtitle {
   display: block;
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -400,7 +396,7 @@ hr, .rule-hatch {
   align-items: center;
   justify-content: space-between;
   padding: 0 7px;
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   color: var(--paper);
@@ -422,7 +418,8 @@ hr, .rule-hatch {
 }
 
 .site-nav a {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   text-transform: uppercase;
   letter-spacing: var(--ls-label);
@@ -470,7 +467,8 @@ hr, .rule-hatch {
 
 .page-title-block { margin-block-end: var(--s3); }
 .page-no {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   color: var(--ink-muted);
@@ -496,7 +494,7 @@ hr, .rule-hatch {
 
 /* service-history role meta line (About Me) */
 .svc-meta {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
   font-size: var(--fs-label);
   letter-spacing: var(--ls-mono);
   color: var(--ink-muted);
@@ -551,12 +549,13 @@ hr, .rule-hatch {
 .svc-card .svc-meta { margin: 0 0 6px; }
 .svc-span {
   display: inline-block;
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label); letter-spacing: var(--ls-label); text-transform: uppercase;
   color: var(--stamp-ink); background: var(--stamp-bg); padding: 2px 7px;
 }
 .svc-dur {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
   font-size: var(--fs-label); letter-spacing: var(--ls-mono);
   color: var(--blueprint);
 }
@@ -568,7 +567,8 @@ hr, .rule-hatch {
   position: relative;
   padding-block-start: 12px;
   font-size: var(--fs-small);
-  line-height: 1.4;
+  line-height: 1.55;
+  letter-spacing: var(--ls-serif);
 }
 .svc-bul::before {
   content: "";
@@ -591,7 +591,7 @@ hr, .rule-hatch {
 }
 .svc-strip .svc-yr {
   position: relative;
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
   font-size: var(--fs-mono-head); font-weight: 700; letter-spacing: var(--ls-label);
   color: var(--blueprint);
   padding-block-start: 8px;
@@ -605,7 +605,7 @@ hr, .rule-hatch {
 }
 
 .svc-hint {
-  font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: var(--ls-mono);
+  font-family: var(--font-serif); font-size: var(--fs-label); letter-spacing: var(--ls-mono);
   color: var(--ink-muted); margin-block-start: 8px;
 }
 
@@ -621,7 +621,8 @@ hr, .rule-hatch {
 
 .fig > figcaption,
 .fig-caption {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   text-transform: uppercase;
   letter-spacing: var(--ls-label);
@@ -646,7 +647,8 @@ hr, .rule-hatch {
   position: absolute;
   display: flex;
   align-items: center;
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   text-transform: uppercase;
   letter-spacing: var(--ls-label);
@@ -699,7 +701,8 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
   margin: var(--s2) 0 0;
   padding: 0;
   display: none;
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   text-transform: uppercase;
   letter-spacing: var(--ls-label);
@@ -768,7 +771,8 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
   align-items: center;
   gap: 14px;
   padding: 16px 18px;
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: var(--ls-label);
   color: var(--ink);
@@ -792,7 +796,7 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
 .spec-body p {
   margin: 0;
   padding: 0 18px 16px 58px;
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   color: var(--ink-muted);
@@ -810,7 +814,8 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
   display: flex;
   align-items: center;
   gap: 11px;
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -879,7 +884,7 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
 /* labels sit on the face as bordered chips: legible over any overlap,
    and they read as pressable */
 .explode .layer .layer-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
   font-size: var(--fs-mono-head);
   font-weight: 700;
   letter-spacing: var(--ls-label);
@@ -979,7 +984,8 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
 .ph-art .fill { fill: var(--blueprint-fill); }
 .ph-art .tint { fill: var(--blueprint-tint); }
 .ph-art text {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   fill: var(--blueprint);
@@ -1039,11 +1045,13 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
   font-family: var(--font-serif);
   color: var(--ink);
   font-size: var(--fs-small);
-  line-height: 1.45;
+  line-height: 1.55;
+  letter-spacing: var(--ls-serif);
 }
 .tempo-arrow {
   align-self: flex-end;
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -1065,7 +1073,8 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
   justify-content: center;
 }
 .fig-404 .missing {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -1081,7 +1090,8 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
   display: flex;
   align-items: baseline;
   gap: var(--s1);
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -1178,7 +1188,8 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
 }
 
 .contact-sheet figcaption {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -1210,7 +1221,8 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
   margin-block-start: var(--s2);
 }
 .lightbox button {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -1255,17 +1267,18 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
   transition: transform 120ms linear;
 }
 .study-row:hover { transform: translateX(4px); background: var(--blueprint-tint); }
-.study-row .arrow { visibility: hidden; color: var(--blueprint); font-family: var(--font-mono); }
+.study-row .arrow { visibility: hidden; color: var(--blueprint); font-family: var(--font-serif); letter-spacing: var(--ls-serif); }
 .study-row:hover .arrow { visibility: visible; }
 .study-row .study-no, .study-row .study-role, .study-row .study-year {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--blueprint);
 }
 .study-row .study-year { color: var(--ink-muted); }
-.study-row .study-title { font-weight: 700; font-size: var(--fs-body); }
+.study-row .study-title { font-weight: 700; font-size: var(--fs-body); letter-spacing: var(--ls-serif); }
 .study-row .study-problem { color: var(--ink-muted); font-style: italic; }
 
 /* project-title brand icons (GitHub/Airbnb) - shared base, reused by .cs-bar
@@ -1289,7 +1302,8 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
   display: grid;
   grid-template-columns: max-content 1fr;
   gap: var(--s1) var(--s3);
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -1304,13 +1318,15 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
   padding: var(--s2);
 }
 .metric .num {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
   font-size: var(--fs-number);
   color: var(--blueprint);
   display: block;
+  letter-spacing: var(--ls-serif);
 }
 .metric .what {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -1327,7 +1343,8 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
 }
 .filter-bar button,
 .view-bar button {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -1417,7 +1434,7 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
   background: var(--blueprint);
 }
 .timeline .year {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   color: var(--blueprint);
@@ -1426,7 +1443,8 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
 
 .status-chip {
   display: inline-block;
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -1445,7 +1463,8 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
   inset-inline-start: 50%;
   transform: translateX(-50%);
   z-index: 40;
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -1465,7 +1484,8 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
 .frames-more {
   display: inline-block;
   margin-block-start: var(--s3);
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -1486,7 +1506,8 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
   grid-template-columns: repeat(3, 1fr);
   gap: var(--s3);
   padding-block: var(--s4);
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -1518,7 +1539,7 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
 .nav-overlay ul { list-style: none; margin: var(--s5) 0 0; padding: 0; }
 .nav-overlay a {
   display: block;
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
   font-size: var(--fs-mono-head);
   font-weight: 700;
   letter-spacing: var(--ls-label);
@@ -1530,7 +1551,8 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
 }
 .overlay-group-label {
   margin: var(--s5) 0 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -1540,7 +1562,8 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
 .nav-overlay .close-btn { align-self: flex-end; }
 
 .menu-btn, .nav-overlay .close-btn {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -1750,7 +1773,8 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
   align-items: center;
   flex-wrap: wrap;
   gap: var(--s2);
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -1766,7 +1790,7 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
   margin-block-start: var(--s3);
   padding-block-start: var(--s4);
   border-block-start: 1px solid rgba(255,255,255,.35);
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
   font-size: var(--fs-label);
   letter-spacing: var(--ls-mono);
 }
@@ -1823,7 +1847,8 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
   margin-block-start: var(--s4);
   padding-block-start: var(--s3);
   border-block-start: 1px solid rgba(255,255,255,.28);
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -1855,7 +1880,8 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -1875,6 +1901,7 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
   font-size: var(--fs-small);
   line-height: 1;
   animation: scrollHintBounce 1.4s ease-in-out infinite;
+  letter-spacing: var(--ls-serif);
 }
 .scroll-hint.is-hidden { opacity: 0; pointer-events: none; }
 @keyframes scrollHintBounce {
@@ -1942,7 +1969,7 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
   gap: 6px;
   min-block-size: 44px;
   color: var(--ink-muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
   font-size: var(--fs-label);
   font-weight: 700;
   letter-spacing: var(--ls-label);
@@ -2018,7 +2045,8 @@ a.proj-card:focus-visible { outline: 2px solid var(--blueprint); outline-offset:
   gap: var(--s1);
 }
 .proj-tag {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -2030,8 +2058,8 @@ a.proj-card:focus-visible { outline: 2px solid var(--blueprint); outline-offset:
   font-family: var(--font-serif);
   font-weight: 700;
   font-size: var(--fs-title);
-  line-height: 1.15;
-  letter-spacing: 0;
+  line-height: 1.55;
+  letter-spacing: var(--ls-serif);
   text-transform: none;
   color: var(--ink);
 }
@@ -2039,12 +2067,14 @@ a.proj-card:focus-visible { outline: 2px solid var(--blueprint); outline-offset:
   margin: 0;
   font-family: var(--font-serif);
   font-size: var(--fs-body);
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--ink);
+  letter-spacing: var(--ls-serif);
 }
 .proj-dest {
   margin-block-start: auto;
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -2059,7 +2089,8 @@ a.proj-card:focus-visible { outline: 2px solid var(--blueprint); outline-offset:
   gap: var(--s2);
 }
 .proj-btn {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;

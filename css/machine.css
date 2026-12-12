@@ -6,8 +6,9 @@
   max-inline-size: 78ch;
   margin-inline: auto;
   padding: 48px 24px 96px;
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
   font-size: var(--fs-reader);
+  letter-spacing: var(--ls-serif);
   line-height: 1.8;
   color: var(--ink);
 }
@@ -31,7 +32,7 @@
   border-radius: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 700 var(--fs-mono-head)/1.5 var(--font-mono);
+  font: 700 var(--fs-mono-head)/1.5 var(--font-serif);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
 }
@@ -39,7 +40,7 @@
 .copy-markdown:hover { border-color: var(--blueprint); color: var(--blueprint); background: var(--blueprint-tint); }
 .copy-markdown:focus-visible { outline: 2px solid var(--blueprint); outline-offset: 4px; }
 .copy-markdown:disabled { opacity: 0.6; cursor: wait; }
-.copy-status { margin: 8px 0 0; color: var(--ink-muted); font: var(--fs-label)/1.6 var(--font-mono); text-align: center; }
+.copy-status { margin: 8px 0 0; color: var(--ink-muted); font: var(--fs-label)/1.6 var(--font-serif); text-align: center; }
 .copy-status:empty { display: none; }
 #markdown-content {
   margin: 0;

@@ -125,7 +125,7 @@ html.intro-on[data-intro="2"] .intro-name { opacity: 0; }
   z-index: 1;
   display: grid;
   place-items: center;
-  font-family: "Caveat", "Bradley Hand", cursive;
+  font-family: var(--font-serif);
   font-weight: 700;
   letter-spacing: 0;
   text-transform: none;
@@ -140,9 +140,10 @@ html.gl-ready .intro-note { visibility: hidden; }
    ready, then "website" is struck through as soon as it's fully shown. */
 .intro-welcome {
   margin: 1.6em 0 0;
-  font-family: "Taprom", var(--font-display);
-  font-size: clamp(18px, 2.1vw, 32px);   /* Taprom runs small */
+  font-family: var(--font-serif);
+  font-size: clamp(16px, 1.7vw, 26px);
   line-height: 1.5;
+  letter-spacing: var(--ls-serif);
   color: var(--ink);
   clip-path: inset(0 100% 0 0);
 }

@@ -148,18 +148,33 @@ document.querySelectorAll('.wire-view').forEach(function (box) {
   function centre() { return [stage.clientWidth / 2, stage.clientHeight / 2]; }
   function step(k) { var c = centre(); zoomAt(s * k, c[0], c[1], true); }
 
+  /* An open modal dialog sits in the top layer, above the site's custom
+     cursor (js/main.js appends it to <body>), so the cursor moves into the
+     dialog while it is open and back out on close, as the photo lightbox
+     does. */
+  function cursorInto(parent) {
+    document.querySelectorAll('.cursor-dot, .cursor-ring, .cursor-arrow')
+      .forEach(function (el) { parent.appendChild(el); });
+  }
+
   openBtn.addEventListener('click', function () {
     document.documentElement.classList.add('fv-lock');
     dlg.classList.remove('is-used');
     dlg.showModal();
+    cursorInto(dlg);
     if (img.complete) toFit(false);
     else img.addEventListener('load', function () { toFit(false); }, { once: true });
   });
+  /* The close event fires a task later; skip it if the viewer has already
+     been reopened, or it would pull the cursor and scroll lock back out. */
   dlg.addEventListener('close', function () {
+    if (dlg.open) return;
     document.documentElement.classList.remove('fv-lock');
+    cursorInto(document.body);
   });
   dlg.querySelector('.fv-close').addEventListener('click', function () {
     document.documentElement.classList.remove('fv-lock');
+    cursorInto(document.body);
     dlg.close();
   });
   btnIn.addEventListener('click', function () { step(1.4); });

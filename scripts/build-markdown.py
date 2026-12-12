@@ -207,7 +207,7 @@ for html_name, md_name in MAPPING.items():
         source = re.sub(r'<a class="markdown-link".*?</a>', switch, source, count=1, flags=re.S)
     else:
         raise RuntimeError('Reading mode control not found: ' + html_name)
-    source = re.sub(r'css/manual\.css\?v=\d+', 'css/manual.css?v=66', source)
+    source = re.sub(r'css/manual\.css\?v=\d+', 'css/manual.css?v=68', source)
     source = re.sub(r'js/main\.js\?v=\d+', 'js/main.js?v=27', source)
     path.write_text(source)
     if html_name == '404.html':
@@ -234,8 +234,8 @@ for html_name, md_name in MAPPING.items():
   <link rel="canonical" href="https://kaushikhegde.com/{html_name}">
   <link rel="alternate" type="text/markdown" title="Markdown version" href="{md_name}">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&amp;display=swap">
-  <link rel="stylesheet" href="css/manual.css?v=66">
-  <link rel="stylesheet" href="css/machine.css?v=3">
+  <link rel="stylesheet" href="css/manual.css?v=68">
+  <link rel="stylesheet" href="css/machine.css?v=4">
   <script src="js/main.js?v=27" defer></script>
   <script src="js/machine.js?v=1" defer></script>
 </head>
@@ -244,7 +244,7 @@ for html_name, md_name in MAPPING.items():
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQC3R9TT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <!-- THESIS: A readable Markdown representation with an obvious route back to Human.
-       OWN-WORLD: Existing blue ink, paper, light/dark tokens and Drafting Mono.
+       OWN-WORLD: Existing blue ink, paper, light/dark tokens, Silkscreen and Droid Serif.
        STORY: Switch, read the same portfolio text, copy it, return to its visual page.
        FIRST VIEWPORT: Sticky wordmark and mode switch; centered copy bar and text column.
        FORM: The supplied Human/Machine reference, adapted to the established portfolio. -->

@@ -30,6 +30,6 @@ Turns a screenshot of a song list into links you can play. OCR reads each track 
 
 A moodboard that runs on your own computer. Your images stay as plain files in a folder you choose, and OpenBoard adds tags, folders, notes, a free canvas and a mind map.
 
-[Repository](https://github.com/kaushikhegde11/OpenBoard)
+[Full case study](design-openboard.md) · [Repository](https://github.com/kaushikhegde11/OpenBoard)
 
 [Visual projects](projects.html) · [Portfolio](portfolio.md)

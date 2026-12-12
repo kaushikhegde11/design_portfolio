@@ -39,7 +39,8 @@
   background: var(--paper);
 }
 .section-title .tag {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -160,7 +161,8 @@
   inset-block-start: 50%;
   transform: translateY(-50%);
   transform-origin: left center;
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);   /* 11.25px when hovered (1.25x) */
   line-height: 1;
   letter-spacing: var(--ls-label);
@@ -346,7 +348,8 @@
   /* one rule under every bar; parked bars abut so only the upper bar's rule
      shows between them → a single consistent 1.5px line everywhere */
   border-block-end: 1.5px solid var(--blueprint);
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: var(--ls-label);
 }
@@ -386,7 +389,8 @@ a.cs-bar[data-brand="airbnb"]:hover .proj-ico { color: #15171C; }
 }
 .cs-panel .cs-line { margin-block: 0 var(--s2); }
 .cs-panel .cs-key {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -406,7 +410,8 @@ a.cs-bar[data-brand="airbnb"]:hover .proj-ico { color: #15171C; }
 /* Home intro copy: two short lines, set larger than body text. */
 .hero-spread .hero-lede {
   font-size: var(--fs-title);
-  line-height: 1.4;
+  line-height: 1.55;
   text-align: start;   /* justified, the big size opens wide word gaps */
   hyphens: manual;
+  letter-spacing: var(--ls-serif);
 }

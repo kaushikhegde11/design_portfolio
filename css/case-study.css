@@ -62,7 +62,8 @@
 
 .cs-toc { flex: 0 0 240px; position: sticky; inset-block-start: 140px; }
 .cs-toc-title {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -76,7 +77,8 @@
   align-items: center;
   min-block-size: 44px;
   padding: 4px 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -108,7 +110,8 @@
   position: absolute;
   inset-inline-start: 0;
   color: var(--blueprint);
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  letter-spacing: var(--ls-serif);
 }
 .cs-bullets ul { list-style: none; margin: var(--s1) 0 0; padding: 0; }
 .cs-bullets ul li { position: relative; padding-inline-start: 22px; margin-block-start: 6px; text-align: start; }
@@ -119,7 +122,7 @@
   color: var(--blueprint);
   font-size: var(--fs-label);
 }
-.cs-note { margin-block-start: var(--s3); padding-inline-start: 14px; border-inline-start: 2px solid var(--blueprint-fill); color: var(--blueprint); font-size: var(--fs-body); }
+.cs-note { margin-block-start: var(--s3); padding-inline-start: 14px; border-inline-start: 2px solid var(--blueprint-fill); color: var(--blueprint); font-size: var(--fs-body); letter-spacing: var(--ls-serif); }
 
 .cs-content { flex: 1 1 auto; min-inline-size: 0; display: flex; flex-direction: column; gap: var(--s5); }
 .cs-section {
@@ -174,7 +177,8 @@ h2[id] { scroll-margin-block-start: 140px; }
   align-items: center;
   gap: var(--s1) var(--s3);
   margin: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -206,7 +210,8 @@ h2[id] { scroll-margin-block-start: 140px; }
   display: inline-flex;
   align-items: center;
   min-block-size: 44px;
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -293,7 +298,8 @@ h2[id] { scroll-margin-block-start: 140px; }
   display: inline-flex;
   align-items: center;
   min-block-size: 44px;
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -320,7 +326,8 @@ h2[id] { scroll-margin-block-start: 140px; }
          <figure class="cs-shot" data-tag="Before"><a href="img"><img …></a><figcaption>…</figcaption></figure>
    ============================================================================ */
 .cs-meta {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -328,7 +335,7 @@ h2[id] { scroll-margin-block-start: 140px; }
   margin: var(--s2) 0 0;
 }
 .cs-meta a { color: var(--blueprint); }
-.cs-lede { max-inline-size: none; font-size: var(--fs-lede); margin: var(--s3) 0 0; }
+.cs-lede { max-inline-size: none; font-size: var(--fs-lede); margin: var(--s3) 0 0; letter-spacing: var(--ls-serif); }
 
 .cs-story .cs-section { grid-template-columns: minmax(0, 1fr); row-gap: var(--s3); }
 .cs-story .cs-section > .cs-text { max-inline-size: 64ch; padding-inline-end: 0; }
@@ -345,7 +352,8 @@ h2[id] { scroll-margin-block-start: 140px; }
   content: attr(data-tag);
   display: block;
   margin-block-end: var(--s1);
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -362,6 +370,7 @@ h2[id] { scroll-margin-block-start: 140px; }
   margin-block-start: var(--s2);
   font-size: var(--fs-small);
   color: var(--ink-muted);
+  letter-spacing: var(--ls-serif);
 }
 .cs-shot--narrow { max-inline-size: 520px; }
 
@@ -372,7 +381,8 @@ h2[id] { scroll-margin-block-start: 140px; }
 .cs-dropped .cs-label {
   display: block;
   margin-block-end: 6px;
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -428,7 +438,7 @@ h2[id] { scroll-margin-block-start: 140px; }
 .cs-pair-ai { grid-area: ai; }
 .cs-pair-text p { margin: 0; }
 .cs-pair .cs-shot { padding: 10px; }
-.cs-pair .cs-shot figcaption { font-size: var(--fs-small); margin-block-start: 8px; }
+.cs-pair .cs-shot figcaption { font-size: var(--fs-small); margin-block-start: 8px; letter-spacing: var(--ls-serif); }
 
 @media (max-width: 899px) {
   .cs-story .cs-section--side { grid-template-columns: minmax(0, 1fr); }
@@ -441,13 +451,13 @@ h2[id] { scroll-margin-block-start: 140px; }
 }
 
 /* Story case studies read 2px larger than the rest of the site. */
-.cs-story .cs-content.prose { font-size: var(--fs-body); }
-.cs-lede { font-size: var(--fs-lede); }
+.cs-story .cs-content.prose { font-size: var(--fs-body); letter-spacing: var(--ls-serif); }
+.cs-lede { font-size: var(--fs-lede); letter-spacing: var(--ls-serif); }
 .cs-meta { font-size: var(--fs-label); }
 .cs-story .cs-toc-list a { font-size: var(--fs-label); }
 .cs-story .cs-section h2 { font-size: var(--fs-mono-head); }
 .cs-story .cs-dropped h3 { font-size: var(--fs-mono-head); }
-.cs-story .cs-shot figcaption { font-size: var(--fs-small); }
+.cs-story .cs-shot figcaption { font-size: var(--fs-small); letter-spacing: var(--ls-serif); }
 .cs-story .metric .num { font-size: var(--fs-number); }
 .cs-story .metric .what,
 .cs-story .fig > figcaption { font-size: var(--fs-label); }
@@ -456,7 +466,8 @@ h2[id] { scroll-margin-block-start: 140px; }
 .cs-verdict { margin: var(--s2) 0 0; display: grid; gap: 4px; }
 .cs-verdict dt {
   margin-block-start: var(--s1);
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -540,7 +551,8 @@ html.fv-lock { overflow: hidden; }
 .fv-title {
   flex: 1 1 auto;
   margin: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -557,7 +569,8 @@ html.fv-lock { overflow: hidden; }
   border: 1px solid var(--grid-line);
   background: var(--paper);
   color: var(--blueprint);
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -570,7 +583,7 @@ html.fv-lock { overflow: hidden; }
 .fv-level {
   min-inline-size: 5ch;
   text-align: center;
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   color: var(--ink);
@@ -596,6 +609,15 @@ html.fv-lock { overflow: hidden; }
   user-select: none;
   -webkit-user-drag: none;
 }
+/* Mouse and trackpad: the site's custom dot cursor (moved into the dialog
+   by js/case-study.js) shows everywhere in the viewer, bar included, so the
+   native cursor is hidden here as on the rest of the site. */
+@media (hover: hover) and (pointer: fine) {
+  .flow-viewer,
+  .flow-viewer .fv-btn,
+  .flow-viewer .fv-stage,
+  .flow-viewer .fv-stage.is-dragging { cursor: none; }
+}
 .fv-stage.is-animating .fv-img { transition: transform 160ms ease-out; }
 @media (prefers-reduced-motion: reduce) {
   .fv-stage.is-animating .fv-img { transition: none; }
@@ -609,7 +631,8 @@ html.fv-lock { overflow: hidden; }
   padding: 6px 10px;
   background: var(--paper);
   border: 1px solid var(--grid-line);
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -630,3 +653,29 @@ html.fv-lock { overflow: hidden; }
   .fv-title { display: none; }
   .fv-zoom { margin-inline-start: auto; }
 }
+
+/* ============================================================================
+   SERIF-ONLY CASE STUDY (OpenBoard): two fonts only, Silkscreen for the
+   display title and Droid Serif everywhere else, in two sizes: 16 px and
+   32 px. At each size, labels and headings are uppercase and body text is
+   in sentence case. No mono. The
+   slides follow the same rules. Scoped to <main class="cs-serif">, so the
+   site header and footer keep the site-wide type.
+   ============================================================================ */
+.cs-serif .page-no,
+.cs-serif .cs-toc-title,
+.cs-serif .cs-toc-list a,
+.cs-serif .deck-tools,
+.cs-serif .deck-actions a,
+.cs-serif .fv-title,
+.cs-serif .fv-level,
+.cs-serif .fv-fit,
+.cs-serif .fv-hint {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: var(--ls-serif);
+  text-transform: uppercase;
+}
+.cs-serif .deck-lede { font-family: var(--font-serif); font-size: 32px; line-height: 1.55; letter-spacing: var(--ls-serif); }
+.cs-serif .deck-tools-label { color: var(--ink-muted); }

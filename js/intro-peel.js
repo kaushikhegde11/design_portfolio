@@ -368,9 +368,9 @@ async function startGL() {
     c.textBaseline = 'middle';
     WORDS.forEach((word, i) => {
       let fs = AH * 0.42;
-      c.font = `700 ${fs}px Caveat, "Bradley Hand", cursive`;
+      c.font = `700 ${fs}px "Droid Serif", Georgia, serif`;
       const mw = c.measureText(word).width;
-      if (mw > AW * 0.8) { fs *= (AW * 0.8) / mw; c.font = `700 ${fs}px Caveat, "Bradley Hand", cursive`; }
+      if (mw > AW * 0.8) { fs *= (AW * 0.8) / mw; c.font = `700 ${fs}px "Droid Serif", Georgia, serif`; }
       c.save();
       c.translate(AW / 2, AH * i + AH * 0.56);
       c.rotate(-2.5 * Math.PI / 180);
@@ -566,7 +566,7 @@ async function startGL() {
   // ------------------------------------------------------------- go
   // wait for the handwriting font so the texture isn't drawn in a fallback face
   await Promise.race([
-    document.fonts.load('700 40px Caveat', WORDS.join(' ')),
+    document.fonts.load('700 40px "Droid Serif"', WORDS.join(' ')),
     new Promise((r) => setTimeout(r, 1500)),
   ]);
   resize();
