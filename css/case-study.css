@@ -523,14 +523,14 @@ h2[id] { scroll-margin-block-start: 140px; }
   .deck-fs-btn::after { inset: -7px; }
 }
 /* Tempo v3: the flow card draws its own full-screen button
-   (44 x 44 at x 1300, y 352 on the 1440 x 929 slide, top right of the
+   (44 x 44 at x 1300, y 352 on the 1440 x 839 slide, top right of the
    card's header strip, clear of every flow node). The live button is
    centred on it and scales with the slide, so it always covers the drawn
    one. It never drops below 32px; the ring from the rules above keeps the
    tap target. */
 .deck-fs-btn--card {
   inset-block-end: auto;
-  inset-block-start: calc(374 / 929 * 100%);
+  inset-block-start: calc(374 / 839 * 100%);
   inset-inline-end: calc(118 / 1440 * 100%);
   inline-size: max(32px, calc(44 / 1440 * 100%));
   block-size: auto;
