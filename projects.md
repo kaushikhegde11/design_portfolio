@@ -1,21 +1,5 @@
 # Projects and case studies
 
-## Cutting a 3-hour password wait out of checking your PF balance
-
-**Type:** Case study · Prototype (Nidhi)
-
-Checking my PF balance on EPFO took two sign-ins on two websites, and a new password could take 3 hours to work. Nidhi is an unofficial redesign with one sign-in and the balance on the first screen.
-
-[Full case study](case-study-nidhi.md) · [Live prototype](https://nidhi-epfo-portal.kaey-codes.chatgpt.site/#login)
-
-## Helping guests find their stay details after they pay
-
-**Type:** UX case study · Airbnb
-
-Messaging my host after booking took 4 taps and 2 full-screen scrolls. A reordered trip screen puts it on the first screen, with two smaller fixes for Search and photos.
-
-[Full case study](case-study-airbnb.md)
-
 ## Find the Tempo
 
 **Type:** Web app · Next.js
@@ -31,5 +15,21 @@ Turns a screenshot of a song list into links you can play. OCR reads each track 
 A moodboard that runs on your own computer. Your images stay as plain files in a folder you choose, and OpenBoard adds tags, folders, notes, a free canvas and a mind map.
 
 [Full case study](design-openboard.md) · [Repository](https://github.com/kaushikhegde11/OpenBoard)
+
+## Cutting a 3-hour password wait out of checking your PF balance
+
+**Type:** Case study · Prototype (Nidhi)
+
+Checking my PF balance on EPFO took two sign-ins on two websites, and a new password could take 3 hours to work. Nidhi is an unofficial redesign with one sign-in and the balance on the first screen.
+
+[Full case study](case-study-nidhi.md) · [Live prototype](https://nidhi-epfo-portal.kaey-codes.chatgpt.site/#login)
+
+## Helping guests find their stay details after they pay
+
+**Type:** UX case study · Airbnb
+
+Messaging my host after booking took 4 taps and 2 full-screen scrolls. A reordered trip screen puts it on the first screen, with two smaller fixes for Search and photos.
+
+[Full case study](case-study-airbnb.md)
 
 [Visual projects](projects.html) · [Portfolio](portfolio.md)

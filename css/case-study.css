@@ -522,6 +522,36 @@ h2[id] { scroll-margin-block-start: 140px; }
   .deck-fs-btn { inline-size: 30px; block-size: 30px; }
   .deck-fs-btn::after { inset: -7px; }
 }
+/* Tempo v3: the flow card draws its own full-screen button
+   (44 x 44 at x 1300, y 352 on the 1440 x 929 slide, top right of the
+   card's header strip, clear of every flow node). The live button is
+   centred on it and scales with the slide, so it always covers the drawn
+   one. It never drops below 32px; the ring from the rules above keeps the
+   tap target. */
+.deck-fs-btn--card {
+  inset-block-end: auto;
+  inset-block-start: calc(374 / 929 * 100%);
+  inset-inline-end: calc(118 / 1440 * 100%);
+  inline-size: max(32px, calc(44 / 1440 * 100%));
+  block-size: auto;
+  aspect-ratio: 1;
+  transform: translate(50%, -50%);
+}
+.deck-fs-btn--card svg { inline-size: 45%; block-size: 45%; }
+/* On small slides the 32px floor is bigger than the drawn button, so a
+   centred button would reach past the header strip onto the flow. Measure
+   in the figure's width (cqi) and cap the button's bottom edge at the top
+   of the flow image (y 408). */
+@supports (width: 1cqi) and selector(:has(a)) {
+  .deck-slide--flow:has(> .deck-fs-btn--card) { container-type: inline-size; }
+  .deck-fs-btn--card {
+    --fs: max(32px, calc(44 / 1440 * 100cqi));
+    inline-size: var(--fs);
+    inset-inline-end: calc(118 / 1440 * 100cqi);
+    inset-block-start: min(calc(374 / 1440 * 100cqi - var(--fs) / 2), calc(408 / 1440 * 100cqi - var(--fs)));
+    transform: translateX(50%);
+  }
+}
 
 html.fv-lock { overflow: hidden; }
 

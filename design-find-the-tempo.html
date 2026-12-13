@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/manual.css?v=81">
-<link rel="stylesheet" href="css/case-study.css?v=36">
+<link rel="stylesheet" href="css/case-study.css?v=38">
 <script src="js/main.js?v=34" defer></script>
 <script src="js/case-study.js?v=15" defer></script>
   <link rel="alternate" type="text/markdown" title="Markdown version" href="design-find-the-tempo.md">
@@ -86,23 +86,19 @@
       <ol class="cs-toc-list">
         <li><a href="#s-00">Walkthrough</a></li>
         <li><a href="#s-01">01 · Snapshot</a></li>
-        <li><a href="#s-02">02 · The problem</a></li>
-        <li><a href="#s-03">03 · Who it’s for</a></li>
-        <li><a href="#s-04">04 · Design system</a></li>
-        <li><a href="#s-05">05 · Constraints</a></li>
-        <li><a href="#s-06">06 · Decisions 1–3</a></li>
-        <li><a href="#s-07">07 · User flow</a></li>
-        <li><a href="#s-08">08 · Wireframes</a></li>
-        <li><a href="#s-09">09 · Hi-fi prototype</a></li>
-        <li><a href="#s-10">10 · Upload and choose</a></li>
-        <li><a href="#s-11">11 · Results</a></li>
-        <li><a href="#s-12">12 · Errors and content</a></li>
-        <li><a href="#s-13">13 · What’s next</a></li>
+        <li><a href="#s-02">02 · Problem statement</a></li>
+        <li><a href="#s-03">03 · Options</a></li>
+        <li><a href="#s-04">04 · User flow</a></li>
+        <li><a href="#s-05">05 · Decisions</a></li>
+        <li><a href="#s-06">06 · Design system</a></li>
+        <li><a href="#s-07">07 · Hi-fi prototype</a></li>
+        <li><a href="#s-08">08 · Errors and content</a></li>
+        <li><a href="#s-09">09 · What’s next</a></li>
       </ol>
     </aside>
 
     <div class="cs-deck">
-      <p class="deck-lede">A web app that turns a screenshot of songs into openable streaming links. Thirteen slides on the decisions I made and why: the problem, the constraints, the user flow mapped from the code, the wireframes, the hi-fi prototype, and what comes next.</p>
+      <p class="deck-lede">A web app that turns a screenshot of songs into openable streaming links. Nine slides on the decisions I made and why: the problem, the options, the user flow mapped from the code, the design system, the hi-fi prototype, and the results.</p>
 
       <p class="deck-tools">
         <span class="deck-tools-label">Tools used:</span>
@@ -120,46 +116,34 @@
           <video class="deck-video" src="img/tempo-deck/walkthrough.mp4?v=1" poster="img/tempo-deck/walkthrough-poster.webp?v=1" width="1440" height="900" muted loop playsinline preload="metadata" aria-label="Find the Tempo walkthrough, 19 seconds, no sound: the home page, uploading a tracklist screenshot, picking streaming services, the scan, and the results list with a link per song."></video>
         </figure>
         <figure class="deck-slide" id="s-01">
-          <img src="img/tempo-deck/slide-01.webp?v=5" alt="Case study: Find the Tempo. Upload screenshots of song titles and find your song links based on your preferred music platform: a web app that reads a screenshot of a tracklist or song and gives one link per song on the streaming service you use. Role: solo, product, UX/UI and front end. Tools: Figma, Next.js, TypeScript, Vertex AI OCR, GA4. Status: live on Netlify." width="1440" height="794" loading="eager" decoding="async">
+          <img src="img/tempo-deck/slide-01.webp?v=7" alt="Case study: Find the Tempo. Users had to type every song title into their music app to listen to a shared list. Find the Tempo reads screenshots of song titles. It gives one link per song in the music platform that the user picks. Role: solo. I did the research, the UX/UI design and the front-end build. Timeline: built in July 2026; wireframes, hi-fi screens and prototype in December 2026. Tools: Figma, Next.js, TypeScript, Vertex AI OCR, GA4. Status: live on Netlify." width="1440" height="1076" decoding="async">
         </figure>
         <figure class="deck-slide" id="s-02">
-          <img src="img/tempo-deck/slide-02.webp?v=5" alt="The problem. Recommendations arrive as screenshots, shared links and Shazams. I don&#x27;t use the same platform for music, so every song meant retyping its name into another app." width="1440" height="374" loading="lazy" decoding="async">
+          <img src="img/tempo-deck/slide-02.webp?v=7" alt="Problem statement. Song recommendations often arrive as screenshots. A music app cannot open a screenshot, so the user must find each song by hand. About 30 seconds per song, by my estimate: type the title, search, and pick the correct result. About 10 minutes per 20-song list. 7 music services: Apple Music, Spotify, YouTube Music, Beatport, SoundCloud, Discogs and Bandcamp. Most shared songs never get played." width="1440" height="759" loading="lazy" decoding="async">
         </figure>
         <figure class="deck-slide" id="s-03">
-          <img src="img/tempo-deck/slide-03.webp?v=5" alt="Who it&#x27;s for. Primary user: people who collect tracks across several streaming services and want them in one place: DJs, selectors and everyday listeners. Success signals: 01 repeat uploads, 02 link clicks per upload, 03 willingness to pay." width="1440" height="600" loading="lazy" decoding="async">
+          <img src="img/tempo-deck/slide-03.webp?v=7" alt="Options. The user does not need a converted playlist. The user needs to find each song. A search link per song needs no streaming API, no partner deal and no account. Option 1, rejected: full playlist conversion through streaming APIs. The API cost was too high for demand that nobody had confirmed. Beatport gives API access to partners only, and Bandcamp has no API. Option 2, chosen: one search link per song, per service. The user lands on the search page, not on the exact track. The cost is almost zero, and the app shipped in days." width="1440" height="1108" loading="lazy" decoding="async">
         </figure>
-        <figure class="deck-slide" id="s-04">
-          <img src="img/tempo-deck/slide-04.webp?v=5" alt="Design system. Based on real analogue audio systems used by artists, DJs and producers. Every neutral carries a little warmth (chroma 0.02 to 0.03, hue 66 to 84), so the interface reads as warm plastic rather than default grey. Primary accent orange #FF5C34, background #F2E9D7, card #FFFDF5, text #190B07, muted text #635548, secondary surface #E6DDCB, border #C6BDAB, text on accent #FCFCFC, destructive #E7000B. Each service keeps its own colour on the toggle: Apple Music, Spotify, YouTube Music, Beatport, SoundCloud, Discogs, Bandcamp. Loader: a VU-meter ramp, green #3AC15A, yellow #F5C518, red #E5484D." width="1440" height="1497" loading="lazy" decoding="async">
-        </figure>
-        <figure class="deck-slide" id="s-05">
-          <img src="img/tempo-deck/slide-05.webp?v=5" alt="Constraints. Cost: streaming API pricing put full playlist conversion out of reach for a user base this small. API access: no partner APIs; Beatport is partner-only and Bandcamp has no API. Solo builder: shipping speed beats polish at this stage. Options. Option 1, not chosen: full playlist conversion through streaming APIs, the experience people want, but the API cost could not be justified for demand nobody had confirmed. Option 2, chosen: a search link per service, no API. People land on the service&#x27;s search instead of the exact track; near-zero cost, no API terms, shipped in days." width="1440" height="927" loading="lazy" decoding="async">
-        </figure>
-        <figure class="deck-slide" id="s-06">
-          <img src="img/tempo-deck/slide-06.webp?v=5" alt="Decisions 1 to 3. Decision 01, test demand before build: shipped a search link per service and did not build full playlist conversion, because building conversion first bets real money on unconfirmed demand, and the link version costs nothing and shipped in days. Decision 02, make the core work: version 1 was black and white, with no header and no footer, because nobody likes a product that doesn&#x27;t work. Decision 03, use the look of music hardware: an orange palette and key-style buttons taken from Teenage Engineering mixers, because DJ hardware uses bright, high-contrast controls you can find in a dark room, and the product is about music. Below, the Figma components: icons, keys and the header." width="1440" height="1480" loading="lazy" decoding="async">
-        </figure>
-        <figure class="deck-slide deck-slide--flow" id="s-07">
-          <img src="img/tempo-deck/slide-07.webp?v=5" alt="User flow. I mapped every step, branch and error state from the app&#x27;s code, not from memory. Up to 40 screenshots an hour per visitor. Orange notes mark risks I found in the flow. The whole flow on one line: a friend sends song screenshots; landing, upload a screenshot; the upload card over the landing page; drop one or more screenshots; every file must be PNG, JPEG or WebP up to 10 MB, or the whole batch is rejected (risk: one bad file rejects the whole batch); the platform picker, one or more of 7 services; scanning reads the screenshots one by one; the outcome is songs found, no songs detected, or a failed request that loses the whole batch, including going over 40 an hour (risk: one failed request loses every screenshot); results with links per song and a switch between picked services (risk: refresh or closing the tab loses the list); from results, tap a song to open it on that service, edit or delete a row that was not found or misread, copy the list for Notion or Sheets or share it, or Upload more, which asks to confirm because a new scan replaces the list." width="1440" height="776" loading="lazy" decoding="async">
-          <button class="deck-fs-btn" type="button" aria-haspopup="dialog" aria-controls="flow-viewer" aria-label="Open the user flow full screen" title="Full screen">
+        <figure class="deck-slide deck-slide--flow" id="s-04">
+          <img src="img/tempo-deck/slide-04.webp?v=7" alt="User flow. I mapped every step, branch and error state from the app&#x27;s code. The whole flow on one line: a friend sends song screenshots; landing; upload card; drop one or more screenshots; file check (PNG, JPEG or WebP, up to 10 MB); platform picker with 3 of 7 services on; scanning one screenshot at a time; outcome; results with links per song and a switch between services; open a song, edit or delete a row, copy for Notion or Sheets, or share; upload more after a confirm. Error branches: whole batch rejected, no songs detected, request failed or over 40 an hour. Orange boxes mark risks: one bad file rejects the whole batch, one failed request loses every screenshot, and a refresh loses the list. Blue numbers place decisions 01 and 04 to 11 on the steps that they shape. Open the flow full screen to zoom." width="1440" height="929" loading="lazy" decoding="async">
+          <button class="deck-fs-btn deck-fs-btn--card" type="button" aria-haspopup="dialog" aria-controls="flow-viewer" aria-label="Open the user flow full screen" title="Full screen">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
           </button>
         </figure>
+        <figure class="deck-slide" id="s-05">
+          <img src="img/tempo-deck/slide-05.webp?v=7" alt="Decisions. Each decision had a cost. I chose the cost and I own it. D01, a search link, not an exact track: it costs almost nothing and needs no API. D02, make the core work first: a product that does not work proves nothing. D03, use the look of music hardware: DJ hardware uses bright, high-contrast controls that people find in a dark room. D04, show progress while scanning: OCR takes a few seconds per image, and visible progress makes the wait feel shorter. D05, real data, honest not found: a wrong link that looks correct costs more trust. D06, upload, then choose the services: finding the songs is the primary goal. D07, 3 of 7 services on by default: most listeners need only the big three. D08, switch services on the results page: a wrong choice must not cost a new upload and scan. D09, fix a row where it is: fixing one row is faster than a new screenshot. D10, ask before Upload more: the list lives only in memory. D11, design the error screens and legal pages: visitors land there too." width="1440" height="1426" loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide" id="s-06">
+          <img src="img/tempo-deck/slide-06.webp?v=7" alt="Design system. The palette and the key-style buttons come from analogue audio gear, like Teenage Engineering mixers. Each neutral has a little warmth, so the interface looks like warm plastic, not default grey. Primary accent, signature orange #FF5C34. Background, warm grey #F2E9D7. Card and panel, cream #FFFDF5. Text, warm near-black #190B07. Muted text #635548. Secondary surface #E6DDCB. Border and input #C6BDAB. Text on accent #FCFCFC. Destructive #E7000B. Each service keeps its own colour on the toggle: Apple Music, Spotify, YouTube Music, Beatport, SoundCloud, Discogs and Bandcamp. Loader: a VU-meter ramp, low #3AC15A, upper-mid #F5C518, peak #E5484D." width="1440" height="1316" loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide" id="s-07">
+          <img src="img/tempo-deck/slide-07.webp?v=7" alt="Hi-fi prototype. Five steps, designed from the live code and wired as a clickable prototype. 1 Home: one clear action, Upload. 2 Upload: drop one or more screenshots. 3 Choose services: three of seven are on by default. 4 Scanning: a VU-meter loader reads one screenshot at a time. 5 Results: one link per song; switch services, edit, copy or share." width="1440" height="1067" loading="lazy" decoding="async">
+        </figure>
         <figure class="deck-slide" id="s-08">
-          <img src="img/tempo-deck/slide-08.webp?v=5" alt="Wireframes. Eight annotated desktop wireframes. States: loading, editing, empty and error. 01 Home, 02 Upload, 03 Platform picker, 04 Processing, 05 Results, 06 Results states, 07 Content page, 08 Error screen." width="1440" height="2222" loading="lazy" decoding="async">
+          <img src="img/tempo-deck/slide-08.webp?v=7" alt="Errors and content pages. Visitors land on these pages too. A dead end in the default style breaks trust in a product that asks for their screenshots. So I designed the error screens, the empty states, and the About, FAQ, Privacy and Terms pages, with the copy from the source files. Shown: no songs detected, results empty, 404, error, About and FAQ." width="1440" height="1150" loading="lazy" decoding="async">
         </figure>
         <figure class="deck-slide" id="s-09">
-          <img src="img/tempo-deck/slide-09.webp?v=5" alt="Hi-fi prototype. Arrows lead from 1 Home to 2 Upload, 3 Choose services, 4 Scanning and 5 Results. On the results screen, the Devotion row is highlighted: real data, 8 of 9 songs matched, the miss became the not-found row. Decision 04, show progress while scanning to keep trust: the scan screen shows a VU-meter loader and reads the screenshots one at a time, because OCR takes a few seconds per image and visible progress that fits the music theme makes the wait feel shorter than a spinner. Decision 05, design with real data, including the failure: the hi-fi screens use the 9 real tracks from a real screenshot, matched with the iTunes API, 8 of 9 matched, because placeholder data hides edge cases; real data showed the not-found state and long titles wrapping before any user ran into them." width="1440" height="3034" loading="lazy" decoding="async">
-        </figure>
-        <figure class="deck-slide" id="s-10">
-          <img src="img/tempo-deck/slide-10.webp?v=5" alt="Upload and choose. Decision 06, upload, then choose the services: the upload card opens first and the service picker comes after the files pass the check, because finding the songs is the primary goal and which app opens them comes second. Decision 07, select 3 of 7 services by default: Apple Music, Spotify and YT Music start on, Beatport, SoundCloud, Discogs and Bandcamp start off, because most listeners only need the big three, so they can press Scan without changing anything." width="1440" height="1472" loading="lazy" decoding="async">
-        </figure>
-        <figure class="deck-slide" id="s-11">
-          <img src="img/tempo-deck/slide-11.webp?v=5" alt="Results. Decision 08, switch services on the results page: results has a toggle for every service selected, because choosing the wrong service should not lead to another upload or another scan; shown with the Apple Music and Spotify views of the same list. Decision 09, fix a row where it is: every result row can be edited or deleted, and a not-found row says so and never shows a wrong match, because OCR will sometimes misread a song, fixing one row is faster than a new screenshot, and an honest not found keeps more trust than a wrong link. Decision 10, ask before Upload more: a confirm dialog appears before a new scan, because the list lives only in memory and a new scan replaces the previous one; the dialog stops someone from losing a list by accident." width="1440" height="2298" loading="lazy" decoding="async">
-        </figure>
-        <figure class="deck-slide" id="s-12">
-          <img src="img/tempo-deck/slide-12.webp?v=5" alt="Errors and content pages. Decision 11, design the error screens and legal pages too: 404, error and global error screens plus About, FAQ, Privacy and Terms, with copy taken from the source files, because visitors land on these pages too and a dead end in the default style breaks trust in a product that asks for their screenshots. Shown: no songs detected, empty results, 404, error, About and FAQ." width="1440" height="1065" loading="lazy" decoding="async">
-        </figure>
-        <figure class="deck-slide" id="s-13">
-          <img src="img/tempo-deck/slide-13.webp?v=5" alt="What&#x27;s next. What happened: the MVP is live on Netlify with GA4 tracking usage; wireframes, 24 hi-fi screens and a clickable prototype in Figma, designed from the live code. What&#x27;s next: two bias-free surveys are drafted, one for DJs and one for everyday listeners; the open question is a link collector for listeners or a crate-building tool for DJs, and the surveys decide it, not my preference. What worked: cutting scope to the free core; the product exists and can be tested. What I&#x27;d change: find a larger user base, and more volume, for surveys and interviews." width="1440" height="842" loading="lazy" decoding="async">
+          <img src="img/tempo-deck/slide-09.webp?v=7" alt="What&#x27;s next. Results: about 90% match rate, 8 of 9 tracks matched on the first scan of a real screenshot. About 60% time saved on 10 to 12 songs: about 2 minutes with the app, against 5 to 6 minutes by hand at 30 seconds per song. 40% share music more often, from a poll of 15 users. What worked: I cut the scope to the free core, so the product exists and people can test it now. What I would change: find a larger user base for surveys and interviews. Next: two surveys are ready, one for DJs and one for everyday listeners. They will decide the next step: a link collector for listeners, or a crate-building tool for DJs." width="1440" height="1236" loading="lazy" decoding="async">
         </figure>
       </div>
 
