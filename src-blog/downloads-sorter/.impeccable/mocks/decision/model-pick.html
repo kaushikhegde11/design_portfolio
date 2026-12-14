@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{background:#fff;font-family:"Archivo",sans-serif;color:#262626}
+.bins{display:grid;grid-template-columns:repeat(9,1fr);gap:12px;padding:28px 40px 0;align-items:end;border-bottom:6px solid #262626}
+.bin{display:flex;flex-direction:column;align-items:center}
+.lid{width:100%;height:16px;border-radius:6px 6px 0 0}
+.body{width:88%;height:96px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;color:#fff;font:800 13px "Archivo";text-transform:uppercase;letter-spacing:.04em}
+.b1 .lid,.b1 .body{background:#1d5fbf}.b2 .lid,.b2 .body{background:#1f8a4c}.b3 .lid,.b3 .body{background:#b8521a}
+.b4 .lid,.b4 .body{background:#7a4fb3}.b5 .lid,.b5 .body{background:#c4314b}.b6 .lid,.b6 .body{background:#0b6f6f}
+.b7 .lid,.b7 .body{background:#7a5f14}.b8 .lid,.b8 .body{background:#262626}.b9 .lid,.b9 .body{background:#f2c230}.b9 .body{color:#262626}
+.wrap{display:grid;grid-template-columns:1fr 380px;gap:64px;padding:48px 40px}
+h1{font:900 64px/1 "Archivo";letter-spacing:-.03em;max-width:13ch}
+.lede{font-size:19px;line-height:1.55;max-width:58ch;margin-top:20px}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:34px;border:3px solid #262626}
+.yn div{padding:18px 20px}
+.yn h3{font:900 16px "Archivo";text-transform:uppercase;margin-bottom:10px}
+.yes{background:#e7f1fb}.no{background:#fdeee6}
+.yn li{list-style:none;font-size:16px;padding:4px 0}
+aside{border-left:3px solid #262626;padding-left:28px}
+aside h4{font:900 14px "Archivo";text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px}
+aside li{list-style:none;font:600 17px "Archivo";padding:12px 0;border-bottom:1px solid #ddd;display:flex;gap:12px}
+aside li span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#262626;color:#fff;font-size:13px}
+.drop{margin-top:30px;border:3px dashed #1d5fbf;padding:22px;font:600 16px "Archivo";color:#1d5fbf}
+</style></head><body>
+<div class="bins">
+ <div class="bin b1"><div class="lid"></div><div class="body">Docs</div></div>
+ <div class="bin b2"><div class="lid"></div><div class="body">Images</div></div>
+ <div class="bin b3"><div class="lid"></div><div class="body">Slides</div></div>
+ <div class="bin b4"><div class="lid"></div><div class="body">Fonts</div></div>
+ <div class="bin b5"><div class="lid"></div><div class="body">Video</div></div>
+ <div class="bin b6"><div class="lid"></div><div class="body">Audio</div></div>
+ <div class="bin b7"><div class="lid"></div><div class="body">Zips</div></div>
+ <div class="bin b8"><div class="lid"></div><div class="body">Installers</div></div>
+ <div class="bin b9"><div class="lid"></div><div class="body">Sheets</div></div>
+</div>
+<div class="wrap">
+ <main>
+  <h1>Where does this file go?</h1>
+  <p class="lede">Set up your Mac once and every new download moves into the right folder by its type. Works for Downloads or any other folder.</p>
+  <div class="yn">
+   <div class="yes"><h3>Goes in Docs</h3><ul><li>invoice.pdf</li><li>notes.txt</li><li>letter.docx</li></ul></div>
+   <div class="no"><h3>Stays behind</h3><ul><li>notes.md (no rule yet)</li><li>Folders</li></ul></div>
+  </div>
+  <div class="drop">Drop a file name here to see which bin it goes in →</div>
+ </main>
+ <aside><h4>In this guide</h4>
+  <ul><li><span>1</span>Plan your bins</li><li><span>2</span>Build the shortcut</li><li><span>3</span>Make it automatic</li><li><span>4</span>Use a script instead</li><li><span>5</span>Download your setup</li></ul>
+ </aside>
+</div>
+</body></html>

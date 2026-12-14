@@ -108,15 +108,20 @@
     var build = function () {
       if (strip || sheet.classList.contains("view-list")) return;
       sheet.classList.add("is-hstrip");
-      gsap.set(sheet, { x: 0 });
+      /* y: 0 too: the sheet also has the 12px scroll-reveal rise (.reveal in
+         manual.css). GSAP reads that into its own y the first time it sets a
+         transform, then keeps it, so the strip sat 12px low and the bottom of
+         every photo was cut off. */
+      gsap.set(sheet, { x: 0, y: 0 });
 
       /* pinned: starts once the strip's top meets the header, then completes
          the whole traverse. */
       var main = gsap.fromTo(
         sheet,
-        { x: 0 },
+        { x: 0, y: 0 },
         {
           x: function () { return -distance(); },
+          y: 0,
           ease: "none",
           scrollTrigger: {
             trigger: viewport,
@@ -176,11 +181,25 @@
     var sizeWatch = typeof ResizeObserver !== "undefined" ? new ResizeObserver(queueRefresh) : null;
     if (sizeWatch) above.forEach(function (el) { sizeWatch.observe(el); });
 
+    /* The strip is one screen tall minus the live header height (--head-now).
+       The header compresses after the first few px of scroll, so the strip
+       grows, but the pinned viewport kept the height it had at load and
+       clipped the bottom of every photo. Re-measure when the header height
+       changes. That happens near the top of the page, never while the strip
+       is pinned, so skip it if the pin is active. */
+    var onHead = function () {
+      if (strip && strip.main && strip.main.scrollTrigger && strip.main.scrollTrigger.isActive) return;
+      queueRefresh();
+    };
+    window.addEventListener("headchange", onHead);
+    queueRefresh();   /* the header may have changed before this listener existed */
+
     build();
 
     teardowns.push(function () {
       if (viewBar) viewBar.removeEventListener("click", onView);
       if (sizeWatch) sizeWatch.disconnect();
+      window.removeEventListener("headchange", onHead);
       clearTimeout(refreshTimer);
       tear();
       /* unwrap: put the sheet back where it was, drop scaffolding */

@@ -702,10 +702,10 @@ html.fv-lock { overflow: hidden; }
 .cs-serif .fv-fit,
 .cs-serif .fv-hint {
   font-family: var(--font-serif);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: var(--ls-serif);
   text-transform: uppercase;
 }
-.cs-serif .deck-lede { font-family: var(--font-serif); font-size: 32px; line-height: 1.55; letter-spacing: var(--ls-serif); }
+.cs-serif .deck-lede { font-family: var(--font-serif); font-size: 30px; line-height: 1.55; letter-spacing: var(--ls-serif); }
 .cs-serif .deck-tools-label { color: var(--ink-muted); }

@@ -54,15 +54,17 @@
      letter-spacing in the site reads from these; hierarchy inside the mono
      labels comes from colour (blueprint vs ink-muted) and weight, not size. */
   --fs-display: clamp(24px, 3.5vw, 44px); /* Silkscreen h1 */
-  --fs-wordmark: clamp(20px, 2.6vw, 34px); /* Silkscreen wordmark */
-  --fs-lede: 23px;      /* Droid Serif: case-study lede */
-  --fs-title: 26px;     /* Droid Serif Bold: card titles */
-  --fs-body: 19px;      /* Droid Serif: all reading text */
-  --fs-small: 17px;     /* Droid Serif: captions, experience bullets */
-  --fs-mono-head: 13px; /* Droid Serif Bold: h2/h3, card + menu headings */
-  --fs-label: 12px;     /* Droid Serif: labels, nav, buttons, tags, meta */
-  --fs-number: 24px;    /* Droid Serif: metric figures */
-  --fs-reader: clamp(14px, 1.2vw, 18px); /* Droid Serif: machine view */
+  /* Everything below the section headings (--fs-display) sits 2px under the
+     original scale (Dec 2026). */
+  --fs-wordmark: clamp(18px, calc(2.6vw - 2px), 32px); /* Silkscreen wordmark */
+  --fs-lede: 21px;      /* Droid Serif: case-study lede */
+  --fs-title: 24px;     /* Droid Serif Bold: card titles */
+  --fs-body: 17px;      /* Droid Serif: all reading text */
+  --fs-small: 15px;     /* Droid Serif: captions, experience bullets */
+  --fs-mono-head: 11px; /* Droid Serif Bold: h2/h3, card + menu headings */
+  --fs-label: 10px;     /* Droid Serif: labels, nav, buttons, tags, meta */
+  --fs-number: 22px;    /* Droid Serif: metric figures */
+  --fs-reader: clamp(12px, calc(1.2vw - 2px), 16px); /* Droid Serif: machine view */
   --ls-display: 0.08em; /* Silkscreen */
   --ls-label: 0.02em;   /* uppercase labels (Droid Serif Bold) */
   --ls-mono: 0.02em;    /* sentence-case small text */
@@ -499,6 +501,56 @@ hr, .rule-hatch {
   letter-spacing: var(--ls-mono);
   color: var(--ink-muted);
   margin: 2px 0 10px;
+}
+
+/* ── About: hand-drawn path (left) + portrait (right) ─────────────────── */
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s4);
+  align-items: center;
+  margin-block: var(--s3) var(--s5);
+}
+/* College -> a tangle of paths -> a straight line to Design, stickers below.
+   Lines take the ink colour (theme-aware); the filter roughens them so they
+   read as pen on paper. The run into Design is the one blue line. */
+.about-path-art {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  color: var(--ink);
+}
+.about-path-lines {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.about-path-lines .fill { fill: currentColor; stroke: none; }
+.about-path-lines .coil { stroke-width: 2.2; }
+.about-path-lines .run { stroke: var(--blueprint); stroke-width: 4.5; }
+.about-path-label,
+.about-path-year {
+  font-family: var(--font-serif);
+  font-style: italic;
+  fill: currentColor;
+}
+.about-path-label { font-size: 36px; }
+.about-path-label--design { fill: var(--blueprint); }
+.about-path-year { font-size: 20px; }
+.about-path-uline { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+/* Just the cut-out portrait: no frame, no graph paper behind it. */
+.about-photo { margin: 0; }
+.about-photo img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+@media (max-width: 639px) {
+  .about-intro { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+  .about-photo { order: -1; }
 }
 
 /* ── Experience: flex-row cards (auto-layout) + decorative year strip ───── */
@@ -1199,10 +1251,9 @@ a.callout:hover .txt { background: var(--blueprint-tint); text-decoration: under
   gap: 2px;
 }
 .contact-sheet figcaption .meta { color: var(--ink-muted); }
-/* Grid caption shows only a call to action; the real title + EXIF stay in the
-   DOM (hidden here) so the lightbox can still read them from figcaption. */
-.contact-sheet figcaption > span { display: none; }
-.contact-sheet figcaption::before { content: "click to view"; }
+/* No caption under grid photos (Dec 2026). The title + EXIF stay in the DOM
+   (hidden) so the lightbox can still read them from figcaption. */
+.contact-sheet figcaption { display: none; }
 
 .lightbox {
   border: 1.5px solid var(--blueprint);
@@ -1870,46 +1921,40 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
   .fb .fb-inner { padding: var(--s4) var(--s3); }
 }
 
-/* scroll cue — bouncing arrow at bottom of first viewport, fades on scroll */
+/* scroll cue: one blue arrow at the bottom of the first screen that fades in
+   and out (no label, no bounce). The intro's cue (css/intro.css) uses the
+   same .scroll-arrow, so the two read as one control. */
 .scroll-hint {
   position: fixed;
   left: 50%;
   bottom: 22px;
   transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: var(--fs-label);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
+  display: grid;
+  place-items: center;
+  padding: 6px;
   color: var(--blueprint);
   text-decoration: none;
   z-index: 40;
   opacity: 1;
   transition: opacity 0.3s ease;
 }
-.scroll-hint .scroll-hint-txt {
-  background: var(--stamp-bg);
-  color: var(--stamp-ink);
-  padding: 4px 8px;
-  border: 1px solid var(--stamp-bg);
-}
-.scroll-hint .scroll-hint-arrow {
-  font-size: var(--fs-small);
-  line-height: 1;
-  animation: scrollHintBounce 1.4s ease-in-out infinite;
-  letter-spacing: var(--ls-serif);
-}
 .scroll-hint.is-hidden { opacity: 0; pointer-events: none; }
-@keyframes scrollHintBounce {
-  0%, 100% { transform: translateY(0); opacity: 0.5; }
-  50% { transform: translateY(6px); opacity: 1; }
+.scroll-arrow {
+  display: block;
+  inline-size: 22px;
+  block-size: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: square;
+  animation: scrollArrowFade 1.8s ease-in-out infinite;
+}
+@keyframes scrollArrowFade {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .scroll-hint .scroll-hint-arrow { animation: none; }
+  .scroll-arrow { animation: none; }
 }
 
 /* 18 ── CURSOR -------------------------------------------------------------
@@ -2010,6 +2055,12 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
 .contact-sheet.design-sheet.view-list { grid-template-columns: 1fr; }
 .contact-sheet.design-sheet.view-list > figure { display: block; }
 .design-sheet.view-list .frame-btn { max-inline-size: 520px; margin-inline: auto; }
+/* Grid view: every poster file is 4:5 (thumbs 720x900, two are 887 and 892
+   tall), so the box takes the poster's shape and the poster fills it, with
+   an 8px margin to the cell lines on all four sides (Dec 2026). */
+.contact-sheet.design-sheet:not(.view-list) > figure { padding: 8px; }
+.contact-sheet.design-sheet:not(.view-list) .plate { aspect-ratio: 4 / 5; }
+.contact-sheet.design-sheet:not(.view-list) .plate-orig { object-fit: cover; }
 @media (max-width: 899px) {
   .contact-sheet.design-sheet { grid-template-columns: repeat(2, 1fr); }
 }
@@ -2025,10 +2076,14 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
   gap: var(--s3);
 }
 .proj-card {
+  /* Card spacing rule (every card): the padding between the border and the
+     content is half the card's inner gap (thumbnail to text). */
+  --card-gap: 32px;
+  --card-pad: calc(var(--card-gap) / 2);
   display: flex;
   flex-direction: column;
   gap: var(--s2);
-  padding: var(--s4);
+  padding: var(--card-pad);
   border: 1.5px solid var(--blueprint);
   background: var(--paper);
   color: var(--ink);
@@ -2082,12 +2137,16 @@ a.proj-card:focus-visible { outline: 2px solid var(--blueprint); outline-offset:
   overflow-wrap: anywhere;
 }
 /* A card with its own buttons is not itself a link. */
+/* Buttons split the text column into two equal halves; a lone "View
+   project" keeps to the right half, where it sits on the other cards. */
 .proj-actions {
   margin-block-start: auto;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--s2);
 }
+.proj-actions > .proj-btn { text-align: center; }
+.proj-actions > .proj-btn:only-child { grid-column: 2; }
 .proj-btn {
   font-family: var(--font-serif);
   font-weight: 700;
@@ -2105,12 +2164,56 @@ a.proj-card:focus-visible { outline: 2px solid var(--blueprint); outline-offset:
 .proj-btn--ghost { color: var(--blueprint); background: transparent; border-color: var(--blueprint); }
 .proj-btn--ghost:hover { background: var(--blueprint-tint); border-color: var(--blueprint); }
 .proj-btn:focus-visible { outline: 2px solid var(--blueprint); outline-offset: 3px; }
+/* Case-study cards: square cover thumbnail on the left, centred on the
+   height of the text + buttons block on the right. */
+.proj-card--thumb {
+  display: grid;
+  grid-template-columns: minmax(0, 26%) minmax(0, 1fr);
+  gap: var(--card-gap);
+  padding: var(--card-pad);
+  align-items: center;
+}
+.proj-card--thumb .proj-body { align-self: stretch; gap: 12px; }
+/* The whole card is the link to its case study (no buttons; live-site and
+   GitHub links sit inside each case study). Hover: the card grows 1.02x and
+   rises above its neighbours; the cursor shows the dot inside the ring. */
+a.proj-card--thumb {
+  position: relative;
+  transition: transform 260ms cubic-bezier(.2, .7, .2, 1), background-color 150ms ease;
+}
+a.proj-card--thumb:hover { background: var(--paper); }
+@media (hover: hover) and (pointer: fine) {
+  a.proj-card--thumb:hover { transform: scale(1.02); z-index: 2; }
+}
+.proj-thumb {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  align-self: center;
+  border: 1px solid var(--grid-line);
+  background: var(--blueprint-tint);
+}
+.proj-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  min-inline-size: 0;
+}
 @media (max-width: 639px) {
   .proj-grid { grid-template-columns: 1fr; }
-  .proj-card { padding: var(--s3); }
+  .proj-card { --card-gap: 24px; }
+  /* phones: small thumbnail beside the title; the text and buttons run the
+     full card width underneath */
+  .proj-card--thumb { grid-template-columns: 88px minmax(0, 1fr); row-gap: 12px; }
+  .proj-card--thumb .proj-body { display: contents; }
+  .proj-card--thumb .proj-head { grid-column: 2; align-self: center; }
+  .proj-card--thumb :is(.proj-desc, .proj-actions) { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .proj-card, .proj-btn { transition: none; }
+  a.proj-card--thumb:hover { transform: none; }
 }
 
 /* Cursor over a project card: the dot gives way to a 45 degree arrow with a

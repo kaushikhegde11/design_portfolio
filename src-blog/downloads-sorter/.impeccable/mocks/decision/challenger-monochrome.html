@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{background:#fafafa;font-family:"Geologica",sans-serif;color:#0b0b0c}
+nav{display:flex;justify-content:space-between;padding:22px 64px;font-size:14px;color:#6e6e73;border-bottom:1px solid #e6e6e8}
+.head{text-align:center;padding:64px 0 36px}
+.k{font-size:14px;color:#6e6e73}
+h1{font:600 60px/1.05 "Geologica";letter-spacing:-.035em;margin:14px auto 18px;max-width:16ch}
+.lede{font-size:19px;color:#6e6e73;max-width:56ch;margin:0 auto;line-height:1.5}
+.stage{margin:0 auto;width:1120px;height:420px;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#ececef,#f6f6f7 70%);border:1px solid #e3e3e6;display:grid;grid-template-columns:1fr 1.4fr;gap:30px;padding:34px}
+.win{background:#fff;border:1px solid #e1e1e4;border-radius:12px;padding:18px}
+.win h5{font:600 13px "Geologica";color:#6e6e73;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;padding:9px 4px;border-bottom:1px solid #f0f0f2;font-size:15px}
+.row i{font-style:normal;color:#6e6e73}
+.folders{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fd{background:#fff;border:1px solid #e1e1e4;border-radius:10px;padding:14px;font-size:14px}
+.fd b{display:block;font-weight:600;margin-bottom:4px}
+.fd.hot{border-color:#2f6bff;box-shadow:0 0 0 3px rgba(47,107,255,.15)}
+.cta{display:inline-block;margin-top:22px;background:#2f6bff;color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px}
+</style></head><body>
+<nav><span>Kaushik Hegde · Blog</span><span>Plan · Build · Automate · Script</span></nav>
+<div class="head"><p class="k">How-to · macOS</p><h1>Sort your Downloads folder automatically</h1><p class="lede">Set it up once and every new file moves into the right folder by its type. Downloads or any other folder.</p><span class="cta">Start with your folders</span></div>
+<div class="stage">
+ <div class="win"><h5>Downloads</h5>
+  <div class="row">invoice.pdf<i>→ Documents</i></div><div class="row">IMG_2041.heic<i>→ Images</i></div><div class="row">deck.key<i>→ Slides</i></div><div class="row">setup.dmg<i>→ Installers</i></div><div class="row">notes.md<i>stays</i></div>
+ </div>
+ <div class="folders">
+  <div class="fd hot"><b>Documents</b>pdf doc txt</div><div class="fd"><b>Images</b>jpg png heic</div><div class="fd"><b>Slides</b>key pptx</div>
+  <div class="fd"><b>Video</b>mp4 mov</div><div class="fd"><b>Audio</b>mp3 m4a</div><div class="fd"><b>Archives</b>zip 7z</div>
+  <div class="fd"><b>Installers</b>dmg pkg</div><div class="fd"><b>Sheets</b>csv xlsx</div><div class="fd"><b>Fonts</b>ttf otf</div>
+ </div>
+</div>
+</body></html>

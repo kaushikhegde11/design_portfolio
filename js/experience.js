@@ -28,6 +28,8 @@
       if (h === lastHead) return;
       lastHead = h;
       root.style.setProperty("--head-now", h + "px");
+      /* the photo strip sizes itself from this; let it re-measure */
+      window.dispatchEvent(new Event("headchange"));
     };
     var queueHead = function () {
       if (!headTick) {
@@ -37,6 +39,15 @@
     };
     window.addEventListener("scroll", queueHead, { passive: true });
     window.addEventListener("resize", queueHead, { passive: true });
+    /* The header also changes height on its own: its compress transition
+       ends after the last scroll event, fonts swap in, the nav row reveals.
+       Watch its real size so --head-now never goes stale. */
+    if (typeof ResizeObserver !== "undefined") {
+      var headWatch = new ResizeObserver(queueHead);
+      headWatch.observe(headerEl);
+      var navRow = headerEl.querySelector(".nav-reveal-inner");
+      if (navRow) headWatch.observe(navRow);
+    }
     setHead();
   }
 

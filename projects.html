@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/manual.css?v=81">
-<script src="js/main.js?v=34" defer></script>
+<link rel="stylesheet" href="css/manual.css?v=90">
+<script src="js/main.js?v=35" defer></script>
   <link rel="alternate" type="text/markdown" title="Markdown version" href="projects.md">
   <link rel="describedby" type="text/plain" href="llms.txt" title="Portfolio text index">
 </head>
@@ -78,41 +78,38 @@
       <div class="page-title-block">
         <h1>Projects</h1>
       </div>
-      <p class="dropcap">Two case studies that start from problems I hit myself, and two apps I built. Each card opens the case study, the live site or the code.</p>
+      <p class="dropcap">Two case studies that start from problems I hit myself, and two apps I built. Each card opens its case study.</p>
     </div>
 
     <div class="proj-grid" id="proj-grid">
-      <article class="proj-card" data-case="design-find-the-tempo.html" data-live="https://findthetempo.netlify.app">
-        <div class="proj-head"><h2 class="proj-title">Find the Tempo</h2><span class="proj-tag">Web app · Next.js</span></div>
-        <p class="proj-desc">Turns a screenshot of a song list into links you can play. OCR reads each track and artist, then builds one search link per streaming service, with no paid APIs.</p>
-        <div class="proj-actions">
-          <a class="proj-btn proj-btn--ghost" href="https://findthetempo.netlify.app" target="_blank" rel="noopener">View website ↗</a>
-          <a class="proj-btn" href="design-find-the-tempo.html">View project</a>
+      <a class="proj-card proj-card--thumb" href="design-find-the-tempo.html">
+        <img class="proj-thumb" src="img/thumbs/find-the-tempo.webp" alt="" width="640" height="640" decoding="async">
+        <div class="proj-body">
+          <div class="proj-head"><h2 class="proj-title">Song screenshots turn into playable links</h2><span class="proj-tag">Web app · Next.js</span></div>
+          <p class="proj-desc">Turns a screenshot of a song list into links you can play. The app reads each track and artist, then builds one search link per streaming service, with no paid APIs.</p>
         </div>
-      </article>
-      <article class="proj-card" data-case="design-openboard.html" data-live="https://github.com/kaushikhegde11/OpenBoard">
-        <div class="proj-head"><h2 class="proj-title">OpenBoard</h2><span class="proj-tag">Local app · React</span></div>
-        <p class="proj-desc">A moodboard that runs on your own computer. Your images stay as plain files in a folder you choose, and OpenBoard adds tags, folders, notes, a free canvas and a mind map.</p>
-        <div class="proj-actions">
-          <a class="proj-btn proj-btn--ghost" href="https://github.com/kaushikhegde11/OpenBoard" target="_blank" rel="noopener">View on GitHub ↗</a>
-          <a class="proj-btn" href="design-openboard.html">View project</a>
+      </a>
+      <a class="proj-card proj-card--thumb" href="design-openboard.html">
+        <img class="proj-thumb" src="img/thumbs/openboard.webp" alt="" width="640" height="640" decoding="async">
+        <div class="proj-body">
+          <div class="proj-head"><h2 class="proj-title">Keep references and ideas without uploading them online</h2><span class="proj-tag">Local app · React</span></div>
+          <p class="proj-desc">A moodboard that runs on your own computer. Your images stay as plain files in a folder you choose, and OpenBoard adds tags, folders, notes, a free canvas and a mind map.</p>
         </div>
-      </article>
-      <article class="proj-card" data-case="case-study-nidhi.html" data-live="https://nidhi-epfo-portal.kaey-codes.chatgpt.site/#login">
-        <div class="proj-head"><h2 class="proj-title">Cutting a 3-hour password wait out of checking your PF balance</h2><span class="proj-tag">Case study · Prototype</span></div>
-        <p class="proj-desc">Checking my PF balance on EPFO took two sign-ins on two websites, and a new password could take 3 hours to work. Nidhi is an unofficial redesign with one sign-in and the balance on the first screen.</p>
-        <div class="proj-actions">
-          <a class="proj-btn proj-btn--ghost" href="https://nidhi-epfo-portal.kaey-codes.chatgpt.site/#login" target="_blank" rel="noopener">View website ↗</a>
-          <a class="proj-btn" href="case-study-nidhi.html">View project</a>
+      </a>
+      <a class="proj-card proj-card--thumb" href="case-study-nidhi.html">
+        <img class="proj-thumb" src="img/thumbs/nidhi.webp" alt="" width="640" height="640" decoding="async">
+        <div class="proj-body">
+          <div class="proj-head"><h2 class="proj-title">Cutting a 3-hour password wait out of checking your PF balance</h2><span class="proj-tag">Case study · Prototype</span></div>
+          <p class="proj-desc">Checking my PF balance on EPFO took two sign-ins on two websites, and a new password could take 3 hours to work. Nidhi is an unofficial EPFO redesign I built for the OpenAI hackathon in 2 days with Figma and Codex.</p>
         </div>
-      </article>
-      <article class="proj-card" data-case="case-study-airbnb.html">
-        <div class="proj-head"><h2 class="proj-title">Helping guests find their stay details after they pay</h2><span class="proj-tag">UX case study · Airbnb</span></div>
-        <p class="proj-desc">Messaging my host after booking took 4 taps and 2 full-screen scrolls. A reordered trip screen puts it on the first screen, with two smaller fixes for Search and photos.</p>
-        <div class="proj-actions">
-          <a class="proj-btn" href="case-study-airbnb.html">View project</a>
+      </a>
+      <a class="proj-card proj-card--thumb" href="case-study-airbnb.html">
+        <img class="proj-thumb" src="img/thumbs/airbnb.webp" alt="" width="640" height="640" decoding="async">
+        <div class="proj-body">
+          <div class="proj-head"><h2 class="proj-title">Helping guests find their stay details after they pay</h2><span class="proj-tag">UX case study · Airbnb</span></div>
+          <p class="proj-desc">Messaging my host after booking took 4 taps and 2 full-screen scrolls. A reordered trip screen puts it on the first screen, with two smaller fixes for Search and photos.</p>
         </div>
-      </article>
+      </a>
     </div>
   </article>
 </main>

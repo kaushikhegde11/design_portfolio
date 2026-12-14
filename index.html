@@ -7,8 +7,8 @@
   <script>if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQC3R9TT');}</script>
   <!-- End Google Tag Manager -->
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-  <!-- Scroll intro gate: play on a fresh visit or a reload (not from another page of the site, not with a #hash; ?intro forces it). Fails safe after 6 s if js/intro.js never starts. -->
-  <script>try{(function(d,l){var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0],t=n?n.type:"navigate",r=document.referrer,s=false;try{s=!!r&&new URL(r).origin===l.origin}catch(e){}var f=/[?&]intro\b/.test(l.search);if(f||(!l.hash&&(t==="reload"||(t==="navigate"&&!s)))){d.classList.add("intro-on","intro-locked");d.setAttribute("data-intro","0");setTimeout(function(){if(!window.__intro){d.classList.remove("intro-on","intro-locked");d.removeAttribute("data-intro")}},6000)}})(document.documentElement,location)}catch(e){}</script>
+  <!-- Scroll intro gate: play on every reload (even with a #hash), and on a fresh visit (not from another page of the site, not with a #hash; ?intro forces it). On localhost it plays on every load, for local testing. Fails safe after 6 s if js/intro.js never starts. -->
+  <script>try{(function(d,l){var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0],t=n?n.type:"navigate",r=document.referrer,s=false;try{s=!!r&&new URL(r).origin===l.origin}catch(e){}var f=/[?&]intro\b/.test(l.search)||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(l.hostname);if(f||t==="reload"||(!l.hash&&t==="navigate"&&!s)){d.classList.add("intro-on","intro-locked");if("scrollRestoration"in history)history.scrollRestoration="manual";d.setAttribute("data-intro","0");setTimeout(function(){if(!window.__intro){d.classList.remove("intro-on","intro-locked");d.removeAttribute("data-intro")}},6000)}})(document.documentElement,location)}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kaushik Hegde - UI/UX Designer &amp; Design Engineer in Bengaluru</title>
   <meta name="description" content="UI/UX designer and front-end design engineer in Bengaluru. Mechanical engineer turned designer; I&#39;m open to UI/UX and design-engineering roles.">
@@ -41,18 +41,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
-  <!-- scroll intro: handwriting for the sticky notes (subset to their glyphs) + the welcome line -->
-  <link rel="stylesheet" href="css/manual.css?v=81">
-  <link rel="stylesheet" href="css/experience.css?v=29">
-  <link rel="stylesheet" href="css/figures.css?v=12">
-  <link rel="stylesheet" href="css/intro.css?v=4">
-  <script src="js/main.js?v=34" defer></script>
-  <script src="js/experience.js?v=12" defer></script>
-  <script src="js/figures.js?v=6" defer></script>
+  <!-- scroll intro: Taprom (handwritten look) for the headline, subset to its glyphs -->
+  <link href="https://fonts.googleapis.com/css2?family=Taprom&display=swap&text=Design%20generalist%20based%20in%20Bengaluru%20designer" rel="stylesheet">
+  <link rel="stylesheet" href="css/manual.css?v=90">
+  <link rel="stylesheet" href="css/experience.css?v=30">
+  <link rel="stylesheet" href="css/figures.css?v=13">
+  <link rel="stylesheet" href="css/intro.css?v=12">
+  <script src="js/main.js?v=35" defer></script>
+  <script src="js/experience.js?v=14" defer></script>
+  <script src="js/figures.js?v=7" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="js/gsap-scroll.js?v=8" defer></script>
-  <script type="module" src="js/intro.js?v=4"></script>
+  <script src="js/gsap-scroll.js?v=11" defer></script>
+  <script type="module" src="js/intro.js?v=11"></script>
   <link rel="alternate" type="text/markdown" title="Markdown version" href="portfolio.md">
   <link rel="describedby" type="text/plain" href="llms.txt" title="Portfolio text index">
 </head>
@@ -83,7 +84,6 @@
       <button class="menu-btn" aria-expanded="false" aria-controls="nav-overlay">Menu</button>
       <nav class="site-nav scrollspy" aria-label="Primary">
         <ul>
-          <li><a href="#home" aria-current="page">Home</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#design">Design</a></li>
           <li><a href="#photography">Photography</a></li>
@@ -97,7 +97,6 @@
   <div class="nav-overlay scrollspy" id="nav-overlay" role="dialog" aria-modal="true" aria-label="Menu">
     <button class="close-btn">Close</button>
     <ul>
-      <li><a href="#home">Home</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#design">Design</a></li>
       <li><a href="#photography">Photography</a></li>
@@ -108,7 +107,6 @@
 
   <!-- right-edge section progress rail (drafting tick marks) -->
   <ul class="scroll-rail scrollspy" aria-label="Section navigation">
-    <li><a href="#home"><span class="rail-label">Home</span></a></li>
     <li><a href="#projects"><span class="rail-label">Projects</span></a></li>
     <li><a href="#design"><span class="rail-label">Design</span></a></li>
     <li><a href="#photography"><span class="rail-label">Photography</span></a></li>
@@ -119,57 +117,14 @@
 
   <main id="main">
 
-    <a class="scroll-hint" href="#design" aria-label="Scroll to explore">
-      <span class="scroll-hint-txt">Scroll</span>
-      <span class="scroll-hint-arrow" aria-hidden="true">↓</span>
+    <a class="scroll-hint" href="#design" aria-label="Scroll down">
+      <svg class="scroll-arrow" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 3v25M3 19l9 9 9-9"/></svg>
     </a>
 
-    <!-- ============================================================== HOME -->
-    <section class="exp-section has-fig" id="home">
-      <article class="wrap spread hero-spread">
-        <div class="col-text prose">
-          <div class="page-title-block">
-            <h1>Work</h1>
-          </div>
-          <p class="dropcap hero-lede">I'm a UI/UX designer and front-end design engineer in Bengaluru. I transitioned from working in Operations to Designing my own products and build interactive design.</p>
-          <p class="hero-lede">Find more about my journey below:</p>
-        </div>
-
-        <div class="col-fig">
-        <figure class="fig hero-strip" data-tag="Work / Illustrations">
-          <div class="hero-cards">
-            <div class="hero-card">
-              <a class="hero-card-link" href="#projects"><span>Projects</span><span aria-hidden="true">→</span></a>
-              <div class="hero-stage">
-                <iframe class="hero-frame" style="--ar: 5 / 4" data-hla-embed src="figures/laptop.html?v=3" aria-label="Illustration for Projects: a laptop whose lid follows the pointer's height" loading="lazy" scrolling="no"></iframe>
-              </div>
-            </div>
-            <div class="hero-card">
-              <a class="hero-card-link" href="#design"><span>Design</span><span aria-hidden="true">→</span></a>
-              <div class="hero-stage">
-                <iframe class="hero-frame" style="--ar: 10 / 7" data-hla-embed src="figures/sketchbook.html?v=3" aria-label="Illustration for Design: a spiral-bound sketchbook whose leaves turn as the pointer sweeps across it" loading="lazy" scrolling="no"></iframe>
-              </div>
-            </div>
-            <div class="hero-card">
-              <a class="hero-card-link" href="#photography"><span>Photography</span><span aria-hidden="true">→</span></a>
-              <div class="hero-stage">
-                <iframe class="hero-frame" style="--ar: 10 / 7" data-hla-embed src="figures/camera.html?v=3" aria-label="Illustration for Photography: a camera whose iris closes as the pointer nears the lens" loading="lazy" scrolling="no"></iframe>
-              </div>
-            </div>
-            <div class="hero-card">
-              <a class="hero-card-link" href="#about"><span>About Me</span><span aria-hidden="true">→</span></a>
-              <div class="hero-stage">
-                <iframe class="hero-frame" style="--ar: 5 / 4" data-hla-embed src="figures/about.html?v=3" aria-label="Illustration for About Me: a portrait card on a drafting desk that stands up as the pointer moves down" loading="lazy" scrolling="no"></iframe>
-              </div>
-            </div>
-          </div>
-        </figure>
-        </div>
-      </article>
-
-    </section>
-
-    <div class="section-divider" aria-hidden="true"></div>
+    <!-- HOME: the Work section (intro text + illustrations) is switched off;
+         #home stays as the top-of-page anchor for "Back to top". The Home nav
+         link is left off this page: Projects is the first section. -->
+    <div id="home" class="home-anchor" aria-hidden="true"></div>
 
     <!-- =========================================================== PROJECTS -->
     <section class="exp-section" id="projects">
@@ -182,37 +137,34 @@
         </div>
 
         <div class="proj-grid" id="proj-grid">
-          <article class="proj-card" data-case="design-find-the-tempo.html" data-live="https://findthetempo.netlify.app">
-            <div class="proj-head"><h2 class="proj-title">Users had to type every song title into their music app to listen to a shared list</h2><span class="proj-tag">Web app · Next.js</span></div>
-            <p class="proj-desc">Turns a screenshot of a song list into links you can play. OCR reads each track and artist, then builds one search link per streaming service, with no paid APIs.</p>
-            <div class="proj-actions">
-              <a class="proj-btn proj-btn--ghost" href="https://findthetempo.netlify.app" target="_blank" rel="noopener">View website ↗</a>
-              <a class="proj-btn" href="design-find-the-tempo.html">View project</a>
+          <a class="proj-card proj-card--thumb" href="design-find-the-tempo.html">
+            <img class="proj-thumb" src="img/thumbs/find-the-tempo.webp" alt="" width="640" height="640" decoding="async">
+            <div class="proj-body">
+              <div class="proj-head"><h2 class="proj-title">Song screenshots turn into playable links</h2><span class="proj-tag">Web app · Next.js</span></div>
+              <p class="proj-desc">Turns a screenshot of a song list into links you can play. The app reads each track and artist, then builds one search link per streaming service, with no paid APIs.</p>
             </div>
-          </article>
-          <article class="proj-card" data-case="design-openboard.html" data-live="https://github.com/kaushikhegde11/OpenBoard">
-            <div class="proj-head"><h2 class="proj-title">OpenBoard</h2><span class="proj-tag">Local app · React</span></div>
-            <p class="proj-desc">A moodboard that runs on your own computer. Your images stay as plain files in a folder you choose, and OpenBoard adds tags, folders, notes, a free canvas and a mind map.</p>
-            <div class="proj-actions">
-              <a class="proj-btn proj-btn--ghost" href="https://github.com/kaushikhegde11/OpenBoard" target="_blank" rel="noopener">View on GitHub ↗</a>
-              <a class="proj-btn" href="design-openboard.html">View project</a>
+          </a>
+          <a class="proj-card proj-card--thumb" href="design-openboard.html">
+            <img class="proj-thumb" src="img/thumbs/openboard.webp" alt="" width="640" height="640" decoding="async">
+            <div class="proj-body">
+              <div class="proj-head"><h2 class="proj-title">Keep references and ideas without uploading them online</h2><span class="proj-tag">Local app · React</span></div>
+              <p class="proj-desc">A moodboard that runs on your own computer. Your images stay as plain files in a folder you choose, and OpenBoard adds tags, folders, notes, a free canvas and a mind map.</p>
             </div>
-          </article>
-          <article class="proj-card" data-case="case-study-nidhi.html" data-live="https://nidhi-epfo-portal.kaey-codes.chatgpt.site/#login">
-            <div class="proj-head"><h2 class="proj-title">Cutting a 3-hour password wait out of checking your PF balance</h2><span class="proj-tag">Case study · Prototype</span></div>
-            <p class="proj-desc">Checking my PF balance on EPFO took two sign-ins on two websites, and a new password could take 3 hours to work. Nidhi is an unofficial redesign with one sign-in and the balance on the first screen.</p>
-            <div class="proj-actions">
-              <a class="proj-btn proj-btn--ghost" href="https://nidhi-epfo-portal.kaey-codes.chatgpt.site/#login" target="_blank" rel="noopener">View website ↗</a>
-              <a class="proj-btn" href="case-study-nidhi.html">View project</a>
+          </a>
+          <a class="proj-card proj-card--thumb" href="case-study-nidhi.html">
+            <img class="proj-thumb" src="img/thumbs/nidhi.webp" alt="" width="640" height="640" decoding="async">
+            <div class="proj-body">
+              <div class="proj-head"><h2 class="proj-title">Cutting a 3-hour password wait out of checking your PF balance</h2><span class="proj-tag">Case study · Prototype</span></div>
+              <p class="proj-desc">Checking my PF balance on EPFO took two sign-ins on two websites, and a new password could take 3 hours to work. Nidhi is an unofficial EPFO redesign I built for the OpenAI hackathon in 2 days with Figma and Codex.</p>
             </div>
-          </article>
-          <article class="proj-card" data-case="case-study-airbnb.html">
-            <div class="proj-head"><h2 class="proj-title">Helping guests find their stay details after they pay</h2><span class="proj-tag">UX case study · Airbnb</span></div>
-            <p class="proj-desc">Messaging my host after booking took 4 taps and 2 full-screen scrolls. A reordered trip screen puts it on the first screen, with two smaller fixes for Search and photos.</p>
-            <div class="proj-actions">
-              <a class="proj-btn" href="case-study-airbnb.html">View project</a>
+          </a>
+          <a class="proj-card proj-card--thumb" href="case-study-airbnb.html">
+            <img class="proj-thumb" src="img/thumbs/airbnb.webp" alt="" width="640" height="640" decoding="async">
+            <div class="proj-body">
+              <div class="proj-head"><h2 class="proj-title">Helping guests find their stay details after they pay</h2><span class="proj-tag">UX case study · Airbnb</span></div>
+              <p class="proj-desc">Messaging my host after booking took 4 taps and 2 full-screen scrolls. A reordered trip screen puts it on the first screen, with two smaller fixes for Search and photos.</p>
             </div>
-          </article>
+          </a>
         </div>
       </article>
     </section>
@@ -418,83 +370,31 @@
             <h1>About Me</h1>
           </div>
 
-          <section class="svc-hz" aria-label="Experience">
-            <h2>Experience</h2>
-            <p class="svc-swipe-hint mono" aria-hidden="true">[ swipe to explore ]</p>
-            <div class="svc-pin" data-pin>
-              <div class="svc-sticky">
-                <div class="svc-scale">
-                  <div class="svc-track">
-                    <div class="svc-flow">
-                      <div class="svc-card svc-card--edu svc-intro">
-                        <div class="svc-card-head"><span class="svc-span">2018-2022</span><span class="svc-dur">4
-                            yrs</span></div>
-                        <h3>B.E. Mechanical Engineering</h3>
-                        <p class="svc-meta">Mangalore Institute of Technology · MITE</p>
-                        <div class="svc-bullets">
-                          <div class="svc-bul">Bachelor of Engineering, Mechanical.</div>
-                          <div class="svc-bul">Certified in Power BI and Python for Everybody.</div>
-                        </div>
-                      </div>
-                      <div class="svc-card">
-                        <div class="svc-card-head"><span class="svc-span">Oct-Dec 2022</span><span class="svc-dur">3
-                            mo</span></div>
-                        <h3>Production Planner &amp; Design Engineer</h3>
-                        <p class="svc-meta">Concord United Pvt Ltd</p>
-                        <div class="svc-bullets">
-                          <div class="svc-bul">Built daily production and capacity plans for Wire EDM machines.</div>
-                          <div class="svc-bul">Improved forecast accuracy for the shop floor.</div>
-                          <div class="svc-bul">Modeled 3D pallet dies in SolidWorks.</div>
-                          <div class="svc-bul">Worked with senior designers on manufacturability.</div>
-                        </div>
-                      </div>
-                      <div class="svc-card">
-                        <div class="svc-card-head"><span class="svc-span">Dec 2022-Dec 2023</span><span
-                            class="svc-dur">1 yr</span></div>
-                        <h3>Graduate Apprentice - Logistics</h3>
-                        <p class="svc-meta">Volvo Group Pvt Ltd</p>
-                        <div class="svc-bullets">
-                          <div class="svc-bul">Ran time-and-motion studies on CKD kitting. Saved 24 minutes per operator
-                            each day.</div>
-                          <div class="svc-bul">Ran a feasibility study with spaghetti diagrams and cost-benefit
-                            analysis.</div>
-                          <div class="svc-bul">Avoided low-return investments.</div>
-                          <div class="svc-bul">Improved inventory data accuracy. Tuned the stock-check frequency.</div>
-                          <div class="svc-bul">Designed ergonomic trolley solutions. Improved operator safety and
-                            workflow.</div>
-                        </div>
-                      </div>
-                      <div class="svc-card">
-                        <div class="svc-card-head"><span class="svc-span">Dec 2023-Jul 2026</span><span
-                            class="svc-dur">2.5 yrs</span></div>
-                        <h3>Executive - Material Planning &amp; Logistics</h3>
-                        <p class="svc-meta">Volvo Auto India Pvt Ltd</p>
-                        <div class="svc-bullets">
-                          <div class="svc-bul">Planned supply for 6 product models from 4 international plants, on Excel
-                            and SAP.</div>
-                          <div class="svc-bul">Built a linear forecasting model from historical data. Saved ₹800,000 a
-                            year.</div>
-                          <div class="svc-bul">Ran a local-sourcing initiative. Cut procurement cost by 43%.</div>
-                          <div class="svc-bul">Managed the full spare-parts lifecycle at 100% availability.</div>
-                          <div class="svc-bul">Improved JIT flow. Lead time fell 40%, from 5 days to 3.</div>
-                          <div class="svc-bul">Built a Power BI dashboard for real-time inventory. Saved 30 minutes each
-                            week.</div>
-                          <div class="svc-bul">Set up inventory management from scratch - ABC analysis and a 2-bin
-                            system.</div>
-                          <div class="svc-bul">Covered the manager role. Led monthly plan reviews and owned SRM PO
-                            releases.</div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="svc-strip" aria-hidden="true"><span class="svc-yr">2018</span><span
-                        class="svc-yr">2019</span><span class="svc-yr">2020</span><span class="svc-yr">2021</span><span
-                        class="svc-yr">2022</span><span class="svc-yr">2023</span><span class="svc-yr">2024</span><span
-                        class="svc-yr">2025</span><span class="svc-yr">2026</span></div>
-                  </div>
-                </div>
-                <p class="svc-hint">Scroll to walk the timeline</p>
-              </div>
+          <!-- Experience timeline removed (Dec 2026). Hand-drawn path from college to design
+               (SVG; stickers are placeholders) beside my portrait. Same block as about.html. -->
+          <section class="about-intro" aria-label="About">
+            <div class="about-path">
+              <svg class="about-path-art" viewBox="0 0 720 690" role="img" aria-labelledby="about-path-title">
+              <title id="about-path-title">A hand-drawn path: college in 2022, then a tangle of different paths, then a straight line to design, with my sticker illustrations below.</title>
+              <defs>
+                <filter id="about-hand" x="-5%" y="-5%" width="110%" height="110%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/>
+                  <feDisplacementMap in="SourceGraphic" scale="2.6"/>
+                </filter>
+              </defs>
+              <g class="about-path-lines" filter="url(#about-hand)">
+                <path d="M28.0 214.0 C37.3 213.7 65.3 212.5 83.7 212.4 C102.2 212.2 120.5 212.9 138.6 213.1 C156.7 213.2 174.2 213.3 192.3 213.3 C210.5 213.2 229.1 213.1 247.5 212.8 C265.9 212.5 284.3 211.3 302.9 211.4 C321.5 211.6 340.8 213.6 359.3 213.5 C377.7 213.5 395.1 211.6 413.5 211.4 C432.0 211.1 460.6 211.9 470.0 212.0"/><path d="M64.6 213.4 L63.5 152.1 L140.1 152.8 L140.5 212.6"/><path d="M54.7 155.9 L101.9 116.3 L149.1 155.4"/><rect class="fill" x="80" y="170" width="13" height="16" rx="2"/><rect class="fill" x="110" y="170" width="13" height="16" rx="2"/><path d="M187.7 213.8 L188.9 117.3 L321.4 117.5 L321.5 213.0"/><path d="M175.8 120.8 L254.2 66.3 L333.1 120.1"/><path class="fill" d="M212 158 L212 142 Q220 130 228 142 L228 158 Z"/><path class="fill" d="M247 158 L247 142 Q255 130 263 142 L263 158 Z"/><path class="fill" d="M282 158 L282 142 Q290 130 298 142 L298 158 Z"/><path d="M247.7 212.3 L246.0 180.9 L265.1 179.3 L265.1 212.1"/><path d="M371.5 213.4 L372.9 159.9 L440.9 161.0 L440.9 212.7"/><path d="M361.4 163.6 L405.7 128.6 L450.9 162.8"/><rect class="fill" x="398" y="176" width="13" height="16" rx="2"/><path class="coil" d="M150.0 268.0 C154.7 273.3 167.3 292.7 178.0 300.0 C188.7 307.3 202.0 309.5 214.0 312.0 C226.0 314.5 240.7 315.2 250.0 315.0 C259.3 314.8 263.4 310.2 269.7 310.8 C276.0 311.3 282.7 314.9 287.6 318.4 C292.6 321.9 295.5 327.5 299.5 331.7 C303.5 336.0 308.1 339.5 311.6 344.0 C315.0 348.5 316.8 353.2 320.2 358.5 C323.6 363.9 330.8 370.1 332.2 376.0 C333.5 381.8 331.3 388.8 328.4 393.7 C325.4 398.5 318.1 400.3 314.5 405.2 C310.8 410.1 310.6 418.4 306.4 423.0 C302.2 427.7 295.5 431.4 289.3 433.1 C283.1 434.7 275.7 433.9 269.4 433.0 C263.1 432.1 257.5 429.5 251.5 427.6 C245.5 425.7 238.1 425.1 233.5 421.5 C228.9 418.0 226.5 411.6 223.9 406.4 C221.2 401.3 220.6 396.2 217.4 390.8 C214.2 385.3 205.4 380.0 204.7 374.0 C204.0 367.9 209.6 360.7 213.1 354.6 C216.7 348.6 221.4 343.3 225.8 337.5 C230.3 331.7 233.4 323.9 240.0 320.0 C246.5 316.1 257.1 316.5 265.2 314.1 C273.3 311.6 280.4 306.5 288.7 305.4 C297.0 304.3 306.9 304.8 314.9 307.3 C322.9 309.8 329.6 316.3 336.5 320.4 C343.4 324.5 350.5 327.5 356.4 332.0 C362.2 336.6 367.7 341.9 371.7 347.6 C375.8 353.3 377.8 359.8 380.4 366.0 C383.0 372.2 387.3 378.9 387.3 385.1 C387.4 391.2 382.8 397.1 380.5 402.8 C378.1 408.5 377.1 414.9 373.4 419.3 C369.7 423.7 362.8 425.1 358.3 429.1 C353.7 433.2 351.3 441.7 346.2 443.6 C341.0 445.6 333.2 441.5 327.4 440.8 C321.5 440.1 316.3 440.6 311.1 439.4 C306.0 438.2 301.2 435.9 296.5 433.6 C291.9 431.2 285.7 429.1 283.3 425.1 C280.9 421.1 283.2 414.1 281.9 409.3 C280.7 404.6 275.3 401.0 275.7 396.6 C276.2 392.1 281.9 386.9 284.8 382.6 C287.8 378.4 289.8 374.3 293.3 370.8 C296.8 367.3 300.7 363.5 305.8 361.7 C310.8 359.9 318.4 361.3 323.5 360.1 C328.7 358.9 331.9 354.6 336.7 354.3 C341.4 353.9 347.4 356.5 352.0 358.1 C356.7 359.7 359.9 363.1 364.7 364.1 C369.5 365.1 377.5 361.8 380.9 364.0 C384.3 366.2 383.0 373.8 385.3 377.3 C387.5 380.9 391.7 382.4 394.2 385.4 C396.7 388.4 399.5 392.0 400.1 395.2 C400.8 398.5 399.4 402.2 398.2 405.0 C397.1 407.9 394.6 409.8 393.4 412.3 C392.2 414.8 392.2 417.8 390.8 419.9 C389.5 422.0 387.2 423.2 385.2 424.8 C383.3 426.4 381.2 429.8 379.2 429.5 C377.1 429.2 375.0 423.7 372.9 423.1 C370.8 422.5 367.9 426.4 366.5 425.9 C365.1 425.4 365.1 421.7 364.3 420.1 C363.5 418.4 363.2 417.3 361.8 416.0 C360.4 414.8 356.0 414.1 355.7 412.3 C355.4 410.5 358.7 407.6 359.9 405.4 C361.1 403.2 361.7 401.2 362.8 399.0 C363.9 396.7 364.8 394.2 366.6 391.9 C368.5 389.6 370.5 386.4 373.8 385.3 C377.1 384.3 382.5 386.1 386.4 385.6 C390.2 385.1 393.0 382.6 396.7 382.3 C400.3 382.0 404.4 383.1 408.2 383.7 C412.1 384.4 415.8 385.3 419.8 386.4 C423.8 387.4 428.9 388.0 432.1 390.1 C435.4 392.2 436.9 396.0 439.5 398.9 C442.1 401.8 445.6 404.4 447.6 407.6 C449.6 410.8 449.7 414.1 451.4 417.9 C453.0 421.7 457.3 426.7 457.4 430.5 C457.6 434.3 453.9 437.0 452.2 440.6 C450.4 444.1 449.5 448.5 447.0 451.7 C444.6 455.0 441.1 459.0 437.4 460.0 C433.7 461.0 429.1 457.4 425.0 457.6 C420.9 457.8 417.2 460.6 412.7 461.2 C408.2 461.8 402.3 462.6 398.1 461.2 C393.9 459.8 389.3 456.5 387.4 452.8 C385.4 449.1 387.2 443.2 386.5 438.9 C385.8 434.6 384.2 431.4 383.2 427.1 C382.3 422.8 379.4 417.7 380.7 413.3 C381.9 408.9 387.5 405.1 390.7 400.8 C394.0 396.5 395.8 391.1 400.2 387.5 C404.5 383.9 411.1 382.4 416.7 379.0 C422.3 375.6 427.2 369.6 433.9 367.1 C440.6 364.6 448.9 364.3 456.7 364.2 C464.5 364.2 473.9 363.9 480.7 366.9 C487.5 369.9 491.0 378.0 497.6 382.1 C504.1 386.2 514.0 387.1 519.9 391.6 C525.7 396.2 535.8 399.4 532.5 409.5 C529.2 419.6 498.8 444.3 500.0 452.0 C501.2 459.7 533.3 455.3 540.0 456.0"/><path class="run" d="M540.0 456.0 C544.3 455.8 557.3 455.2 565.7 455.1 C574.2 454.9 582.5 454.8 590.7 454.8 C598.9 454.9 606.8 455.4 615.0 455.3 C623.2 455.1 635.8 454.2 640.0 454.0"/>
+                <g class="about-stickers" transform="translate(0 40)"><g class="about-sticker" data-sticker="star"><path d="M622.5 508.3 L629.9 527.3 L650.3 528.0 L633.8 541.3 L640.0 561.9 L621.5 550.3 L604.9 562.9 L609.9 541.7 L593.1 528.4 L614.3 526.9 L621.9 507.6"/></g><g class="about-sticker" data-sticker="smile"><circle cx="690" cy="510" r="17"/><path d="M683 506 l0 1 M697 506 l0 1"/><path d="M682 515 Q690 523 698 515"/></g><g class="about-sticker" data-sticker="lens"><circle cx="560" cy="600" r="20"/><path class="fill" d="M549 596 Q556 586 568 592 Q562 600 549 596 Z"/></g><g class="about-sticker" data-sticker="frame"><path d="M476.2 511.4 L512.5 512.5 L512.2 566.3 L476.4 565.5 L476.0 512.0"/><path d="M480 516 Q494 530 508 516 M480 562 Q494 548 508 562"/></g><g class="about-sticker" data-sticker="film"><path d="M318.8 588.0 L525.8 588.0 L526.3 630.4 L318.2 630.2 L317.3 587.4"/><ellipse cx="340" cy="609" rx="15" ry="11"/><path d="M329 611 l20 -6 M331 615 l16 -5"/><ellipse cx="380" cy="609" rx="15" ry="11"/><path d="M369 611 l20 -6 M371 615 l16 -5"/><ellipse cx="420" cy="609" rx="15" ry="11"/><path d="M409 611 l20 -6 M411 615 l16 -5"/><ellipse cx="460" cy="609" rx="15" ry="11"/><path d="M449 611 l20 -6 M451 615 l16 -5"/><ellipse cx="500" cy="609" rx="15" ry="11"/><path d="M489 611 l20 -6 M491 615 l16 -5"/></g><g class="about-sticker" data-sticker="flower"><path d="M372.0 540.0 C370.0 535.3 358.3 518.7 360.0 512.0 C361.7 505.3 375.7 504.3 382.0 500.0 C388.3 495.7 391.7 486.0 398.0 486.0 C404.3 486.0 413.7 494.0 420.0 500.0 C426.3 506.0 436.0 515.3 436.0 522.0 C436.0 528.7 421.3 533.7 420.0 540.0 C418.7 546.3 430.7 555.7 428.0 560.0 C425.3 564.3 411.3 566.3 404.0 566.0 C396.7 565.7 389.3 562.3 384.0 558.0 C378.7 553.7 374.0 543.0 372.0 540.0"/><circle cx="400" cy="528" r="7"/></g></g>
+              </g>
+              <text class="about-path-label" x="40" y="48">College</text>
+              <text class="about-path-year" x="104" y="262">2022</text>
+              <path class="about-path-uline" d="M104 270 Q126 268 150 271"/>
+              <text class="about-path-label about-path-label--design" x="586" y="438">Design</text>
+            </svg>
             </div>
+            <figure class="about-photo">
+              <img src="img/about/portrait.webp" alt="Kaushik Hegde smiling, arms folded, in a sage-green sweatshirt" width="900" height="897" decoding="async">
+            </figure>
           </section>
 
           <div class="svc-skills" style="margin-block-start: var(--s5);">
@@ -649,7 +549,6 @@
           <a class="proj-card" href="blog/iconography-cheat-sheet/" target="_blank" rel="noopener">
             <div class="proj-head"><h2 class="proj-title">Iconography Cheat Sheet</h2><span class="proj-tag">Interactive guide</span></div>
             <p class="proj-desc">A guide to drawing icons that stay sharp at small sizes. It covers the 24 px grid, stroke, corner radius, touch targets, platform specs and contrast. Each section has a demo you can use: stroke sliders that stop at the limits, a tap test and a contrast checker.</p>
-            <span class="proj-dest">Read the guide · kaushikhegde.com/blog/iconography-cheat-sheet ↗</span>
           </a>
         </div>
       </article>
@@ -732,7 +631,6 @@
           <nav class="fb-col" aria-label="Footer navigation">
             <p class="fb-col-h">Index</p>
             <ul>
-              <li><a href="#home">Home</a></li>
               <li><a href="#projects">Projects</a></li>
               <li><a href="#design">Design</a></li>
               <li><a href="#photography">Photography</a></li>
@@ -754,9 +652,13 @@
   <!-- ============================================ SCROLL INTRO (css/intro.css, js/intro.js) -->
   <div class="intro" id="intro" aria-hidden="true">
     <p class="intro-headline">
-      <span class="line"><span class="fade wipe">I'm</span> <span class="intro-name" id="intro-name">Kaushik</span><span class="fade wipe">,&nbsp;a</span> <span class="intro-slot wipe" id="intro-slot"><span class="intro-note" id="intro-note"><span>UI/UX</span></span></span> <span class="fade wipe">designer</span></span>
+      <span class="line"><span class="fade wipe">Design generalist</span></span>
+      <span class="line"><span class="fade wipe">based in Bengaluru</span></span>
     </p>
-    <p class="intro-welcome wipe" id="intro-welcome">Welcome to my <span class="intro-strike">website</span> space for ideas, experiments and projects</p>
+    <p class="intro-notes"><span class="intro-slot wipe" id="intro-slot"><span class="intro-note" id="intro-note"><span>UI/UX</span></span></span> <span class="fade wipe">designer</span></p>
+    <button class="intro-scroll" id="intro-scroll" type="button" tabindex="-1" aria-label="Scroll down">
+      <svg class="scroll-arrow" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 3v25M3 19l9 9 9-9"/></svg>
+    </button>
   </div>
   <canvas id="intro-canvas" aria-hidden="true"></canvas>
 </body>

@@ -1,8 +1,10 @@
 /* Home-page scroll intro (index.html only; js/intro.js + js/intro-peel.js).
  *
- *   "I'm Kaushik, a [note] designer" + a welcome line, with peeling notes.
- *   Scrolling wipes everything except "Kaushik" right to left; the next
- *   scroll flies "Kaushik" into the header wordmark and the page fades in.
+ *   "Design generalist based in Bengaluru" in Taprom, centred, with the
+ *   peeling sticky notes below it and a fading blue arrow at the bottom.
+ *   Scrolling wipes it all right to left (the last scroll finishes it);
+ *   0.8 s later the header (wordmark + nav) glides down over 0.6 s and the
+ *   page slides up from below over 0.7 s.
  *
  * Everything here is scoped to html.intro-on, which a tiny script in the
  * <head> adds only when the intro should play (a fresh visit or a reload,
@@ -20,48 +22,50 @@ html.intro-on {
   --note-w: 2.6em;
   --note-h: 1.7em;
   --note-tilt: -3deg;
-  --type-ms: 1000ms;   /* welcome line reveal (intro.js reads it) */
-  --morph-ms: 1000ms;  /* name → wordmark flight (intro.js sets it) */
-  --reveal-ms: 700ms;
+  --nav-ms: 600ms;     /* header slide-in (intro.js sets it) */
+  --page-ms: 700ms;    /* page slide-up (intro.js sets it) */
   scrollbar-gutter: stable;   /* unlocking the scroll doesn't shift the layout */
 }
 html.intro-locked, html.intro-locked body { overflow: hidden; overscroll-behavior: none; }
 
 /* --------------------------------------------------------------- the page */
-/* Until stage 2 the page is invisible (but laid out, so nothing jumps), and
-   only the wordmark's "Kaushik" is waiting for the flight to land. */
-html.intro-on:not([data-intro="2"]) .site-header { background: transparent; }
-html.intro-on .wm-first { display: inline-block; transform-origin: 50% 50%; }
-html.intro-on:not([data-intro="2"]) .wm-first { opacity: 0; }
-
-/* Only while the intro is playing: once the page has faded in, intro.js adds
-   .intro-settled and these pieces get their own transitions back (the nav,
-   rails and header hatch animate on scroll and must not inherit 0.7 s fades
-   with up to 0.9 s of delay). */
-html.intro-on:not(.intro-settled) :is(.wm-rest, .masthead-tools, .masthead-right,
-  .site-header .rule-hatch, .nav-reveal, .progress, .scroll-rail, .rail-veil,
-  #main, .site-footer) {
-  transition:
-    opacity var(--reveal-ms) cubic-bezier(.2, .7, .2, 1) var(--d, 0ms),
-    translate var(--reveal-ms) cubic-bezier(.2, .7, .2, 1) var(--d, 0ms);
+/* Until stage 2 the header waits above the top edge (-200% also clears the
+   nav row under the masthead) and the page waits one screen below the
+   bottom edge, laid out, so nothing jumps. 0.8 s after the wipe ends
+   (--reveal-delay, set by intro.js) the header glides down over 0.6 s and
+   the page slides up over 0.7 s, starting together, like a scroll bringing
+   the whole page in.
+   No fades. The delay sits on the stage-2 rules only, so going back to the
+   intro moves everything out at once. */
+html.intro-on .site-header {
+  transition: translate var(--nav-ms) cubic-bezier(.22, 1, .36, 1);
 }
-html.intro-on:not([data-intro="2"]) :is(.wm-rest, .masthead-tools, .masthead-right,
-  .site-header .rule-hatch, .nav-reveal, .progress, .scroll-rail, .rail-veil,
-  #main, .site-footer) {
+html.intro-on:not(.intro-settled) :is(#main, .site-footer, .scroll-rail, .rail-veil) {
+  transition: translate var(--page-ms) cubic-bezier(.22, 1, .36, 1);
+}
+html.intro-on[data-intro="2"] .site-header,
+html.intro-on[data-intro="2"]:not(.intro-settled) :is(#main, .site-footer, .scroll-rail, .rail-veil) {
+  transition-delay: var(--reveal-delay, 0ms);
+}
+html.intro-on:not([data-intro="2"]) .site-header {
+  translate: 0 -200%;
+  pointer-events: none;
+}
+html.intro-on:not([data-intro="2"]) :is(#main, .site-footer, .scroll-rail, .rail-veil) {
+  translate: 0 100vh;
+  pointer-events: none;
+}
+
+/* The reading-progress bar and the back-to-top button just switch on with
+   the page (no fade); back-to-top still only shows once scrolled. */
+html.intro-on:not(.intro-settled) :is(.progress, .back-top) {
+  transition: opacity 1ms linear var(--reveal-delay, 0ms);
+}
+html.intro-on:not([data-intro="2"]) :is(.progress, .back-top) {
   opacity: 0;
   pointer-events: none;
   transition-delay: 0ms;
 }
-html.intro-on:not([data-intro="2"]) #main { translate: 0 18px; }
-
-/* stage 2: each piece comes in on its own beat, after the name lands */
-html.intro-on .wm-rest { --d: 700ms; }
-html.intro-on .site-header .rule-hatch { --d: 560ms; }
-html.intro-on .masthead-tools,
-html.intro-on .masthead-right { --d: 640ms; }
-html.intro-on .nav-reveal { --d: 720ms; }
-html.intro-on #main { --d: 800ms; }
-html.intro-on :is(.progress, .scroll-rail, .rail-veil, .site-footer) { --d: 900ms; }
 
 /* ---------------------------------------------------------------- the intro */
 html.intro-on .intro {
@@ -70,31 +74,44 @@ html.intro-on .intro {
   inset: 0;
   z-index: 60;
   align-content: center;
+  justify-items: center;
+  text-align: center;
   --pad: clamp(16px, 7vw, 120px);
+  /* headline size: 60px on a 1440 screen as before; on phones it grows to
+     28px, since the two Taprom lines (widest ~6.9em) have room */
+  --intro-fs: min(clamp(28px, 4.17vw, 60px), calc((100vw - 2 * var(--pad)) / 7.4));
   padding: 0 var(--pad);
   color: var(--ink);
 }
 html.intro-on[data-intro="2"] .intro.is-done { visibility: hidden; }
 
-/* Same face, case and tracking as the header wordmark, so the name can
-   fly straight into it. */
+/* Taprom: the handwritten-looking face the old welcome line used. Silkscreen
+   was hard to read at this size. */
 .intro-headline {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: "Taprom", var(--font-serif);
   font-weight: 400;
-  /* shrinks only when the one line (~20.2em) wouldn't fit */
-  font-size: min(clamp(18px, 4.3vw, 64px), calc((100vw - 2 * var(--pad)) / 20.4));
-  line-height: 1.75;
-  letter-spacing: var(--ls-display);
-  text-transform: uppercase;
+  /* same size as the old one-line headline; now set on two lines */
+  font-size: var(--intro-fs);
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .intro-headline .line { display: block; white-space: nowrap; }
 
 /* The wipe: one soft-edged mask gradient shared by every piece (.wipe).
    intro.js sets --wipe (the edge's x in viewport px) on <html>, and each
    piece's own --l (its left edge), so the gradient lines up across the
-   words, the note, the welcome line and the canvas. */
+   words, the note and the canvas. */
 .intro .fade { display: inline-block; }
+/* A mask covers only the element's own box. Taprom's descenders (g, B) hang
+   below the 1.3 line box, and its slanted strokes overhang the sides (the d
+   of "designer" on the left, the t and u tails on the right). Outside the
+   box the mask hides them, so they vanished early or were cut. Padding gives
+   the mask room on all four sides; the matching negative margin keeps the
+   layout where it was. intro.js reads the padded box, so the wipe range and
+   the gradient still line up. */
+.intro .fade.wipe { padding: 0.35em 0.4em; margin: -0.35em -0.4em; }
 html.wiping .intro .wipe,
 html.wiping #intro-canvas {
   --edge: calc((var(--wipe) - var(--l, 0)) * 1px);
@@ -103,8 +120,17 @@ html.wiping #intro-canvas {
 }
 html.wiped #intro-canvas { visibility: hidden; }   /* a mid-fall note can't linger past the edge */
 
-.intro-name { display: inline-block; transform-origin: 50% 50%; }
-html.intro-on[data-intro="2"] .intro-name { opacity: 0; }
+/* "[note] designer" under the headline, 4px smaller than it: the sticky
+   note is the blank and "designer" sits to its right (the note scales with
+   this font size). */
+.intro-notes {
+  margin: 1.1em 0 0;
+  font-family: "Taprom", var(--font-serif);
+  white-space: nowrap;
+  font-size: calc(var(--intro-fs) - 4px);
+  line-height: 1.75;
+}
+.intro-notes .intro-slot { width: calc(var(--note-w) + 0.35em); }
 
 .intro-slot {
   position: relative;
@@ -133,36 +159,8 @@ html.intro-on[data-intro="2"] .intro-name { opacity: 0; }
   padding-top: 0.1em;
   user-select: none;
 }
-.intro-note span { font-size: 0.63em; transform: rotate(-2.5deg); display: block; }
+.intro-note span { font-size: 0.63em; line-height: 1.05; text-align: center; transform: rotate(-2.5deg); display: block; }
 html.gl-ready .intro-note { visibility: hidden; }
-
-/* "Welcome to my website space …": types in left to right once the page is
-   ready, then "website" is struck through as soon as it's fully shown. */
-.intro-welcome {
-  margin: 1.6em 0 0;
-  font-family: var(--font-serif);
-  font-size: clamp(16px, 1.7vw, 26px);
-  line-height: 1.5;
-  letter-spacing: var(--ls-serif);
-  color: var(--ink);
-  clip-path: inset(0 100% 0 0);
-}
-.intro-welcome.in { animation: intro-type-in var(--type-ms) linear forwards; }
-@keyframes intro-type-in { to { clip-path: inset(0 0 0 0); } }
-.intro-strike { position: relative; color: color-mix(in srgb, var(--ink) 38%, transparent); }
-.intro-strike::after {
-  content: "";
-  position: absolute;
-  left: -0.08em; right: -0.08em; top: 52%;
-  height: max(2px, 0.09em);
-  background: var(--blueprint);
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-.intro-welcome.struck .intro-strike::after {
-  transform: scaleX(1);
-  transition: transform 260ms cubic-bezier(.3, .7, .3, 1);
-}
 
 html.intro-on #intro-canvas {
   display: block;
@@ -174,17 +172,37 @@ html.intro-on #intro-canvas {
   z-index: 70;
 }
 html.intro-on[data-intro="2"] #intro-canvas { visibility: hidden; }
+
+/* scroll-down cue: the same fading blue arrow as the page's .scroll-hint.
+   Clicking it plays the wipe and brings the site in. */
+.intro-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  border: 0;
+  background: none;
+  color: var(--blueprint);
+  cursor: pointer;
+  transition: opacity 300ms ease;
+}
+html.intro-on[data-intro="2"] .intro-scroll { opacity: 0; pointer-events: none; }
 /* settled: drop the full-screen canvas layer entirely (the peel is parked) */
 html.intro-on.intro-settled #intro-canvas { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  html.intro-on { --reveal-ms: 1ms; }
-  html.intro-on:not([data-intro="2"]) #main { translate: none; }
-  .intro-welcome.in { animation-duration: 1ms; }
-  .intro-welcome.struck .intro-strike::after { transition-duration: 1ms; }
+  /* no sliding: the page is hidden, then simply there */
+  html.intro-on .site-header,
+  html.intro-on :is(#main, .site-footer, .scroll-rail, .rail-veil) { transition-duration: 1ms; }
+  html.intro-on:not([data-intro="2"]) :is(#main, .site-footer, .scroll-rail, .rail-veil) {
+    translate: none;
+    visibility: hidden;
+  }
 }
 @media print {
   .intro, #intro-canvas { display: none !important; }
-  html.intro-on :is(.wm-first, .wm-rest, .masthead-tools, .masthead-right, .site-header .rule-hatch,
-    .nav-reveal, #main, .site-footer) { opacity: 1 !important; translate: none !important; }
+  html.intro-on :is(.site-header, #main, .site-footer) { opacity: 1 !important; translate: none !important; }
 }

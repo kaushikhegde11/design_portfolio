@@ -80,13 +80,14 @@
         document.body.classList.remove("cursor-hover");
       }
     });
-    /* project cards: the dot turns into a 45 degree arrow */
+    /* linked cards (blog): the dot turns into a 45 degree arrow. Project
+       cards keep the dot + ring, like any other link. */
     document.addEventListener("pointerover", function (e) {
-      if (e.target.closest("a.proj-card")) document.body.classList.add("cursor-on-card");
+      if (e.target.closest("a.proj-card:not(.proj-card--thumb)")) document.body.classList.add("cursor-on-card");
     });
     document.addEventListener("pointerout", function (e) {
       var to = e.relatedTarget;
-      if (!to || !to.closest || !to.closest("a.proj-card")) document.body.classList.remove("cursor-on-card");
+      if (!to || !to.closest || !to.closest("a.proj-card:not(.proj-card--thumb)")) document.body.classList.remove("cursor-on-card");
     });
     document.addEventListener("mouseleave", function () {
       document.body.classList.remove("cursor-ready");

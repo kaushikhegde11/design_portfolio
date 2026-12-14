@@ -2,14 +2,18 @@
  * Home-page scroll intro (index.html only; styles in css/intro.css).
  *
  *   0 → 1  wipe   scrubbed by scrolling (22 lines / ~3–4 scrolls): a soft
- *                 edge sweeps right to left and erases everything except
- *                 "Kaushik" (words, sticky note, welcome line). Scrolling up
- *                 scrubs it back. Notes stop peeling while wiping.
- *   1 → 2  morph  the next scroll gesture flies "Kaushik" up into the header
- *                 wordmark (same pixel font); "Hegde", the header and the
- *                 page fade in, and normal scrolling takes over.
+ *                 edge sweeps right to left and erases the headline and
+ *                 the sticky notes. Scrolling up scrubs it
+ *                 back. Notes stop peeling while wiping.
+ *   1 → 2  reveal 0.8 s after the wipe ends (a forward scroll past AUTO_AT
+ *                 finishes it), the header (wordmark + nav) slides down from
+ *                 the top over 0.6 s and the page slides up from below over
+ *                 0.7 s, starting together (css/intro.css); then normal
+ *                 scrolling takes over.
  *
- * Scrolling up from the very top of the page in stage 2 morphs back to 1.
+ * The blue arrow at the bottom (#intro-scroll) plays the wipe and the reveal
+ * in one go. Scrolling up from the very top of the page in stage 2 goes back
+ * to 1.
  *
  * Only runs when the <head> gate added html.intro-on (fresh visit or
  * reload, no #hash, not arriving from another page of the site).
@@ -17,10 +21,6 @@
  * The wipe is one CSS mask gradient shared by every piece (.wipe): we set
  * --wipe (the edge's x in viewport px) on <html>, and each piece gets --l,
  * its own left edge, so the gradient lines up across all of them.
- *
- * The morph is a shared-element move: the hero word and the wordmark word
- * run the SAME translate+scale path (one forwards, one inverted). Only
- * transform/opacity animate, so it stays on the compositor.
  *
  * Gesture rule: the swipe that finishes the wipe can't also trigger the
  * morph. After the wipe completes, input is ignored until the wheel has
@@ -34,22 +34,27 @@ function init() {
   window.__intro = true;   // tells the <head> gate's fail-safe we're running
 
   const GESTURE_GAP_MS = 220;   // quiet time that ends a wheel gesture
-  const WHEEL_THRESHOLD = 24;   // px of wheel delta that starts the morph
-  const SWIPE_THRESHOLD = 40;   // px of touch travel that starts the morph
+  const WHEEL_THRESHOLD = 24;   // px of wheel delta that starts the reveal
+  const SWIPE_THRESHOLD = 40;   // px of touch travel that starts the reveal
   const WIPE_WHEEL_PX = 880;    // wheel travel for a full wipe: 22 lines, ~3–4 scrolls
   const WIPE_TOUCH_PX = 840;    // finger travel for a full wipe (~3–4 swipes)
   const LINE_PX = 40;           // wheel deltaMode 1 (lines) → px
+  const AUTO_AT = 0.7;          // past this, a forward scroll finishes the wipe and reveals the site
 
-  const nameEl = document.getElementById('intro-name');
-  const wmFirst = document.getElementById('wm-first');
   const intro = document.getElementById('intro');
-  const welcome = document.getElementById('intro-welcome');
+  const arrow = document.getElementById('intro-scroll');
   const wipeEls = [...document.querySelectorAll('.intro .wipe, #intro-canvas')];
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const MORPH_MS = reduceMotion ? 300 : 1000;
-  root.style.setProperty('--morph-ms', MORPH_MS + 'ms');
+  const NAV_MS = reduceMotion ? 300 : 600;    // header glides down
+  const PAGE_MS = reduceMotion ? 300 : 700;   // page slides up
+  const MORPH_MS = Math.max(NAV_MS, PAGE_MS); // the reveal is done when both have landed
+  root.style.setProperty('--nav-ms', NAV_MS + 'ms');
+  root.style.setProperty('--page-ms', PAGE_MS + 'ms');
+  // Pause between the wipe ending and the site coming in (header + page).
+  const REVEAL_DELAY_MS = reduceMotion ? 0 : 800;
+  root.style.setProperty('--reveal-delay', REVEAL_DELAY_MS + 'ms');
 
-  if (!nameEl || !wmFirst || !intro || !welcome) { end(); return; }
+  if (!intro) { end(); return; }
 
   let stage = 0;          // 0 hero/wiping, 1 wiped, 2 site
   let busy = false;
@@ -59,14 +64,14 @@ function init() {
   root.classList.add('intro-locked');
   root.dataset.intro = '0';
 
-  import('./intro-peel.js?v=3');   // bump with intro-peel.js changes (cache)
+  import('./intro-peel.js?v=7');   // bump with intro-peel.js changes (cache)
 
   const hold = (on) => dispatchEvent(new CustomEvent('peel:hold', { detail: on }));
   const park = (on) => dispatchEvent(new CustomEvent('peel:park', { detail: on }));
   // After the page has faded in, html.intro-settled turns the reveal's slow,
   // delayed transitions off again, so the header, rails and nav react to
   // scrolling with their own timing for the rest of the visit.
-  const SETTLE_MS = 800;   // morph ends → last piece's delay (900) + fade (700) has passed
+  const SETTLE_MS = 100;   // after the reveal wait every slide has landed; a beat of margin
   let settleTimer = 0;
   const clamp01 = (v) => Math.min(1, Math.max(0, v));
 
@@ -102,6 +107,7 @@ function init() {
   let shown = 0;    // eased value on screen
   let raf = 0;
   let held = false;
+  let advancing = false;   // the arrow was clicked: reveal the site once the wipe lands
 
   function paint(p) {
     const edge = R + SOFT - p * (R - L + SOFT);   // sweeps right → left
@@ -116,10 +122,19 @@ function init() {
     paint(shown);
     if (shown === 0 && target === 0 && held) { held = false; hold(false); }
     raf = shown === target ? 0 : requestAnimationFrame(frame);
+    if (!raf && advancing && shown >= 1) { advancing = false; go(2); }
   }
 
   function setTarget(v) {
+    const prev = target;
     target = clamp01(v);
+    // By the last scroll the visitor has read the message: a forward step
+    // past AUTO_AT plays the rest of the wipe and the reveal on its own, so
+    // there is no extra scroll to get into the site (same path as the arrow).
+    if (!advancing && target > prev && target >= AUTO_AT) {
+      advancing = true;
+      target = 1;
+    }
     if (target > 0 && !held) { held = true; hold(true); }
     stage = target >= 1 ? 1 : 0;
     root.dataset.intro = String(stage);
@@ -133,47 +148,10 @@ function init() {
     paint(v);
   }
 
-  // ---------------------------------------------------------------- morph
-  function morph(forward) {
-    const a = nameEl.getBoundingClientRect();
-    const b = wmFirst.getBoundingClientRect();
-    const s = b.width / a.width;
-    const dx = (b.left + b.width / 2) - (a.left + a.width / 2);
-    const dy = (b.top + b.height / 2) - (a.top + a.height / 2);
-
-    const atHero = 'translate(0px, 0px) scale(1)';
-    const atNav = `translate(${dx}px, ${dy}px) scale(${s})`;
-    const wmAtHero = `translate(${-dx}px, ${-dy}px) scale(${1 / s})`;
-    const wmAtNav = 'translate(0px, 0px) scale(1)';
-    const css = getComputedStyle(root);
-    const ink = css.getPropertyValue('--ink').trim();
-    const blue = css.getPropertyValue('--blueprint').trim();
-
-    // keyframes written hero → nav; played backwards to go home
-    const heroFrames = reduceMotion
-      ? [{ opacity: 1 }, { opacity: 0 }]
-      : [
-          { transform: atHero, opacity: 1, color: ink, offset: 0 },
-          { color: blue, offset: 0.6 },
-          { opacity: 1, offset: 0.8 },
-          { transform: atNav, opacity: 0, color: blue, offset: 1 },
-        ];
-    const wmFrames = reduceMotion
-      ? [{ opacity: 0 }, { opacity: 1 }]
-      : [
-          { transform: wmAtHero, opacity: 0, offset: 0 },
-          { opacity: 0, offset: 0.8 },
-          { transform: wmAtNav, opacity: 1, offset: 1 },
-        ];
-    const opts = {
-      duration: MORPH_MS,
-      easing: 'cubic-bezier(.65, 0, .35, 1)',
-      direction: forward ? 'normal' : 'reverse',
-      fill: 'both',
-    };
-    const anims = [nameEl.animate(heroFrames, opts), wmFirst.animate(wmFrames, opts)];
-    return Promise.all(anims.map((x) => x.finished)).then(() => anims);
-  }
+  // --------------------------------------------------------------- reveal
+  // The header's and the page's slides are CSS transitions keyed off
+  // data-intro; this only waits for them to finish.
+  const reveal = (delay = 0) => new Promise((r) => setTimeout(r, delay + MORPH_MS));
 
   async function go(next) {
     if (busy) return;
@@ -182,12 +160,10 @@ function init() {
       snapWipe(1);
       scrollTo(0, 0);
       stage = 2;
-      const done = morph(true);
-      root.dataset.intro = '2';          // header + page fade in on their delays
+      root.dataset.intro = '2';          // after the pause: header slides down, page slides up
       park(true);                        // canvas is hidden from here: stop drawing it
-      const anims = await done;
+      await reveal(REVEAL_DELAY_MS);
       intro.classList.add('is-done');
-      anims.forEach((x) => x.cancel());  // CSS for stage 2 now holds the end state
       root.classList.remove('intro-locked');
       clearTimeout(settleTimer);
       settleTimer = setTimeout(() => root.classList.add('intro-settled'), SETTLE_MS);
@@ -203,10 +179,8 @@ function init() {
       scrollTo(0, 0);
       intro.classList.remove('is-done');
       stage = 1;
-      const done = morph(false);
-      root.dataset.intro = '1';          // page and header chrome fade out
-      const anims = await done;
-      anims.forEach((x) => x.cancel());
+      root.dataset.intro = '1';          // header slides back up, page slides back down
+      await reveal();
       busy = false;
     }
   }
@@ -241,9 +215,9 @@ function init() {
     }
 
     e.preventDefault();
-    if (busy) return;
+    if (busy || advancing) return;             // the auto-finish is playing
 
-    // Fully wiped: a fresh downward gesture starts the morph.
+    // Fully wiped: a fresh downward gesture starts the reveal.
     if (target >= 1 && dy > 0) {
       if (!armed) return;
       accum += dy;
@@ -256,7 +230,7 @@ function init() {
     // Otherwise scrub the wipe.
     const before = target;
     setTarget(target + dy / WIPE_WHEEL_PX);
-    if (before < 1 && target >= 1) armed = false;  // momentum mustn't morph too
+    if (before < 1 && target >= 1) armed = false;  // momentum mustn't reveal too
   }, { passive: false });
 
   // ---------------------------------------------------------------- touch
@@ -281,8 +255,8 @@ function init() {
       return;
     }
     e.preventDefault();
-    if (busy) return;
-    if (touchStartedWiped && step > 0) return;        // this swipe is the morph swipe
+    if (busy || advancing) return;
+    if (touchStartedWiped && step > 0) return;        // this swipe is the reveal swipe
     setTarget(target + step / WIPE_TOUCH_PX);
   }, { passive: false });
 
@@ -305,7 +279,7 @@ function init() {
     const down = DOWN.has(e.key), up = UP.has(e.key);
     if (stage < 2 && (down || up)) {
       e.preventDefault();
-      if (busy || e.repeat) return;
+      if (busy || advancing || e.repeat) return;
       if (down) { if (target >= 1) go(2); else setTarget(target + 1 / 3); }
       else setTarget(target - 1 / 3);
     } else if (stage === 2 && up && atTop()) {
@@ -323,23 +297,18 @@ function init() {
     go(2);
   });
 
-  // -------------------------------------------------------- welcome line
-  // Types in left to right over --type-ms once the fonts are in; the
-  // strike lands on "website" the moment its last letter is revealed.
-  function revealWelcome() {
-    const strike = welcome.querySelector('.intro-strike');
-    const w = welcome.getBoundingClientRect();
-    const s = strike.getBoundingClientRect();
-    const typeMs = parseFloat(getComputedStyle(root).getPropertyValue('--type-ms')) || 1000;
-    const at = reduceMotion ? 0 : typeMs * clamp01((s.right - w.left) / w.width);
-    welcome.classList.add('in');
-    setTimeout(() => welcome.classList.add('struck'), at);
-  }
+  // ---------------------------------------------------------------- arrow
+  // Plays the rest of the wipe, then the reveal.
+  if (arrow) arrow.addEventListener('click', () => {
+    if (stage === 2 || busy) return;
+    if (target >= 1 && shown >= 1) { stage = 1; go(2); return; }
+    advancing = true;
+    setTarget(1);
+  });
 
   Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]).then(() => {
     measure();
     dispatchEvent(new Event('resize'));   // let the peel re-read the slot after font swaps
-    requestAnimationFrame(revealWelcome);
   });
   addEventListener('resize', measure);
   measure();

@@ -4,7 +4,7 @@
 
 **Type:** Web app · Next.js
 
-Turns a screenshot of a song list into links you can play. OCR reads each track and artist, then builds one search link per streaming service, with no paid APIs.
+Turns a screenshot of a song list into links you can play. The app reads each track and artist, then builds one search link per streaming service, with no paid APIs.
 
 [Full case study](design-find-the-tempo.md) · [Live site](https://findthetempo.netlify.app)
 
@@ -20,7 +20,7 @@ A moodboard that runs on your own computer. Your images stay as plain files in a
 
 **Type:** Case study · Prototype (Nidhi)
 
-Checking my PF balance on EPFO took two sign-ins on two websites, and a new password could take 3 hours to work. Nidhi is an unofficial redesign with one sign-in and the balance on the first screen.
+Checking my PF balance on EPFO took two sign-ins on two websites, and a new password could take 3 hours to work. Nidhi is an unofficial EPFO redesign I built for the OpenAI hackathon in 2 days with Figma and Codex.
 
 [Full case study](case-study-nidhi.md) · [Live prototype](https://nidhi-epfo-portal.kaey-codes.chatgpt.site/#login)
 

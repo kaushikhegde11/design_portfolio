@@ -1,0 +1,26 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "portfolio",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8977"
+      ],
+      "port": 8977
+    },
+    {
+      "name": "openboard",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/private/tmp/claude-501/s/349913640781/scratchpad/OpenBoard",
+        "run",
+        "dev"
+      ],
+      "port": 5173
+    }
+  ]
+}

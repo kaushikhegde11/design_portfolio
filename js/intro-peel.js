@@ -1,5 +1,6 @@
 /*
- * Sticky-note peel for the home-page intro blank: "I'm Kaushik, a ____ designer".
+ * Sticky-note peel for the blank under the home-page intro headline:
+ * "[UI/UX | Product | Graphic] designer".
  *
  * Raw WebGL2, no library (~8 KB gzipped vs ~150 KB for three.js). Each note
  * is a subdivided plane bent in the vertex shader with a page-curl model:
@@ -21,8 +22,8 @@
 const WORDS = ['UI/UX', 'Product', 'Graphic'];
 const PAPER = '#FFF3A6';        // one light yellow for every note
 const INK = '#2340D9';
-const FIRST_PEEL_MS = 2500;     // after the page's load event
-const CYCLE_MS = 1500;          // one peel every 1.5 s after that
+const FIRST_PEEL_MS = 1000;     // first peel 1 s after the page starts loading
+const CYCLE_MS = 1200;          // one peel every 1.2 s after that
 const PEEL_MS = 820;            // bottom edge lifts → glue strip lets go
 const TILT = 3 * Math.PI / 180; // matches CSS rotate(-3deg) (y-up world = CCW)
 const CAM_D = 1400;             // camera distance in CSS px (perspective)
@@ -79,7 +80,8 @@ function htmlFallback() {
       noteEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220 });
     };
   };
-  onLoad(() => setTimeout(function tick() { if (!held && !parked) step(); setTimeout(tick, CYCLE_MS); }, FIRST_PEEL_MS));
+  onLoad(() => setTimeout(function tick() { if (!held && !parked) step(); setTimeout(tick, CYCLE_MS); },
+    Math.max(0, FIRST_PEEL_MS - performance.now())));
 }
 
 // ----------------------------------------------------------------- shaders
@@ -366,15 +368,23 @@ async function startGL() {
     c.fillStyle = '#fff';
     c.textAlign = 'center';
     c.textBaseline = 'middle';
+    const face = (fs) => `700 ${fs}px "Droid Serif", Georgia, serif`;
     WORDS.forEach((word, i) => {
+      // One line if it fits; a two-word label that doesn't ("Design
+      // engineer") goes on two lines, sized to the wider one.
       let fs = AH * 0.42;
-      c.font = `700 ${fs}px "Droid Serif", Georgia, serif`;
-      const mw = c.measureText(word).width;
-      if (mw > AW * 0.8) { fs *= (AW * 0.8) / mw; c.font = `700 ${fs}px "Droid Serif", Georgia, serif`; }
+      c.font = face(fs);
+      let lines = [word];
+      if (c.measureText(word).width > AW * 0.8 && word.includes(' ')) lines = word.split(' ');
+      const mw = Math.max(...lines.map((l) => c.measureText(l).width));
+      if (mw > AW * 0.8) fs *= (AW * 0.8) / mw;
+      const lh = fs * 1.05;
+      if (lines.length * lh > AH * 0.8) fs *= (AH * 0.8) / (lines.length * lh);
+      c.font = face(fs);
       c.save();
       c.translate(AW / 2, AH * i + AH * 0.56);
       c.rotate(-2.5 * Math.PI / 180);
-      c.fillText(word, 0, 0);
+      lines.forEach((l, k) => c.fillText(l, 0, (k - (lines.length - 1) / 2) * fs * 1.05));
       c.restore();
     });
     gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -535,7 +545,13 @@ async function startGL() {
   };
 
   onPark = (p) => {
-    if (p) { cancelAnimationFrame(raf); raf = 0; clearTimeout(timer); return; }
+    if (p) {
+      cancelAnimationFrame(raf); raf = 0; clearTimeout(timer);
+      // Hidden from here on: drop the full-viewport drawing buffer (about
+      // 20 MB of GPU memory on a 2x screen) until the intro comes back.
+      canvas.width = canvas.height = 1;
+      return;
+    }
     resize();   // the window may have changed size while parked
     kick();
   };
@@ -567,7 +583,7 @@ async function startGL() {
   // wait for the handwriting font so the texture isn't drawn in a fallback face
   await Promise.race([
     document.fonts.load('700 40px "Droid Serif"', WORDS.join(' ')),
-    new Promise((r) => setTimeout(r, 1500)),
+    new Promise((r) => setTimeout(r, 600)),
   ]);
   resize();
   draw(now());
@@ -575,7 +591,9 @@ async function startGL() {
 
   onLoad(() => {
     const first = Number(params.get('first'));
-    nextPeelAt = now() + (first > 0 ? first : FIRST_PEEL_MS);
+    // measured from navigation start, so the first peel lands 1 s after the
+    // page starts loading however long the font and GL set-up took
+    nextPeelAt = first > 0 ? now() + first : Math.max(now() + 16, FIRST_PEEL_MS);
     sleep();
   });
 }

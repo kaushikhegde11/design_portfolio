@@ -51,7 +51,12 @@
   });
 
   /* ── nav row reveal ─────────────────────────────────────────────── */
-  root.classList.add("js-nav-reveal"); /* without JS the nav row simply stays visible */
+  /* Only while the home page has its Work hero: the nav row hides until the
+     hero is half scrolled away. With the hero switched off the row stays in
+     the header (the no-JS layout), and the scroll intro slides the whole
+     header in from the top. */
+  var hasHero = !!document.querySelector(".hero-strip");
+  if (hasHero) root.classList.add("js-nav-reveal"); /* without JS the nav row simply stays visible */
   var header, hero, ticking = false;
   var check = function () {
     ticking = false;
@@ -69,7 +74,7 @@
   };
   document.addEventListener("DOMContentLoaded", function () {
     header = document.querySelector(".site-header");
-    hero = document.getElementById("home");
+    hero = hasHero ? document.getElementById("home") : null;
     check();
   });
   window.addEventListener("scroll", queue, { passive: true });
