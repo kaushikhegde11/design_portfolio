@@ -15,8 +15,8 @@
  * in one go. Scrolling up from the very top of the page in stage 2 goes back
  * to 1.
  *
- * Only runs when the <head> gate added html.intro-on (fresh visit or
- * reload, no #hash, not arriving from another page of the site).
+ * Only runs when the <head> gate added html.intro-on (fresh visit only:
+ * not on reload or back/forward, no #hash, not from another page of the site).
  *
  * The wipe is one CSS mask gradient shared by every piece (.wipe): we set
  * --wipe (the edge's x in viewport px) on <html>, and each piece gets --l,
