@@ -503,56 +503,6 @@ hr, .rule-hatch {
   margin: 2px 0 10px;
 }
 
-/* ── About: hand-drawn path (left) + portrait (right) ─────────────────── */
-.about-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--s4);
-  align-items: center;
-  margin-block: var(--s3) var(--s5);
-}
-/* College -> a tangle of paths -> a straight line to Design, stickers below.
-   Lines take the ink colour (theme-aware); the filter roughens them so they
-   read as pen on paper. The run into Design is the one blue line. */
-.about-path-art {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
-  color: var(--ink);
-}
-.about-path-lines {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.about-path-lines .fill { fill: currentColor; stroke: none; }
-.about-path-lines .coil { stroke-width: 2.2; }
-.about-path-lines .run { stroke: var(--blueprint); stroke-width: 4.5; }
-.about-path-label,
-.about-path-year {
-  font-family: var(--font-serif);
-  font-style: italic;
-  fill: currentColor;
-}
-.about-path-label { font-size: 36px; }
-.about-path-label--design { fill: var(--blueprint); }
-.about-path-year { font-size: 20px; }
-.about-path-uline { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-
-/* Just the cut-out portrait: no frame, no graph paper behind it. */
-.about-photo { margin: 0; }
-.about-photo img {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
-}
-@media (max-width: 639px) {
-  .about-intro { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
-  .about-photo { order: -1; }
-}
-
 /* ── Experience: flex-row cards (auto-layout) + decorative year strip ───── */
 .svc-hz { margin-block: var(--s3) var(--s5); }
 .svc-hz > h2 { margin-block-end: var(--s2); }
