@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="css/manual.css?v=91">
 <link rel="stylesheet" href="css/case-study.css?v=40">
 <script src="js/main.js?v=35" defer></script>
+<script src="js/case-study.js?v=15" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -83,156 +84,77 @@
   </ul>
 </div>
 
-<main id="main">
-<div class="wrap cs-head">
-<span class="page-no"><a href="projects.html">← All projects</a></span>
-<h1>Cutting a 3-hour password wait out of checking your PF balance</h1>
-<p class="cs-meta">Nidhi · Unofficial EPFO redesign · Web prototype · Solo · 2026 · <a href="https://nidhi-epfo-portal.kaey-codes.chatgpt.site/#login" target="_blank" rel="noopener">Open the prototype ↗</a></p>
-<p class="cs-lede">To check my provident fund balance on EPFO, I sign in twice, on two different websites. If I forget my password, the passbook site can take up to 3 hours to accept the new one. Nidhi is my redesign: one sign-in, and the balance on the first screen.</p>
-</div>
-<div class="wrap cs-layout cs-story">
-<aside class="cs-toc" aria-label="Contents">
-<ol class="cs-toc-list">
-<li><a href="#h-problem"><span class="cs-toc-n">01</span><span>The problem</span></a></li>
-<li><a href="#h-before-after"><span class="cs-toc-n">02</span><span>Before and after</span></a></li>
-<li><a href="#h-signin"><span class="cs-toc-n">03</span><span>Signing in</span></a></li>
-<li><a href="#h-reset"><span class="cs-toc-n">04</span><span>Resetting the password</span></a></li>
-<li><a href="#h-passbook"><span class="cs-toc-n">05</span><span>Finding the passbook</span></a></li>
-<li><a href="#h-dropped"><span class="cs-toc-n">06</span><span>Dropped design decisions</span></a></li>
-</ol>
-</aside>
-<div class="cs-content prose">
+<main id="main" class="cs-serif">
+  <div class="wrap cs-head">
+    <span class="page-no"><a href="index.html">← All projects</a></span>
+    <h1>Nidhi</h1>
+  </div>
 
-<section class="cs-section cs-section--side" aria-labelledby="h-problem">
-<div class="cs-text">
-<h2 id="h-problem"><span class="page-no cs-num">01</span> &nbsp;The problem</h2>
-<p>EPFO keeps your account on two websites. The member portal has your profile, KYC and claims. The passbook, where your balance lives, opens on a separate site with its own sign-in.</p>
-<p>When I remember my password, checking my balance takes 5 to 7 minutes. When I forget it, the reset takes about 15 minutes, and then the passbook site can take up to 3 hours to accept the new password, because it is a different website. I have lost count of my failed sign-ins.</p>
-</div>
-<figure class="fig cs-side-fig">
-<div class="metrics">
-<div class="metric"><span class="num">2</span><span class="what">Sign-ins to see my balance</span></div>
-<div class="metric"><span class="num">3 hrs</span><span class="what">For a new password to work on the passbook site</span></div>
-<div class="metric"><span class="num">15 min</span><span class="what">My last password reset</span></div>
-<div class="metric"><span class="num">20</span><span class="what">Links across 5 menus after sign-in</span></div>
-</div>
-<figcaption>From my own account, in December 2026.</figcaption>
-</figure>
-</section>
+  <div class="wrap cs-layout cs-layout--deck">
+    <aside class="cs-toc" aria-label="Contents">
+      <p class="cs-toc-title">Contents</p>
+      <ol class="cs-toc-list">
+        <li><a href="#s-01">01 · Snapshot</a></li>
+        <li><a href="#s-02">02 · The problem</a></li>
+        <li><a href="#s-03">03 · Options</a></li>
+        <li><a href="#s-04">04 · Decisions</a></li>
+        <li><a href="#s-05">05 · Home</a></li>
+        <li><a href="#s-06">06 · Signing in</a></li>
+        <li><a href="#s-07">07 · Password reset</a></li>
+        <li><a href="#s-08">08 · Passbook</a></li>
+        <li><a href="#s-09">09 · What’s next</a></li>
+      </ol>
+    </aside>
 
-<section class="cs-section" aria-labelledby="h-before-after">
-<div class="cs-text">
-<h2 id="h-before-after"><span class="page-no cs-num">02</span> &nbsp;Before and after</h2>
-</div>
-<div class="cs-pair">
-<div class="cs-pair-text cs-pair-b"><p><strong>Before:</strong> EPFO shows two notice banners and a profile card after you sign in. The balance isn't on the page. To see it, you open View, pick Passbook, and sign in again on another site.</p></div>
-<div class="cs-pair-text cs-pair-a"><p><strong>After:</strong> Nidhi shows the total balance on the first screen, with the monthly credit and your current employer next to it. The passbook is one tap away, under the same sign-in.</p></div>
-<figure class="cs-shot cs-pair-bi">
-<img src="img/nidhi/epfo-dashboard.webp" alt="EPFO member portal after sign-in: two notice banners, a member profile card and seven quick links. No balance is shown. Personal details are blacked out." width="1600" height="948" loading="lazy" decoding="async">
-<figcaption>EPFO, my real account. UAN and birth date blacked out.</figcaption>
-</figure>
-<figure class="cs-shot cs-pair-ai">
-<img src="img/nidhi/nidhi-dashboard.webp" alt="Nidhi home after sign-in: current employer, monthly credited amount of ₹4,800 and a total passbook balance of ₹4,82,640 with a View passbook button, then a withdrawal form." width="1600" height="949" loading="lazy" decoding="async">
-<figcaption>Nidhi, demo member with made-up data.</figcaption>
-</figure>
-</div>
-</section>
+    <div class="cs-deck">
+      <p class="deck-lede">An unofficial redesign of the EPFO member portal: one sign-in, and the PF balance on the first screen. Nine slides on the problem, the decisions and the before and after.</p>
 
-<section class="cs-section" aria-labelledby="h-signin">
-<div class="cs-text">
-<h2 id="h-signin"><span class="page-no cs-num">03</span> &nbsp;Signing in</h2>
-</div>
-<div class="cs-pair">
-<div class="cs-pair-text cs-pair-b"><p><strong>Before:</strong> UAN, password and a captcha, next to four notices and seven service tiles. Nothing on the page says the passbook needs a second sign-in.</p></div>
-<div class="cs-pair-text cs-pair-a"><p><strong>After:</strong> One sign-in covers passbook, claims and profile. A wrong password tells you it doesn't match this UAN, and points to caps lock or a reset.</p></div>
-<figure class="cs-shot cs-pair-bi">
-<img src="img/nidhi/epfo-login.webp" alt="EPFO sign-in page with UAN, password and captcha fields, a notice panel and seven service tiles." width="1600" height="949" loading="lazy" decoding="async">
-<figcaption>EPFO sign-in.</figcaption>
-</figure>
-<figure class="cs-shot cs-pair-ai">
-<img src="img/nidhi/nidhi-signin-error.webp" alt="Nidhi sign-in page with the password field in red and the message: That password doesn't match this UAN. Check caps lock or reset your password." width="1600" height="949" loading="lazy" decoding="async">
-<figcaption>Nidhi sign-in, after a wrong password.</figcaption>
-</figure>
-</div>
-</section>
+      <p class="deck-tools">
+        <span class="deck-tools-label">Tools used:</span>
+        <span class="deck-tool"><svg class="deck-ico" viewBox="0 0 38 57" aria-hidden="true"><path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>Figma</span>
+        <span class="deck-tool">Codex</span>
+      </p>
 
-<section class="cs-section" aria-labelledby="h-reset">
-<div class="cs-text">
-<h2 id="h-reset"><span class="page-no cs-num">04</span> &nbsp;Resetting the password</h2>
-</div>
-<div class="cs-pair">
-<div class="cs-pair-text cs-pair-b"><p><strong>Before:</strong> The OTP form asks for a new password, but doesn't list the rules. They sit behind a small help icon next to the field.</p></div>
-<div class="cs-pair-text cs-pair-a"><p><strong>After:</strong> The rules sit under the field before you type: 8 to 12 characters, upper and lower case letters, a number and a symbol.</p></div>
-<figure class="cs-shot cs-pair-bi">
-<img src="img/nidhi/epfo-reset.webp" alt="EPFO forgot password form: OTP, new password with a small help icon, confirm password, and Verify, Reset and Cancel buttons." width="1600" height="949" loading="lazy" decoding="async">
-<figcaption>EPFO reset. Last four digits of my phone number blacked out.</figcaption>
-</figure>
-<figure class="cs-shot cs-pair-ai">
-<img src="img/nidhi/nidhi-reset.webp" alt="Nidhi reset password form with UAN and new password fields, and a box listing the rules: 8 to 12 characters, uppercase and lowercase letters, a number and a symbol." width="1600" height="949" loading="lazy" decoding="async">
-<figcaption>Nidhi reset.</figcaption>
-</figure>
-</div>
-</section>
+      <p class="deck-actions">
+        <a href="https://nidhi-epfo-portal.kaey-codes.chatgpt.site/#login" rel="noopener">Open the prototype ↗</a>
+      </p>
 
-<section class="cs-section" aria-labelledby="h-passbook">
-<div class="cs-text">
-<h2 id="h-passbook"><span class="page-no cs-num">05</span> &nbsp;Finding the passbook</h2>
-</div>
-<div class="cs-pair">
-<div class="cs-pair-text cs-pair-b"><p><strong>Before:</strong> Five menus hold 20 links. Passbook sits under View, with an icon that sends you to the other website. Claims hide under Online Services, next to an older copy of Track claim status.</p></div>
-<div class="cs-pair-text cs-pair-a"><p><strong>After:</strong> The passbook is on the same site. Filter by employer, financial year, month and type, see totals per employer and per year, and download a year's statement as a PDF.</p></div>
-<figure class="cs-shot cs-pair-bi">
-<img src="img/nidhi/epfo-menus.webp" alt="The five EPFO menus opened: View with 4 links, Manage with 5, Account with 1, Online Services with 7 and PMVBRY with 3." width="1544" height="1323" loading="lazy" decoding="async">
-<figcaption>EPFO menus, all five opened.</figcaption>
-</figure>
-<figure class="cs-shot cs-pair-ai">
-<img src="img/nidhi/nidhi-passbook.webp" alt="Nidhi passbook dashboard: balance split into employee share, employer share and pension, filters for organisation, year, month and type, totals per organisation and per financial year, and a monthly table." width="1800" height="1338" loading="lazy" decoding="async">
-<figcaption>Nidhi passbook.</figcaption>
-</figure>
-</div>
-</section>
+      <div class="deck-strip">
+        <figure class="deck-slide" id="s-01">
+          <img src="img/nidhi-deck/slide-01.webp?v=2" alt="Case study: Nidhi. Checking my PF balance took two sign-in on two websites. Nidhi is my unofficial redesign of the EPFO member portal: one sign-in, and the balance on the first screen and a new password could take 3 hours to work. Role: solo. Timeline: 3 days, at the OpenAI hackathon, 2026. Tools: Figma, Codex. Status: live prototype, not connected to EPFO; every member and amount in it is made up." width="1440" height="1076" loading="eager" decoding="async">
+        </figure>
+        <figure class="deck-slide" id="s-02">
+          <img src="img/nidhi-deck/slide-02.webp?v=2" alt="The problem. EPFO keeps your account on two websites. The member portal has your profile, KYC and claims. The passbook, where your balance lives, opens on a separate site with its own sign-in. 2 sign-ins to see my balance, one on the portal and one on the passbook site. 3 hours for a new password to work on the passbook site. 15 minutes for my last password reset. 20 links across 5 menus after sign-in, and the balance is not one of them. When I remember my password, checking my balance takes 5 to 7 minutes. From my own account, in December 2026." width="1440" height="784" loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide" id="s-03">
+          <img src="img/nidhi-deck/slide-03.webp?v=2" alt="Options. Insight: the 3-hour wait is a two-website problem; put the passbook under the same sign-in as the portal. I tried three directions before the one I built. Option 1, dropped: a chat-first portal; it removed menus, but people check passbook rows against payslips month by month and a chat thread is a poor place to scan a table; I kept the assistant as a corner button. Option 2, dropped: OTP sign-in; no password to forget, but the code goes to the Aadhaar-linked mobile, so anyone who changed their number would be locked out; I kept the password, with its rules shown before you type. Option 3, dropped: one dashboard with every service; nothing hides in a menu, but 20+ tiles on one screen is the same runaround with nicer cards; I kept a home screen with three jobs: passbook, claims and profile. Option 4, chosen: one sign-in, balance first; passbook, claims and profile under one account, with the balance, monthly credit and current employer on the first screen." width="1440" height="1422" loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide" id="s-04">
+          <img src="img/nidhi-deck/slide-04.webp?v=2" alt="Decisions, each with why. One sign-in for passbook, claims and profile: the 3-hour wait comes from the second website, not from the password. Balance on the first screen, with the monthly credit and current employer: the balance is why users sign in, and on EPFO it is a menu and a second sign-in away. Home has three jobs, passbook, claims and profile: 20+ tiles is the same runaround with nicer cards. Keep the password, and show its rules before you type: the code goes to the Aadhaar-linked mobile, and a changed number would lock people out. Errors say what to fix, and the UAN stays filled: I have lost count of my failed sign-ins, and the message names the cause and the way out. Passbook filters, totals and a PDF per year: people check passbook rows against payslips, month by month. The assistant is a corner button: a chat thread is a poor place to scan a table." width="1440" height="983" loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide" id="s-05">
+          <img src="img/nidhi-deck/slide-05.webp?v=2" alt="Before and after: home. After sign-in, EPFO never shows the balance. Before, EPFO: two notice banners and a profile card, no balance; to see it, open View, pick Passbook, and sign in again on another site. After, Nidhi: the total balance on the first screen, with the monthly credit and the current employer; the passbook is one tap away, under the same sign-in. EPFO: my real account, UAN and birth date blacked out. Nidhi: a demo member with made-up data." width="1440" height="930" loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide" id="s-06">
+          <img src="img/nidhi-deck/slide-06.webp?v=2" alt="Before and after: sign-in. One sign-in now covers everything, and a wrong password says what to fix. Before, EPFO: UAN, password and a captcha, next to four notices and seven service tiles; nothing says the passbook needs a second sign-in. After, Nidhi: one sign-in covers passbook, claims and profile; a wrong password says it doesn&#x27;t match this UAN, and points to caps lock or a reset." width="1440" height="930" loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide" id="s-07">
+          <img src="img/nidhi-deck/slide-07.webp?v=2" alt="Before and after: reset. The password rules move from a help icon to the field itself. Before, EPFO: the OTP form asks for a new password, but the rules sit behind a small help icon next to the field. After, Nidhi: the rules sit under the field before you type: 8 to 12 characters, upper and lower case letters, a number and a symbol. EPFO: my real account, last four digits of my phone number blacked out." width="1440" height="930" loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide" id="s-08">
+          <img src="img/nidhi-deck/slide-08.webp?v=2" alt="Before and after: passbook. The passbook moves onto the same site, and five menus become two. Before, EPFO: five menus hold 20 links; Passbook sits under View and opens another website; claims hide under Online Services. After, Nidhi: two menus hold 13 links, and each link says what it does. Online services: Scheme certificate surrender, Passbook dashboard, Claim forms 31, 19 and 10C, Transfer account, Track tickets and claims, Claim Form 10-D. Account menu: Profile details, UAN card, KYC details, Contact details, E-nomination, Mark exit, Change password. After, the Nidhi passbook: filter by employer, financial year, month and type; see totals per employer and per year, and download a year as a PDF. Nidhi&#x27;s menus are rebuilt from the live prototype; the passbook is a screenshot with made-up data." width="1440" height="2201" loading="lazy" decoding="async">
+        </figure>
+        <figure class="deck-slide" id="s-09">
+          <img src="img/nidhi-deck/slide-09.webp?v=2" alt="What&#x27;s next. Results, as change against EPFO, by design in the prototype and not measured with users: 50% fewer sign-ins, was 2, now 1; 100% less password wait, was up to 3 hours, now a new password works at once; 100% fewer steps to the balance, was 3 steps (open View, pick Passbook, sign in again), now it is on the first screen; 60% fewer menus, was 5 menus with 20 links, now 2 menus with 13 links. What worked: starting from my own account; every number came from a real sign-in, not a guess. What I would change: test it with other EPFO members, not only with me. Next: answer the open questions on the flow: captcha or rate limiting, how many wrong tries before a lockout, the OTP expiry and resend limit, a date on the balance, and what happens when the PDF download fails." width="1440" height="1372" loading="lazy" decoding="async">
+        </figure>
+      </div>
 
-<section class="cs-section" aria-labelledby="h-dropped">
-<div class="cs-text">
-<h2 id="h-dropped"><span class="page-no cs-num">06</span> &nbsp;Dropped design decisions</h2>
-<p>I tried three directions before the one I built.</p>
-</div>
-<ol class="cs-dropped">
-<li>
-<h3>A chat-first portal</h3>
-<p>The whole portal as a conversation: ask "what's my balance?" and get an answer.</p>
-<dl class="cs-verdict">
-<dt>What it fixed</dt><dd>No menus to learn.</dd>
-<dt>Why it was dropped</dt><dd>People check passbook rows against their payslips, month by month. A chat thread is a poor place to scan a table.</dd>
-<dt>What I kept</dt><dd>The assistant, as a button in the corner.</dd>
-</dl>
-</li>
-<li>
-<h3>OTP-only sign-in, no password</h3>
-<p>Sign in with a one-time code sent to your phone.</p>
-<dl class="cs-verdict">
-<dt>What it fixed</dt><dd>No password to forget, so no 15-minute reset and no 3-hour wait.</dd>
-<dt>Why it was dropped</dt><dd>The code goes to the mobile number linked to Aadhaar. Anyone who changed their number would be locked out.</dd>
-<dt>What I kept</dt><dd>The password, with its rules shown before you type and errors that say what to fix.</dd>
-</dl>
-</li>
-<li>
-<h3>One dashboard with every service</h3>
-<p>All 20+ EPFO services as tiles on one home screen.</p>
-<dl class="cs-verdict">
-<dt>What it fixed</dt><dd>Nothing hides in a menu.</dd>
-<dt>Why it was dropped</dt><dd>20+ tiles on one screen is the same runaround with nicer cards.</dd>
-<dt>What I kept</dt><dd>A home screen with three jobs: passbook, claims and profile.</dd>
-</dl>
-</li>
-</ol>
-<div class="cs-text">
-<p class="cs-note">Nidhi is an unofficial prototype. It is not connected to EPFO, and every member and amount in it is made up.</p>
-</div>
-</section>
+      <p class="deck-actions deck-actions--end">
+        <a href="https://nidhi-epfo-portal.kaey-codes.chatgpt.site/#login" rel="noopener">Prototype ↗</a>
+      </p>
 
-</div>
-</div>
+    </div>
+  </div>
 </main>
 
 
@@ -281,6 +203,5 @@
   </div>
 </footer>
 
-<script src="js/case-study.js?v=7" defer></script>
 </body>
 </html>

@@ -51,103 +51,126 @@
       </button>
       <p class="copy-status" role="status" aria-live="polite"></p>
     </div>
-    <pre id="markdown-content" tabindex="0" aria-label="Cutting a 3-hour password wait out of checking your PF balance in Markdown"># Cutting a 3-hour password wait out of checking your PF balance
+    <pre id="markdown-content" tabindex="0" aria-label="Nidhi in Markdown"># Nidhi
 
-Nidhi · Unofficial EPFO redesign · Web prototype · Solo · 2026 · [Open the prototype](https://nidhi-epfo-portal.kaey-codes.chatgpt.site/#login)
+Checking my PF balance took two sign-in on two websites.
 
-To check my provident fund balance on EPFO, I sign in twice, on two different websites. If I forget my password, the passbook site can take up to 3 hours to accept the new one. Nidhi is my redesign: one sign-in, and the balance on the first screen.
+Nidhi is my unofficial redesign of the EPFO member portal: one sign-in, and the balance on the first screen and a new password could take 3 hours to work.
+
+- **Role:** Solo.
+- **Timeline:** 3 days, at the OpenAI hackathon, 2026.
+- **Tools:** Figma, Codex.
+- **Status:** Live prototype. Not connected to EPFO: every member and amount in it is made up.
+- [Open the prototype](https://nidhi-epfo-portal.kaey-codes.chatgpt.site/#login)
 
 ## The problem
 
 EPFO keeps your account on two websites. The member portal has your profile, KYC and claims. The passbook, where your balance lives, opens on a separate site with its own sign-in.
 
-When I remember my password, checking my balance takes 5 to 7 minutes. When I forget it, the reset takes about 15 minutes, and then the passbook site can take up to 3 hours to accept the new password, because it is a different website. I have lost count of my failed sign-ins.
+- **2 sign-ins** to see my balance: one on the portal, one on the passbook site.
+- **3 hrs** for a new password to work on the passbook site.
+- **15 min** for my last password reset.
+- **20 links across 5 menus** after sign-in. The balance is not one of them.
 
-- 2: Sign-ins to see my balance
-- 3 hrs: For a new password to work on the passbook site
-- 15 min: My last password reset
-- 20: Links across 5 menus after sign-in
+When I remember my password, checking my balance takes 5 to 7 minutes. From my own account, in December 2026.
 
-From my own account, in December 2026.
+## Options
 
-## Before and after
-
-**Before:** EPFO shows two notice banners and a profile card after you sign in. The balance isn&#x27;t on the page. To see it, you open View, pick Passbook, and sign in again on another site.
-
-**After:** Nidhi shows the total balance on the first screen, with the monthly credit and your current employer next to it. The passbook is one tap away, under the same sign-in.
-
-Image: EPFO, my real account. UAN and birth date blacked out.
-
-Image: Nidhi, demo member with made-up data.
-
-## Signing in
-
-**Before:** UAN, password and a captcha, next to four notices and seven service tiles. Nothing on the page says the passbook needs a second sign-in.
-
-**After:** One sign-in covers passbook, claims and profile. A wrong password tells you it doesn&#x27;t match this UAN, and points to caps lock or a reset.
-
-Image: EPFO sign-in.
-
-Image: Nidhi sign-in, after a wrong password.
-
-## Resetting the password
-
-**Before:** The OTP form asks for a new password, but doesn&#x27;t list the rules. They sit behind a small help icon next to the field.
-
-**After:** The rules sit under the field before you type: 8 to 12 characters, upper and lower case letters, a number and a symbol.
-
-Image: EPFO reset. Last four digits of my phone number blacked out.
-
-Image: Nidhi reset.
-
-## Finding the passbook
-
-**Before:** Five menus hold 20 links. Passbook sits under View, with an icon that sends you to the other website. Claims hide under Online Services, next to an older copy of Track claim status.
-
-**After:** The passbook is on the same site. Filter by employer, financial year, month and type, see totals per employer and per year, and download a year&#x27;s statement as a PDF.
-
-Image: EPFO menus, all five opened.
-
-Image: Nidhi passbook.
-
-## Dropped design decisions
+**The 3-hour wait is a two-website problem.** Put the passbook under the same sign-in as the portal.
 
 I tried three directions before the one I built.
 
-### A chat-first portal
+### Option 1, dropped: chat-first portal
 
-The whole portal as a conversation: ask "what&#x27;s my balance?" and get an answer.
+- **What it fixed:** no menus to learn. Ask "what's my balance?" and get an answer.
+- **Why I dropped it:** people check passbook rows against payslips, month by month. A chat thread is a poor place to scan a table.
+- **What I kept:** the assistant, as a button in the corner.
 
-**What it fixed:** No menus to learn.
+### Option 2, dropped: OTP sign-in
 
-**Why it was dropped:** People check passbook rows against their payslips, month by month. A chat thread is a poor place to scan a table.
+- **What it fixed:** no password to forget, so no 15-minute reset and no 3-hour wait.
+- **Why I dropped it:** the code goes to the Aadhaar-linked mobile. Anyone who changed their number would be locked out.
+- **What I kept:** the password, with its rules shown before you type.
 
-**What I kept:** The assistant, as a button in the corner.
+### Option 3, dropped: one dashboard, every service
 
-### OTP-only sign-in, no password
+- **What it fixed:** all 20+ services as tiles. Nothing hides in a menu.
+- **Why I dropped it:** 20+ tiles on one screen is the same runaround with nicer cards.
+- **What I kept:** a home screen with three jobs: passbook, claims and profile.
 
-Sign in with a one-time code sent to your phone.
+### Option 4, chosen: one sign-in, balance first
 
-**What it fixed:** No password to forget, so no 15-minute reset and no 3-hour wait.
+Passbook, claims and profile under one account. The balance is on the first screen, with the monthly credit and the current employer.
 
-**Why it was dropped:** The code goes to the mobile number linked to Aadhaar. Anyone who changed their number would be locked out.
+## Decisions
 
-**What I kept:** The password, with its rules shown before you type and errors that say what to fix.
+Each decision names what it cost me, and why I paid it.
 
-### One dashboard with every service
+| Decision | Why |
+|---|---|
+| One sign-in for passbook, claims and profile | The 3-hour wait comes from the second website, not from the password. |
+| Balance on the first screen, with the monthly credit and current employer | The balance is why users sign in. On EPFO it is a menu and a second sign-in away. |
+| Home has three jobs: passbook, claims, profile | 20+ tiles is the same runaround with nicer cards. |
+| Keep the password, and show its rules before you type | The code goes to the Aadhaar-linked mobile. A changed number would lock people out. |
+| Errors say what to fix, and the UAN stays filled | I have lost count of my failed sign-ins. The message names the cause and the way out. |
+| Passbook filters, totals and a PDF per year | People check passbook rows against payslips, month by month. |
+| The assistant is a corner button | A chat thread is a poor place to scan a table. |
 
-All 20+ EPFO services as tiles on one home screen.
+## Before and after: home
 
-**What it fixed:** Nothing hides in a menu.
+After sign-in, EPFO never shows the balance.
 
-**Why it was dropped:** 20+ tiles on one screen is the same runaround with nicer cards.
+- **Before (EPFO):** two notice banners and a profile card. No balance. To see it, open View, pick Passbook, and sign in again on another site.
+- **After (Nidhi):** the total balance on the first screen, with the monthly credit and the current employer. The passbook is one tap away, under the same sign-in.
 
-**What I kept:** A home screen with three jobs: passbook, claims and profile.
+EPFO: my real account, UAN and birth date blacked out. Nidhi: a demo member with made-up data.
+
+## Before and after: sign-in
+
+One sign-in now covers everything, and a wrong password says what to fix.
+
+- **Before (EPFO):** UAN, password and a captcha, next to four notices and seven service tiles. Nothing says the passbook needs a second sign-in.
+- **After (Nidhi):** one sign-in covers passbook, claims and profile. A wrong password says it doesn't match this UAN, and points to caps lock or a reset.
+
+## Before and after: password reset
+
+The password rules move from a help icon to the field itself.
+
+- **Before (EPFO):** the OTP form asks for a new password, but the rules sit behind a small help icon next to the field.
+- **After (Nidhi):** the rules sit under the field before you type: 8 to 12 characters, upper and lower case letters, a number and a symbol.
+
+EPFO: my real account, last four digits of my phone number blacked out.
+
+## Before and after: passbook
+
+The passbook moves onto the same site, and five menus become two.
+
+- **Before (EPFO):** five menus hold 20 links. Passbook sits under View and opens another website. Claims hide under Online Services.
+- **After (Nidhi):** two menus hold 13 links, and each link says what it does. Passbook dashboard sits under Online services, on the same site.
+  - **Online services:** Scheme certificate surrender, Passbook dashboard, Claim forms: 31, 19 &amp; 10C, Transfer account, Track tickets and claims, Claim Form 10-D.
+  - **Account menu:** Profile details, UAN card, KYC details, Contact details, E-nomination, Mark exit, Change password.
+- **After (Nidhi passbook):** filter by employer, financial year, month and type. See totals per employer and per year, and download a year as a PDF.
+
+Nidhi's menus are rebuilt from the live prototype. The passbook is a screenshot with made-up data.
+
+## What's next
+
+**Results**, as change against EPFO, by design in the prototype. Not measured with users: Nidhi is not connected to EPFO.
+
+- **50% fewer sign-ins.** Was 2: one on the portal, one on the passbook site. Now 1.
+- **100% less password wait.** Was up to 3 hours before a new password worked on the passbook site. Now it works at once.
+- **100% fewer steps to the balance.** Was 3 steps: open View, pick Passbook, sign in again. Now the balance is on the first screen.
+- **60% fewer menus.** Was 5 menus with 20 links. Now 2 menus with 13 links, and each link says what it does.
+
+**What worked:** starting from my own account. Every number came from a real sign-in, not a guess.
+
+**What I would change:** test it with other EPFO members, not only with me.
+
+**Next:** answer the open questions on the flow: captcha or rate limiting, how many wrong tries before a lockout, the OTP expiry and resend limit, a date on the balance, and what happens when the PDF download fails.
 
 Nidhi is an unofficial prototype. It is not connected to EPFO, and every member and amount in it is made up.
 
-[Visual case study](case-study-nidhi.html) · [Projects](projects.md)
-</pre>
+[Visual case study](case-study-nidhi.html) · [Projects](projects.md)</pre>
     <p class="machine-source"><a href="case-study-nidhi.md" type="text/markdown">Open raw Markdown ↗</a></p>
   </main>
 </body>
