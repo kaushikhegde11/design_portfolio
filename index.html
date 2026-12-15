@@ -6,7 +6,6 @@
   <!-- Google Tag Manager (skipped on localhost) -->
   <script>if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQC3R9TT');}</script>
   <!-- End Google Tag Manager -->
-  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <!-- Scroll intro gate: play only on a fresh visit (typed URL or a link from another site; not on reload, back/forward, a #hash or a link from this site). ?intro forces it. Fails safe after 6 s if js/intro.js never starts. -->
   <script>try{(function(d,l){var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0],t=n?n.type:"navigate",r=document.referrer,s=false;try{s=!!r&&new URL(r).origin===l.origin}catch(e){}var f=/[?&]intro\b/.test(l.search);if(f||(!l.hash&&t==="navigate"&&!s)){d.classList.add("intro-on","intro-locked");if("scrollRestoration"in history)history.scrollRestoration="manual";d.setAttribute("data-intro","0");setTimeout(function(){if(!window.__intro){d.classList.remove("intro-on","intro-locked");d.removeAttribute("data-intro")}},6000)}})(document.documentElement,location)}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -43,13 +42,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
   <!-- scroll intro: Taprom (handwritten look) for the headline, subset to its glyphs -->
   <link href="https://fonts.googleapis.com/css2?family=Taprom&display=swap&text=Design%20generalist%20based%20in%20Bengaluru%20designer" rel="stylesheet">
-  <link rel="stylesheet" href="css/manual.css?v=91">
+  <link rel="stylesheet" href="css/manual.css?v=92">
   <link rel="stylesheet" href="css/experience.css?v=30">
   <link rel="stylesheet" href="css/figures.css?v=13">
   <link rel="stylesheet" href="css/intro.css?v=12">
-  <script src="js/main.js?v=35" defer></script>
+  <script src="js/main.js?v=36" defer></script>
   <script src="js/experience.js?v=14" defer></script>
-  <script src="js/figures.js?v=7" defer></script>
+  <script src="js/figures.js?v=8" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="js/gsap-scroll.js?v=11" defer></script>
@@ -69,11 +68,7 @@
     <div class="wrap masthead">
       <div class="masthead-left">
         <a class="wordmark" href="index.html"><span class="wm-first" id="wm-first">Kaushik</span> <span class="wm-rest">Hegde</span></a>
-        <div class="masthead-tools"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
-          <svg class="ti ti-sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.6"/><line x1="12" y1="19.4" x2="12" y2="22"/><line x1="2" y1="12" x2="4.6" y2="12"/><line x1="19.4" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/></g></svg>
-          <svg class="ti ti-moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
-        </button>
-        <nav class="audience-switch" aria-label="Reading mode"><a href="index.html" aria-current="page">HUMAN</a><a href="machine.html">MACHINE</a></nav></div>
+        <div class="masthead-tools"><nav class="audience-switch" aria-label="Reading mode"><a href="index.html" aria-current="page">HUMAN</a><a href="machine.html">MACHINE</a></nav></div>
       </div>
       <p class="masthead-right">
         <span class="subtitle">Design and photography with a curious mind.</span>

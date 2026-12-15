@@ -190,13 +190,8 @@ h2[id] { scroll-margin-block-start: 140px; }
 
 .deck-ico { inline-size: 18px; block-size: 18px; flex: none; }
 .deck-actions a .deck-ico { margin-inline-end: 8px; }
-/* GitHub keeps its own black mark; on the dark theme it takes the ink
-   colour, or it would vanish into the navy paper. */
+/* GitHub keeps its own black mark. */
 .deck-link--github .deck-ico { color: var(--brand-github); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .deck-link--github .deck-ico { color: var(--ink); }
-}
-:root[data-theme="dark"] .deck-link--github .deck-ico { color: var(--ink); }
 
 .deck-actions {
   display: flex;

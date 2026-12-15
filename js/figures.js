@@ -1,24 +1,9 @@
 /* Home hero helpers:
-   1) sends the site's light/dark choice to the embedded illustrations (figures/*.html);
-   2) slides the nav row in once more than half of the hero has scrolled above the viewport. */
+   slides the nav row in once more than half of the hero has scrolled above the viewport. */
 (function () {
   var root = document.documentElement;
 
-  /* ── theme sync ─────────────────────────────────────────────────── */
-  var dark = function () {
-    var t = root.getAttribute("data-theme");
-    return t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-  };
   var frames = function () { return document.querySelectorAll("iframe[data-hla-embed]"); };
-  var send = function (frame) {
-    if (frame.contentWindow) frame.contentWindow.postMessage({ type: "hla-theme", dark: dark() }, "*");
-  };
-  var sendAll = function () { frames().forEach(send); };
-  document.addEventListener("DOMContentLoaded", function () {
-    frames().forEach(function (f) { f.addEventListener("load", function () { send(f); }); send(f); });
-  });
-  new MutationObserver(sendAll).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", sendAll);
 
   /* ── clicks and the circle cursor from inside the drawings ─────────────
      Each embed posts {hla-open} on click/Enter and {hla-pointer} while the pointer moves, so a drawing opens

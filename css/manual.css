@@ -102,48 +102,11 @@
   --stamp-ink: #FAFAF8;
 
   /* fixed brand-identity colors for third-party logos (project-title icons) -
-     real brand hex, same in both themes, like --stamp-* above. */
+     real brand hex, like --stamp-* above. */
   --brand-github: #181717;
   --brand-airbnb: #FF5A5F;
 
   color-scheme: light;
-}
-
-/* blueprint negative: a true engineering blueprint is white lines on blue
-   paper, so dark mode inverts the brand relationship instead of just
-   dimming it - deep navy paper, brightened accent for contrast. Every rule
-   in this file reads color through these tokens, so this block is the only
-   place dark mode needs to be defined.
-
-   Three tiers: system preference (media query) sets the default, an
-   explicit user choice (data-theme, written by the header toggle) overrides
-   it in either direction. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #10152B;
-    --paper-rgb: 16, 21, 43;
-    --blueprint: #6C8CFF;
-    --blueprint-fill: #4A5FCB;
-    --blueprint-tint: #1B2350;
-    --grid-line: #262C52;
-    --ink: #F1F2F8;
-    --ink-muted: #8890B0;
-    --c-background: #F1F2F8;
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme="dark"] {
-  --paper: #10152B;
-  --paper-rgb: 16, 21, 43;
-  --blueprint: #6C8CFF;
-  --blueprint-fill: #4A5FCB;
-  --blueprint-tint: #1B2350;
-  --grid-line: #262C52;
-  --ink: #F1F2F8;
-  --ink-muted: #8890B0;
-  --c-background: #F1F2F8;
-  color-scheme: dark;
 }
 
 /* registered vars so the exploded-view drift and hover-lift animate on
@@ -310,47 +273,6 @@ hr, .rule-hatch {
   text-decoration: none;
   line-height: 1;
   image-rendering: pixelated;
-}
-
-/* dark-mode toggle: sun/moon crossfade, no icon library - a couple of
-   plain strokes fit the drafting-tool mark better than a generic glyph. */
-.theme-toggle {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  inline-size: 30px;
-  block-size: 30px;
-  padding: 0;
-  border: 1px solid transparent;
-  border-radius: 4px;
-  background: transparent;
-  color: var(--blueprint);
-  cursor: pointer;
-}
-.theme-toggle:hover { background: var(--blueprint-tint); }
-.theme-toggle:focus-visible {
-  outline: 2px solid var(--blueprint);
-  outline-offset: 2px;
-}
-.theme-toggle:active { transform: scale(0.94); }
-
-.theme-toggle .ti {
-  grid-area: 1 / 1;
-  transition: opacity 320ms cubic-bezier(0.16, 1, 0.3, 1),
-    rotate 320ms cubic-bezier(0.16, 1, 0.3, 1),
-    scale 320ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-.theme-toggle .ti-sun { opacity: 1; rotate: 0deg; scale: 1; }
-.theme-toggle .ti-moon { opacity: 0; rotate: -90deg; scale: 0.5; }
-.theme-toggle.is-dark .ti-sun { opacity: 0; rotate: 90deg; scale: 0.5; }
-.theme-toggle.is-dark .ti-moon { opacity: 1; rotate: 0deg; scale: 1; }
-
-@media (prefers-reduced-motion: reduce) {
-  .theme-toggle .ti { transition: opacity 120ms linear; }
-  .theme-toggle .ti-sun,
-  .theme-toggle .ti-moon,
-  .theme-toggle.is-dark .ti-sun,
-  .theme-toggle.is-dark .ti-moon { rotate: 0deg; scale: 1; }
 }
 
 .masthead-right {
@@ -1919,7 +1841,7 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
    fades) and the hover scale get a transition. Hover-capable, fine-pointer
    only: touch/coarse-pointer devices keep their native cursor untouched. */
 @media (hover: hover) and (pointer: fine) {
-  html, a, button, .theme-toggle, .menu-btn { cursor: none; }
+  html, a, button, .menu-btn { cursor: none; }
   .lightbox, .lightbox button { cursor: none; } /* the custom circle cursor shows inside the photo viewer too */
 
   .cursor-dot, .cursor-ring {
@@ -1956,7 +1878,6 @@ a.study-row:hover .proj-ico[data-brand="airbnb"] { color: var(--brand-airbnb); }
 /* Human / Machine navigation, shared by both representations. */
 .masthead-left { flex-wrap: wrap; }
 .masthead-tools { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
-.masthead-tools .theme-toggle { inline-size: 44px; block-size: 44px; flex-shrink: 0; }
 .audience-switch { display: inline-flex; align-items: center; gap: 12px; }
 .audience-switch a {
   display: inline-flex;

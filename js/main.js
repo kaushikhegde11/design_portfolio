@@ -6,36 +6,6 @@
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ── dark mode toggle: an explicit click overrides system preference and
-        is persisted in localStorage. A tiny inline script in <head> already
-        applied any saved choice before first paint, so there is no flash;
-        this only wires up the click and keeps the icon/aria state in sync ── */
-  var themeBtn = document.querySelector("[data-theme-toggle]");
-  if (themeBtn) {
-    var isDark = function () {
-      var saved = null;
-      try { saved = localStorage.getItem("theme"); } catch (e) {}
-      return saved
-        ? saved === "dark"
-        : window.matchMedia("(prefers-color-scheme: dark)").matches;
-    };
-    var syncThemeButton = function (dark) {
-      themeBtn.classList.toggle("is-dark", dark);
-      themeBtn.setAttribute("aria-pressed", String(dark));
-      themeBtn.setAttribute(
-        "aria-label",
-        dark ? "Switch to light mode" : "Switch to dark mode"
-      );
-    };
-    syncThemeButton(isDark());
-    themeBtn.addEventListener("click", function () {
-      var dark = !isDark();
-      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
-      try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
-      syncThemeButton(dark);
-    });
-  }
-
   /* ── custom cursor: a dot follows the pointer, a ring appears around it
         over links/buttons. Position is written every rAF frame with no CSS
         transition on it, so it tracks the real pointer 1:1 instead of
